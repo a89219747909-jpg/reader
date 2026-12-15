@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v19 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v20 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -134,7 +134,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #foot{pointer-events:auto;z-index:1}
 ::highlight(dw){background-color:rgba(255,196,0,.38)}
 ::highlight(tw){background-color:rgba(255,106,77,.38)}
-#wpanel{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--rbg);color:var(--rink);border-top:1px solid var(--rline);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:6px max(18px,var(--sr)) calc(var(--sb) + 14px) max(18px,var(--sl));max-height:62%;overflow:auto;font-family:var(--sans);overscroll-behavior:contain}
+#wpanel{position:absolute;left:0;right:0;bottom:0;z-index:5;background:var(--rbg);color:var(--rink);border-top:1px solid var(--rline);border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.14);padding:6px max(18px,var(--sr)) calc(var(--rsb) + 10px) max(18px,var(--sl));max-height:62%;overflow:auto;font-family:var(--sans);overscroll-behavior:contain}
 #wpanel .wh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:-6px}
 #wword{font-size:14px;color:var(--rmut)}
 .wl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
@@ -771,7 +771,7 @@ async function ctxTranslate(sent,word,occ,sl,repl){
  const w=norm(word);let n=0,html='',last=0,done=false;
  for(const m of sent.matchAll(WRE)){if(!done&&norm(m[0])===w){if(n===occ){html+=esc(sent.slice(last,m.index))+'<b>'+esc(repl||m[0])+'</b>';last=m.index+m[0].length;done=true}n++}}
  if(!done)return null;
- if(repl){const after=(sent.slice(last).match(/^[^.,;:!?¡¿()«»"“”]*/)||[''])[0].trim().split(/\s+/).filter(Boolean).slice(0,3).join(' ');html='<b>'+esc(repl)+'</b>'+(after?' '+esc(after):'')}
+ if(repl){const after=(sent.slice(last).match(/^[^.,;:!?¡¿()«»"“”]*/)||[''])[0].trim().split(/\s+/).filter(Boolean).slice(0,3).join(' ');if(!after)return null;html='<b>'+esc(repl)+'</b>'+(after?' '+esc(after):'')}
  else html+=esc(sent.slice(last));
  const body={q:html,target:tl,format:'html'};if(sl&&sl!=='auto')body.source=sl;
  const r=await fetch('https://translation.googleapis.com/language/translate/v2?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -787,14 +787,24 @@ function pickBase(ctxw,dict,pos){
  for(const e of ents)for(const t of e.terms){const ts=(t.match(/[\p{L}-]+/gu)||[]).map(st);if(ts.some(x=>x.length>2&&cs.some(c=>c===x||(c.length>3&&x.length>3&&(c.startsWith(x)||x.startsWith(c))))))return t}
  return'';
 }
+const isInfRu=t=>/(ть|ти|чь)(ся|сь)?$/i.test((t||'').trim().split(/\s+/)[0]||'');
+function baseFix(t){
+ if(!t||W.pos!=='verb'||S.tl!=='ru'||isInfRu(t))return t;
+ const st=x=>stemRu(x.toLowerCase().replace(/ё/g,'е'));const s0=st(t.split(/\s+/)[0]);
+ const terms=(W.dict||[]).flatMap(d=>d.terms).filter(isInfRu);
+ const m=terms.find(x=>{const a=st(x);return a.slice(0,3)===s0.slice(0,3)});
+ if(m)return m;
+ if(isInfRu(W.tr))return W.tr;
+ return terms[0]||t;
+}
 async function resolveBase(seq,hit,occ){
  if(!W||seq!==wSeq||!W.ctxw||W.baseDone)return;
- if(norm(hit.word)===W.lemma){W.basectx=W.ctxw;W.baseDone=true;renderW();return}
+ if(norm(hit.word)===W.lemma){W.basectx=baseFix(W.ctxw);W.baseDone=true;renderW();return}
  const p=pickBase(W.ctxw,W.dict||[],W.pos);
- if(p){W.basectx=p;W.baseDone=true;renderW();return}
+ if(p){W.basectx=baseFix(p);W.baseDone=true;renderW();return}
  if(!W.dictReady)return;
  W.baseDone=true;
- try{const c=await ctxTranslate(W.ctx,hit.word,occ,W.lang||'auto',W.lemma);if(c&&seq===wSeq){W.basectx=c.word;renderW()}}catch{}
+ try{const c=await ctxTranslate(W.ctx,hit.word,occ,W.lang||'auto',W.lemma);if(c&&seq===wSeq){W.basectx=baseFix(c.word);renderW()}}catch{}
 }
 async function translate(text,sl){
  sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
@@ -1029,7 +1039,8 @@ function renderW(){
   let h='';
   if(diff&&(W.ctxw||W.ctxPending))h+=row('In the book',W.word,W.ctxw,'');
   h+=row(diff?'Base form':'Word',W.lemma,baseTr,W.pos,true);
-  if(!(W.editing&&document.activeElement?.id==='wedit'))$('#wrows').innerHTML=h;}
+  if(!(W.editing&&document.activeElement?.id==='wedit'))$('#wrows').innerHTML=h;
+  else if(W.custom===undefined){const i=$('#wedit');if(i&&baseTr&&i.value!==baseTr)i.value=baseTr}}
  $('#wlem').textContent=W.lemma;
  $('#wpos').textContent=W.pos;$('#wpos').hidden=!W.pos;
  $('#wform').textContent=W.form?'Form: '+W.form:'';$('#wform').hidden=!W.form;
@@ -1069,7 +1080,7 @@ async function translateWord(hit){
  if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.form=a.form||'';W.local=true}}
  W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
-  if(gkey()&&W.ctx){W.ctxPending=true;ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(seq!==wSeq)return;W.ctxPending=false;if(c){W.ctxw=c.word;resolveBase(seq,hit,sa?.occ||0)}renderW()}).catch(()=>{if(seq===wSeq){W.ctxPending=false;renderW()}})}
+  if(false&&gkey()&&W.ctx){W.ctxPending=true;ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(seq!==wSeq)return;W.ctxPending=false;if(c){W.ctxw=c.word;resolveBase(seq,hit,sa?.occ||0)}renderW()}).catch(()=>{if(seq===wSeq){W.ctxPending=false;renderW()}})}
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
   W.tr=t.text;W.via=t.via||'';
