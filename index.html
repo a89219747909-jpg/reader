@@ -755,7 +755,7 @@ function renderW(){
  else{
   const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
   const forms=[...f].sort((a,b)=>b[1]-a[1]);
-  $('#wfreq').innerHTML=n?`<b>${n===1?'Once':n+' times'}</b> in this book${forms.length>1?' · '+forms.slice(0,6).map(([x,c])=>`${esc(x)} ${c}`).join(' · '):''}`:'Not found elsewhere in this book.';
+  $('#wfreq').innerHTML=n?`<b>${n===1?'Once':n+' times'}</b> in this book`:'Not found elsewhere in this book.';
  }
  const e=findEntry(W.ks);const b=$('#wadd');b.classList.toggle('on',!!e);b.textContent=e?'✓ In your dictionary · tap to remove':'+ Add to dictionary';
  const x=$('#wex');const can=e&&W.ctx&&!exOf(e).some(v=>v.s===W.ctx);x.hidden=!can;
