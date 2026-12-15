@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v14 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v15 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -149,6 +149,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #wvia{font-size:12px;color:var(--rmut);margin:4px 0 0}#wvia:empty{display:none}
 #wfreq{font-size:14px;margin:10px 0 12px;padding-top:10px;border-top:1px solid var(--rline);color:var(--rmut)}
 #wfreq b{color:var(--rink);font-size:17px}
+#wpick{margin:4px 0 12px}#wpick p{font-size:14px;color:var(--rmut);margin:0 0 8px}
+#wpick .ch{display:flex;flex-wrap:wrap;gap:8px}
+#wpick button{border:1.5px solid var(--rline);background:none;color:var(--rink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px}
+#wpick button.on{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600}
+#wadd:disabled{opacity:.45}
 #wadd{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--coral);color:#1c1020;font-weight:700;font-size:16px}
 #wex{width:100%;min-height:44px;margin-top:8px;border:1.5px solid var(--rline);border-radius:12px;background:none;color:var(--rink);font-weight:600;font-size:15px}
 #wadd.on{background:var(--rline);color:var(--rink);font-weight:600}
@@ -157,7 +162,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div id="view"><div id="cols"></div></div>
 <div id="topzone" data-act="ui"></div>
 <div id="foot" data-act="ui"><span id="fch"></span><span id="fpg"></span></div>
-<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wctx" hidden></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
+<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wctx" hidden></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><div id="wpick" hidden></div><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
 <button id="back" hidden>← Back to where you were</button>
 <div id="bar">
 <button class="ib" data-act="lib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -736,11 +741,11 @@ async function gcloud(text,sl,tl,key){
  return{text:unent(t.translatedText),dict:[],src:t.detectedSourceLanguage||(sl!=='auto'?sl:''),via:'Google Cloud'};
 }
 const ctxCache=new Map();
-async function ctxTranslate(sent,word,occ,sl){
+async function ctxTranslate(sent,word,occ,sl,repl){
  const k=gkey();if(!k||!sent||!/\s/.test(sent))return null;
- const tl=S.tl,ck=sl+'>'+tl+'|'+occ+'|'+word+'|'+sent;if(ctxCache.has(ck))return ctxCache.get(ck);
+ const tl=S.tl,ck=sl+'>'+tl+'|'+occ+'|'+word+'|'+(repl||'')+'|'+sent;if(ctxCache.has(ck))return ctxCache.get(ck);
  const w=norm(word);let n=0,html='',last=0,done=false;
- for(const m of sent.matchAll(WRE)){if(!done&&norm(m[0])===w){if(n===occ){html+=esc(sent.slice(last,m.index))+'<b>'+esc(m[0])+'</b>';last=m.index+m[0].length;done=true}n++}}
+ for(const m of sent.matchAll(WRE)){if(!done&&norm(m[0])===w){if(n===occ){html+=esc(sent.slice(last,m.index))+'<b>'+esc(repl||m[0])+'</b>';last=m.index+m[0].length;done=true}n++}}
  if(!done)return null;html+=esc(sent.slice(last));
  const body={q:html,target:tl,format:'html'};if(sl&&sl!=='auto')body.source=sl;
  const r=await fetch('https://translation.googleapis.com/language/translate/v2?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
@@ -748,6 +753,22 @@ async function ctxTranslate(sent,word,occ,sl){
  const mm=t.match(/<b>([\s\S]*?)<\/b>/i);if(!mm)return null;
  const out={word:unent(mm[1].replace(/<[^>]+>/g,'')).trim(),sent:unent(t.replace(/<[^>]+>/g,''))};
  if(!out.word)return null;ctxCache.set(ck,out);return out;
+}
+function pickBase(ctxw,dict,pos){
+ const st=S.tl==='ru'?x=>stemRu(x.toLowerCase().replace(/ё/g,'е')):x=>stemEn(x.toLowerCase());
+ const cs=(ctxw.match(/[\p{L}-]+/gu)||[]).filter(x=>x.length>2).map(st).filter(x=>x.length>2);if(!cs.length)return'';
+ const ents=pos?[...dict].sort((a,b)=>(b.pos===pos)-(a.pos===pos)):dict;
+ for(const e of ents)for(const t of e.terms){const ts=(t.match(/[\p{L}-]+/gu)||[]).map(st);if(ts.some(x=>x.length>2&&cs.some(c=>c===x||(c.length>3&&x.length>3&&(c.startsWith(x)||x.startsWith(c))))))return t}
+ return'';
+}
+async function resolveBase(seq,hit,occ){
+ if(!W||seq!==wSeq||!W.ctxw||W.baseDone)return;
+ if(norm(hit.word)===W.lemma){W.basectx=W.ctxw;W.baseDone=true;renderW();return}
+ const p=pickBase(W.ctxw,W.dict||[],W.pos);
+ if(p){W.basectx=p;W.baseDone=true;renderW();return}
+ if(!W.dictReady)return;
+ W.baseDone=true;
+ try{const c=await ctxTranslate(W.ctx,hit.word,occ,W.lang||'auto',W.lemma);if(c&&seq===wSeq){W.basectx=c.word;renderW()}}catch{}
 }
 async function translate(text,sl){
  sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
@@ -979,16 +1000,26 @@ function renderW(){
  $('#wform').textContent=W.form?'Form: '+W.form:'';$('#wform').hidden=!W.form;
  $('#wmain').textContent=W.same?`Already in ${LANG[S.tl]}`:(W.tr||(W.err?'':'Translating…'));
  $('#wdict').innerHTML=(W.dict||[]).map(d=>`<p><i>${esc(d.pos)}</i> ${esc(d.terms.join(', '))}</p>`).join('');
- $('#wctx').hidden=!W.ctxw;if(W.ctxw){$('#wctx').innerHTML=`<b>${esc(W.ctxw)}</b>in this sentence · base meaning:`}
+ $('#wctx').hidden=!W.ctxw;if(W.ctxw){$('#wctx').innerHTML=`<b>${esc(W.ctxw)}</b>`}
+ $('#wmain').hidden=!!W.ctxw&&!(W.basectx&&W.basectx!==W.ctxw);
+ if(W.ctxw&&W.basectx&&W.basectx!==W.ctxw)$('#wmain').textContent=`${W.lemma} — ${W.basectx}`;
  $('#wmsg').textContent=W.err||'';
- $('#wvia').textContent=W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'';
+ $('#wvia').textContent=[W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'',gkey()?'':'No Google Cloud key, so the word is translated without context. Add a key in ⚙ Settings on the main screen.'].filter(Boolean).join(' ');
  if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
  else{
   const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
   const forms=[...f].sort((a,b)=>b[1]-a[1]);
   $('#wfreq').innerHTML=n?`<b>${n===1?'Once':n+' times'}</b> in this book`:'Not found elsewhere in this book.';
  }
- const e=findEntry(W.ks);const b=$('#wadd');b.classList.toggle('on',!!e);b.textContent=e?'✓ In your dictionary · tap to remove':'+ Add to dictionary';
+ const e=findEntry(W.ks);const b=$('#wadd');b.classList.toggle('on',!!e);
+ const opts=[];const add=v=>{v=(v||'').trim();if(v&&!opts.some(o=>o.toLowerCase()===v.toLowerCase()))opts.push(v)};
+ if(!W.same){add(W.basectx);add(W.ctxw);add(W.tr);for(const d of W.dict||[])for(const t of d.terms.slice(0,3))add(t)}
+ W.picks=(W.picks||[]).filter(x=>opts.includes(x));
+ const pk=$('#wpick');pk.hidden=!!e||!opts.length;
+ if(!pk.hidden)pk.innerHTML=`<p>Tap one or more translations to save:</p><div class="ch">${opts.slice(0,8).map(o=>`<button data-act="wpick" data-v="${esc(o)}" class="${W.picks.includes(o)?'on':''}">${esc(o)}</button>`).join('')}</div>`;
+ $('#wdict').hidden=!pk.hidden;
+ b.disabled=!e&&opts.length>0&&!W.picks.length;
+ b.textContent=e?'✓ In your dictionary · tap to remove':W.picks.length||!opts.length?'+ Add to dictionary':'Choose a translation first';
  const x=$('#wex');const can=e&&W.ctx&&!exOf(e).some(v=>v.s===W.ctx);x.hidden=!can;
 }
 async function translateWord(hit){
@@ -1001,19 +1032,19 @@ async function translateWord(hit){
  if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.form=a.form||'';W.local=true}}
  W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
-  if(gkey()&&W.ctx)ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(c&&seq===wSeq){W.ctxw=c.word;renderW()}}).catch(()=>{});
+  if(gkey()&&W.ctx)ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(c&&seq===wSeq){W.ctxw=c.word;renderW();resolveBase(seq,hit,sa?.occ||0)}}).catch(()=>{});
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
   W.tr=t.text;W.via=t.via||'';
   const p=W.pos;W.dict=p?[...t.dict].sort((a,b)=>(b.pos===p)-(a.pos===p)):t.dict;
   if(!W.local){const d0=t.dict[0];if(d0){W.pos=d0.pos;if(d0.base){W.lemma=d0.base;W.ks=[...new Set([wkey(hit.word),wkey(d0.base)])]}}}
  }catch{if(seq===wSeq)W.err=tErr()}
- if(seq===wSeq)renderW();
+ if(seq===wSeq){W.dictReady=true;renderW();resolveBase(seq,hit,sa?.occ||0)}
 }
 function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
- else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});toast(`“${W.lemma}” added with this sentence as an example`)}
+ else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});if(W.picks?.length)DICT[0].tr=W.picks.join(', ');else if(W.basectx||W.ctxw)DICT[0].tr=W.basectx||W.ctxw;toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();setTimeout(prefetchEx,300);
 }
 function addExample(){
@@ -1511,6 +1542,7 @@ document.addEventListener('click',e=>{
  else if(a==='ui'){closeWord();reader.classList.toggle('ui')}
  else if(a==='wclose')closeWord();
  else if(a==='dadd')dictToggle();
+ else if(a==='wpick'){if(W){const v=t.dataset.v;W.picks=W.picks||[];W.picks=W.picks.includes(v)?W.picks.filter(x=>x!==v):[...W.picks,v];renderW()}}
  else if(a==='dex')addExample();
  else if(a==='dict')openDict();
  else if(a==='dclose')$('#dictv').hidden=true;
