@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v10 · 15 Dec</small></span><span class="tb"><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v11 · 15 Dec</small></span><span class="tb"><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -75,6 +75,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .libnote{color:var(--mut);font-size:13px;margin-top:30px;max-width:40em}
 </style>
 <main class="wrap shelf">
+<div id="lstrip"></div>
 <div class="sh"><h2>Library</h2><span id="count"></span></div>
 <div id="grid"></div>
 <p class="libnote" id="libnote" hidden></p>
@@ -198,6 +199,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #dictv{position:fixed;inset:0;z-index:8;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
 .dh{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(var(--st) + 30px) max(14px,var(--sr)) 10px max(6px,var(--sl));border-bottom:1px solid var(--line)}
 .dht{display:flex;align-items:center;gap:6px}
+.dht{gap:4px!important}.fl{display:block;font-size:15px;font-weight:600;margin:0 0 14px}.fl small{font-weight:400;color:var(--mut)}
+.fl input,.fl textarea{display:block;width:100%;margin-top:6px;font:16px/1.4 var(--sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .dht b{flex:1;font:700 24px/1.1 var(--serif)}
 .dht .x{border:0;background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600}
 .dht .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -224,12 +227,59 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="dictv" hidden>
 <div class="dh">
-<div class="dht"><button class="ib" data-act="dclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b>My dictionary</b><button class="x" data-act="dexport">Export</button></div>
+<div class="dht"><button class="ib" data-act="dclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b>Dictionary</b><button class="x" data-act="learn">Learn</button><button class="x" data-act="dexport">Export</button><button class="ib" data-act="addw" aria-label="Add a word"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
 <input id="dq" type="search" placeholder="Search words, translations, examples" autocomplete="off">
 <div class="frow" id="cf"></div>
 <div class="chips" id="cp"></div>
 </div>
 <div id="dl" class="dlist"></div>
+</div>
+<style>
+#learnv{position:fixed;inset:0;z-index:9;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;overscroll-behavior:none}
+.lh{display:flex;align-items:center;gap:6px;padding:calc(var(--st) + 30px) max(10px,var(--sr)) 6px max(6px,var(--sl))}
+.lh b{flex:1;font:700 24px/1.1 var(--serif)}
+.lh .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#lbody{flex:1;display:flex;flex-direction:column;min-height:0;padding:6px max(18px,var(--sr)) calc(var(--sb) + 16px) max(18px,var(--sl));overflow:auto}
+.lstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
+.lstats div{background:var(--card);border-radius:16px;padding:14px}
+.lstats b{display:block;font:700 30px/1 var(--serif)}
+.lstats span{font-size:14px;color:var(--mut)}
+.lstats .hot{background:var(--plum);color:#fff}.lstats .hot span{color:#c9c7e6}
+.lgoal{font-size:14px;color:var(--mut);margin:4px 0 6px}
+.lbar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin-bottom:18px}.lbar i{display:block;height:100%;background:var(--coral)}
+.lbtn{width:100%;min-height:54px;border:0;border-radius:14px;font-weight:700;font-size:17px;margin-bottom:10px;background:var(--coral);color:#1c1020}
+.lbtn.sec{background:var(--card);color:var(--ink)}
+.lbtn:disabled{opacity:.4}
+.lnote{color:var(--mut);font-size:14px;text-align:center;margin:6px 0}
+.ltop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
+.ltop .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:4px}.ltop .dots i.on{background:var(--coral)}
+.lstage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.lcard{position:relative;background:var(--card);border-radius:22px;padding:26px 22px;min-height:52vh;display:flex;flex-direction:column;justify-content:center;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.lcard.drag{transition:none}
+.lcard .lw{font:700 clamp(30px,9vw,44px)/1.1 var(--serif);overflow-wrap:anywhere}
+.lcard .lp{display:inline-block;margin:10px auto 0;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.lcard .lhint{color:var(--mut);font-size:14px;margin-top:22px}
+.lcard .lans{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.lcard .ltr{font:600 22px/1.3 var(--sans)}
+.lcard .lex{font:italic 16px/1.45 var(--serif);margin-top:14px;color:var(--ink)}
+.lcard .lex b{font-style:normal;background:rgba(255,196,0,.38);border-radius:3px;padding:0 2px}
+.lcard .lext{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.4}
+.lcard .say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
+.lcard .say svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lstamp{position:absolute;top:18px;font-weight:800;font-size:18px;padding:4px 12px;border-radius:10px;border:3px solid;opacity:0}
+.lstamp.l{left:16px;color:#d93b2b;transform:rotate(-12deg)}.lstamp.r{right:62px;color:#1f9d55;transform:rotate(12deg)}
+.lacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.lacts button{min-height:56px;border:0;border-radius:14px;font-weight:700;font-size:16px}
+.lacts .no{background:#fde3df;color:#9c2414}.lacts .yes{background:#d9f2e3;color:#16613a}
+@media(prefers-color-scheme:dark){.lacts .no{background:#4a1d17;color:#ffb4a8}.lacts .yes{background:#163d28;color:#9fe2b8}}
+.lstrip{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:22px}
+.lstrip div{flex:1}.lstrip b{display:block;font:700 18px/1.2 var(--serif)}.lstrip span{font-size:14px;color:var(--mut)}
+.lstrip button{border:0;border-radius:999px;min-height:44px;padding:0 20px;background:var(--plum);color:#fff;font-weight:700}
+.dst{font-size:12px;color:var(--mut);margin-left:6px}
+</style>
+<div id="learnv" hidden>
+<div class="lh"><button class="ib" data-act="lclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b id="ltitle">Learn words</b><button class="ib" data-act="lset" aria-label="Learning settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
+<div id="lbody"></div>
 </div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
@@ -472,6 +522,7 @@ async function renderLib(){
   :`<div class="empty"><h1>Add your first book</h1><p>Tap “+ Add” and choose an EPUB or FB2 file from Files. It stays on this device, and the reader remembers the page where you stopped.</p></div>`;
  $('#count').textContent=books.length?books.length+(books.length===1?' book':' books'):'';
  $('#grid').innerHTML=books.map(b=>`<div class="bk"><button class="bk" data-open="${esc(b.id)}" style="width:100%"><div class="cv">${coverHtml(b)}</div><b>${esc(b.title)}</b><em>${esc(b.author||'Unknown author')}</em><div class="mini"><i style="width:${pct(b)}%"></i></div></button><button class="del" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">×</button></div>`).join('');
+ renderStrip();
  if(mem)$('#libnote').hidden=false,$('#libnote').textContent='This browser blocks saved storage, so books will be lost when you close the page. Install the app or use Safari to keep them.';
 }
 async function addFiles(files){
@@ -918,8 +969,176 @@ function renderDict(){
  $('#cp').innerHTML=[['new','Newest first'],['az','A–Z']].map(([v,l])=>`<button data-g="s" data-v="${v}" class="${DF.s===v?'on':''}">${l}</button>`).join('')+`<button disabled style="border:0;opacity:.7">${dictList().length} shown</button>`;
  const list=dictList();
  const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`}).join('')
+ $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${stLabel(d)?`<span class="dst">${stLabel(d)}</span>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`}).join('')
   :`<p class="dempty">${DICT.length?'No words match these filters.':'No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.'}</p>`;
+}
+/* ---------- learning (ReWord-style cards with spaced repetition) ---------- */
+const LSET=Object.assign({goal:10,dir:'fw',full:60},ls.get('learnset',{}));
+const HR=36e5,DY=24*HR,LADDER=[.5*HR,DY,3*DY,7*DY,14*DY,30*DY,60*DY,120*DY,240*DY];
+const NEED=3;
+const sr=d=>d.srs||(d.srs={st:'new'});
+const dayKey=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
+function lday(){let x=ls.get('learnday',{d:'',n:0});if(x.d!==dayKey())x={d:dayKey(),n:0};return x}
+const saveL=()=>ls.set('dict',DICT);
+function lcount(){const t=Date.now(),c={new:0,lrn:0,due:0,rev:0,done:0,known:0,next:0};
+ for(const d of DICT){const s=sr(d);if(s.st==='new')c.new++;else if(s.st==='known')c.known++;else if(s.st==='done')c.done++;else if(s.st==='lrn')c.lrn++;else{c.rev++;if(s.due<=t)c.due++;else if(!c.next||s.due<c.next)c.next=s.due}}
+ return c}
+const langOf=d=>(keysOf(d)[0]||'').slice(0,2);
+function say(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=lang==='es'?'es-ES':lang==='ru'?'ru-RU':'en-US';u.rate=.9;speechSynthesis.speak(u)}catch{}}
+function untilText(t){const m=Math.max(1,Math.round((t-Date.now())/6e4));return m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'}
+function stLabel(d){const s=d.srs;if(!s||s.st==='new')return'';return{known:'Known',lrn:'Learning',rev:'Reviewing',done:'Learned'}[s.st]||''}
+function renderStrip(){
+ const el=$('#lstrip');if(!el)return;if(!DICT.length){el.innerHTML='';return}
+ const c=lcount();
+ el.innerHTML=`<div class="lstrip"><div><b>Learn words</b><span>${c.due} to review · ${c.new+c.lrn} new · ${c.done} learned</span></div><button data-act="learn">${c.due?'Review':'Start'}</button></div>`;
+}
+let L=null;
+function openLearn(){$('#learnv').hidden=false;L=null;learnHome()}
+function closeLearn(){$('#learnv').hidden=true;L=null;try{speechSynthesis.cancel()}catch{};renderStrip();if(!$('#dictv').hidden)renderDict()}
+function learnHome(){
+ $('#ltitle').textContent='Learn words';
+ const c=lcount(),day=lday(),left=Math.max(0,LSET.goal-day.n);
+ $('#lbody').innerHTML=DICT.length?`
+ <div class="lstats"><div class="hot"><b>${c.due}</b><span>to review now</span></div><div><b>${c.new+c.lrn}</b><span>new words</span></div><div><b>${c.rev}</b><span>in repetition</span></div><div><b>${c.done}</b><span>fully learned</span></div></div>
+ <p class="lgoal">Today: ${day.n} of ${LSET.goal} new words</p><div class="lbar"><i style="width:${Math.min(100,day.n/LSET.goal*100)}%"></i></div>
+ <button class="lbtn" data-act="lrev" ${c.due?'':'disabled'}>${c.due?`Review ${c.due} ${c.due===1?'word':'words'}`:'Nothing to review yet'}</button>
+ <button class="lbtn sec" data-act="lnew" ${c.new+c.lrn?'':'disabled'}>${left?'Learn new words':'Learn more new words'}</button>
+ <p class="lnote">${c.due?'':c.next?'Next review in '+untilText(c.next)+'.':''} ${c.new+c.lrn?'':'No new words left. Add more while reading or with + in the dictionary.'}</p>`
+ :`<p class="lnote" style="margin-top:30vh">Your dictionary is empty. While reading, tap a word and choose “Add to dictionary”. Then learn it here.</p>`;
+}
+/* sessions */
+function startNew(){
+ const day=lday();const left=Math.max(1,LSET.goal-day.n);
+ const lrn=DICT.filter(d=>sr(d).st==='lrn');
+ const fresh=DICT.filter(d=>sr(d).st==='new').reverse();
+ L={mode:'new',pick:fresh,train:lrn.slice(0,10),need:Math.max(0,Math.min(10,left)-lrn.length),done:0};
+ if(!L.need||!fresh.length)return startTrain();
+ showDecide();
+}
+function showDecide(){
+ const d=L.pick.shift();
+ if(!d||L.need<=0)return startTrain();
+ L.cur=d;L.stage='decide';
+ $('#ltitle').textContent='New words';
+ drawCard(d,{decide:true,flipped:true,top:`<span>Pick up to ${L.need} to learn</span><span>${L.pick.length+1} left</span>`});
+}
+function decide(learn){
+ const d=L.cur;const s=sr(d);
+ if(learn){s.st='lrn';s.k=0;L.train.push(d);L.need--}else{s.st='known';s.at=Date.now()}
+ saveL();
+ if(L.need>0&&L.pick.length)showDecide();else startTrain();
+}
+function startTrain(){
+ if(!L.train.length){learnHome();toast('No new words to learn right now');return}
+ L.mode=L.mode==='rev'?'rev':'new';L.queue=[...L.train];L.stage='train';nextCard();
+}
+function startRev(){
+ const t=Date.now();
+ const due=DICT.filter(d=>{const s=sr(d);return s.st==='rev'&&s.due<=t}).sort((a,b)=>a.srs.due-b.srs.due);
+ if(!due.length){learnHome();return}
+ L={mode:'rev',queue:due,total:due.length,stage:'rev',retry:new Set()};nextCard();
+}
+function nextCard(){
+ const d=L.queue.shift();
+ if(!d){return finish()}
+ L.cur=d;
+ const dir=LSET.dir==='mix'?(Math.random()<.5?'fw':'bw'):LSET.dir;L.dir=d.tr?dir:'fw';
+ const s=sr(d);
+ if(L.stage==='train'){
+  $('#ltitle').textContent='Learning';
+  drawCard(d,{dir:L.dir,top:`<span>${L.train.filter(x=>sr(x).st==='lrn').length} words in training</span><span class="dots">${Array.from({length:NEED},(_,i)=>`<i class="${i<(s.k||0)?'on':''}"></i>`).join('')}</span>`});
+ }else{
+  $('#ltitle').textContent='Review';
+  drawCard(d,{dir:L.dir,top:`<span>${L.total-L.queue.length} of ${L.total}</span><span></span>`});
+ }
+}
+function answer(ok){
+ const d=L.cur,s=sr(d),t=Date.now();
+ if(L.stage==='train'){
+  if(ok){s.k=(s.k||0)+1;
+   if(s.k>=NEED){s.st='rev';s.step=0;s.due=t+LADDER[0];delete s.k;const day=lday();day.n++;ls.set('learnday',day);L.done++}
+   else L.queue.splice(Math.min(L.queue.length,2+Math.floor(Math.random()*2)),0,d);
+  }else{s.k=0;L.queue.splice(Math.min(L.queue.length,2),0,d)}
+ }else{
+  if(ok&&!L.retry.has(d)){
+   const step=(s.step||0)+1;const iv=LADDER[Math.min(step,LADDER.length-1)];
+   if(iv>LSET.full*DY){s.st='done';s.at=t;toast(`“${d.w}” is fully learned`)}else{s.step=step;s.due=t+iv}
+  }else if(ok){s.step=0;s.due=t+LADDER[0];L.retry.delete(d)}
+  else{s.step=0;s.due=t+LADDER[0];s.lapses=(s.lapses||0)+1;L.retry.add(d);L.queue.splice(Math.min(L.queue.length,3),0,d)}
+ }
+ saveL();nextCard();
+}
+function finish(){
+ const c=lcount();
+ $('#ltitle').textContent='Done';
+ $('#lbody').innerHTML=`<div class="lstage"><p style="font:700 30px/1.15 var(--serif);text-align:center;margin:0 0 8px">${L.mode==='rev'?'Review finished':'Well done!'}</p><p class="lnote">${L.mode==='rev'?`You reviewed ${L.total} ${L.total===1?'word':'words'}.`:`${L.done} ${L.done===1?'word':'words'} moved to repetition. You’ll see ${L.done===1?'it':'them'} again in 30 minutes.`}</p><div style="height:24px"></div><button class="lbtn" data-act="lhome">Continue</button>${c.due?`<button class="lbtn sec" data-act="lrev">Review ${c.due} more</button>`:''}</div>`;
+}
+/* card drawing + swipe */
+function exHtml(v,d){
+ if(!v)return'';const words=new Set([norm(d.form||''),norm(d.w)]);
+ const html=esc(v.s).replace(/[\p{L}\p{M}'’-]+/gu,m=>words.has(norm(m))||keysOf(d).includes(wkeyL(m,langOf(d)))?`<b>${m}</b>`:m);
+ return`<div class="lex">${html}</div><div class="lext" data-ext>${esc(v.tr||'')}</div>`;
+}
+function wkeyL(w,lang){const old=R.lang;try{R.lang=lang==='es'?'es':lang==='en'?'en':old;return wkey(w)}finally{R.lang=old}}
+const SPK='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
+function drawCard(d,o){
+ const v=exOf(d)[0];const lang=langOf(d);
+ const front=o.dir==='bw'?`<div class="lw" style="font-family:var(--sans);font-size:clamp(24px,7vw,34px)">${esc(d.tr)}</div>`:`<div class="lw">${esc(d.w)}</div>`;
+ const ans=`<div class="lans">${o.dir==='bw'?`<div class="lw" style="font-size:clamp(26px,8vw,38px)">${esc(d.w)}</div>`:`<div class="ltr">${esc(d.tr||'—')}</div>`}${exHtml(v,d)}</div>`;
+ $('#lbody').innerHTML=`<div class="ltop">${o.top||''}</div><div class="lstage"><div class="lcard" id="lcard"><span class="lstamp l">${o.decide?'KNOW IT':'FORGOT'}</span><span class="lstamp r">${o.decide?'LEARN':'REMEMBER'}</span><button class="say" data-act="lsay" aria-label="Listen">${SPK}</button>${front}${d.pos?`<span class="lp">${esc(d.pos)}</span>`:''}<div id="lback" ${o.flipped?'':'hidden'}>${ans}</div><div class="lhint" ${o.flipped?'hidden':''}>Tap the card to check yourself</div></div></div>
+ <div class="lacts">${o.decide?'<button class="no" data-act="lknow">I know it</button><button class="yes" data-act="llearn">Learn it</button>':'<button class="no" data-act="lno">Don’t remember</button><button class="yes" data-act="lyes">Remember</button>'}</div>`;
+ L.say=[d.w,lang];
+ if(o.dir!=='bw'&&!o.decide)say(d.w,lang);
+ if(v&&!v.tr){translate(v.s).then(t=>{if(t?.text){v.tr=t.text;if(d.ex)saveL();const e=$('#lbody [data-ext]');if(e&&L?.cur===d)e.textContent=t.text}}).catch(()=>{})}
+ bindSwipe($('#lcard'),!!o.decide);
+}
+function flip(){const b=$('#lback');if(b&&b.hidden){b.hidden=false;$('#lbody .lhint').hidden=true;if(L.dir==='bw')say(L.say[0],L.say[1])}}
+function bindSwipe(el,decideMode){
+ let x0=0,y0=0,dx=0,drag=false,moved=false;
+ const st=(e)=>{const p=e.touches?e.touches[0]:e;x0=p.clientX;y0=p.clientY;dx=0;drag=true;moved=false;el.classList.add('drag')};
+ const mv=(e)=>{if(!drag)return;const p=e.touches?e.touches[0]:e;dx=p.clientX-x0;const dy=p.clientY-y0;if(!moved&&Math.abs(dx)<8)return;if(!moved&&Math.abs(dy)>Math.abs(dx))return(drag=false,el.classList.remove('drag'));moved=true;el.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;el.querySelector('.lstamp.l').style.opacity=Math.min(1,-dx/90);el.querySelector('.lstamp.r').style.opacity=Math.min(1,dx/90)};
+ const en=()=>{if(!drag&&!moved)return;drag=false;el.classList.remove('drag');
+  if(moved&&Math.abs(dx)>90){const r=dx>0;el.style.transform=`translateX(${r?600:-600}px) rotate(${r?25:-25}deg)`;el.style.opacity='0';setTimeout(()=>decideMode?decide(r):answer(r),180)}
+  else{el.style.transform='';for(const s of el.querySelectorAll('.lstamp'))s.style.opacity=0}};
+ el.addEventListener('touchstart',st,{passive:true});el.addEventListener('touchmove',mv,{passive:true});el.addEventListener('touchend',en);
+ el.addEventListener('click',e=>{if(moved||e.target.closest('[data-act]'))return;flip()});
+}
+function learnSettings(){
+ const seg=(k,opts)=>`<div class="seg">${opts.map(([v,l])=>`<button data-lk="${k}" data-v="${v}" class="${String(LSET[k])===String(v)?'on':''}">${l}</button>`).join('')}</div>`;
+ openSheet(`<h3>Learning settings <button class="x" data-act="close">Done</button></h3>
+ <div class="row"><span>New words a day</span>${seg('goal',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}</div>
+ <div class="row" style="flex-wrap:wrap"><span>Card shows</span>${seg('dir',[['fw','Word'],['bw','Translation'],['mix','Mixed']])}</div>
+ <div class="row"><span>Fully learned after</span>${seg('full',[[30,'30 d'],[60,'60 d'],[90,'90 d']])}</div>
+ <p style="color:var(--mut);font-size:13px;margin:12px 0 0">New words must be remembered ${NEED} times in a row to move to repetition. Reviews then come after 30 minutes, 1 day, 3, 7, 14, 30 and 60 days. Forgetting a word starts its repetition again.</p>`);
+ panel.onclick=e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;LSET[k]=k==='dir'?b.dataset.v:+b.dataset.v;ls.set('learnset',LSET);learnSettings();if(!L)learnHome()};
+}
+/* manual word adding */
+let ADDL=ls.get('addlang','');
+function addWordSheet(){
+ if(!ADDL)ADDL=R.lang==='en'?'en':'es';
+ openSheet(`<h3>Add a word <button class="x" data-act="close">Cancel</button></h3>
+ <label class="fl">Word<input id="aw" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+ <label class="fl">Translation <small>· leave empty to translate automatically</small><input id="at" autocomplete="off"></label>
+ <label class="fl">Example sentence <small>· optional</small><textarea id="ae" rows="2"></textarea></label>
+ <div class="row" style="border:0;padding-top:0"><span>Language of the word</span><div class="seg">${[['es','Spanish'],['en','English']].map(([v,l])=>`<button data-al="${v}" class="${ADDL===v?'on':''}">${l}</button>`).join('')}</div></div>
+ <button class="lbtn" data-act="addsave" style="margin-top:6px">Add to dictionary</button>`);
+ panel.onclick=e=>{const b=e.target.closest('[data-al]');if(!b)return;ADDL=b.dataset.al;ls.set('addlang',ADDL);for(const x of panel.querySelectorAll('[data-al]'))x.classList.toggle('on',x===b)};
+ setTimeout(()=>$('#aw')?.focus(),60);
+}
+async function addSave(){
+ const word=($('#aw')?.value||'').trim(),trIn=($('#at')?.value||'').trim(),ex=($('#ae')?.value||'').trim().replace(/\s+/g,' ');
+ if(!word){toast('Type a word first');return}
+ const btn=panel.querySelector('[data-act=addsave]');btn.disabled=true;btn.textContent='Adding…';
+ const lang=ADDL;const ctx=ex&&ex.toLowerCase().includes(word.toLowerCase())?ex:word;
+ let a=null;try{a=lang==='es'?await analyzeEs(ctx,word,0):await analyzeEn(ctx,word,0)}catch{}
+ const lemma=(a?.lemma||norm(word)).toLowerCase();
+ const ks=[...new Set([wkeyL(word,lang),wkeyL(lemma,lang)].concat(lang==='es'?['es:'+lemma]:[]))];
+ const ex0=findEntry(ks);
+ if(ex0){btn.disabled=false;btn.textContent='Add to dictionary';toast(`“${ex0.w}” is already in your dictionary`);return}
+ let tr=trIn;if(!tr){try{const t=await translate(lemma,lang);if(!(t.src&&t.src.slice(0,2)===S.tl))tr=t.text}catch{}}
+ DICT.unshift({k:ks[ks.length-1],ks,w:lemma,form:word,pos:a?.pos||'',tr,ex:ex?[{s:ex,book:''}]:[],tl:S.tl,at:Date.now(),freq:null,manual:true});
+ saveDict();closeSheet();if(!$('#dictv').hidden)renderDict();renderStrip();
+ toast(tr?`“${lemma}” added`:`“${lemma}” added without a translation (no internet?)`);
 }
 /* export for ReWord: "word";"translation";"example";"example translation" */
 let EXP='';
@@ -1046,6 +1265,19 @@ document.addEventListener('click',e=>{
  else if(a==='dict')openDict();
  else if(a==='dclose')$('#dictv').hidden=true;
  else if(a==='dexport')openExport();
+ else if(a==='learn')openLearn();
+ else if(a==='addw')addWordSheet();
+ else if(a==='addsave')addSave();
+ else if(a==='lclose')closeLearn();
+ else if(a==='lhome'){L=null;learnHome()}
+ else if(a==='lnew')startNew();
+ else if(a==='lrev')startRev();
+ else if(a==='lknow')decide(false);
+ else if(a==='llearn')decide(true);
+ else if(a==='lyes'){flip();answer(true)}
+ else if(a==='lno')answer(false);
+ else if(a==='lsay'){if(L?.say)say(L.say[0],L.say[1])}
+ else if(a==='lset')learnSettings();
  else if(a==='excopy'){if(EXP)copyText(EXP)}
  else if(a==='exfile'){if(EXP)saveFile(EXP)}
 });
@@ -1061,7 +1293,7 @@ document.addEventListener('drop',e=>{e.preventDefault();const fs=[...(e.dataTran
  const last=ls.get('open',null);if(last&&await st.get(last).catch(()=>null))openReader(last);
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
 })();
-window.__R=()=>R;window.__wk=wkey;window.__an=analyzeEn;window.__aes=analyzeEs;
+window.__R=()=>R;window.__wk=wkey;window.__an=analyzeEn;window.__aes=analyzeEs;window.__dict=()=>DICT;
 }
 </script>
 </body>
