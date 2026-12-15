@@ -37,6 +37,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .add{background:var(--coral);color:#1c1020;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:650}
 #hero{margin-top:18px}
 .tb{display:flex;gap:8px}
+.lnk.gear{width:44px;padding:0}.lnk.gear svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bk p{color:var(--mut);font-size:14px;margin:0 0 14px;line-height:1.45}.bk .lbtn{margin-bottom:10px}.bk p b{display:inline!important;font:inherit!important;font-weight:700!important;color:var(--ink)}
+.bk h4{font:700 17px/1.2 var(--sans);margin:6px 0 6px}
 .lnk{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.4);border-radius:999px;padding:0 16px;min-height:44px;font-weight:600}
 .hero{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:20px;align-items:end}
 .hero .cv{aspect-ratio:2/3;border-radius:6px;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.4)}
@@ -55,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v11 · 15 Dec</small></span><span class="tb"><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v12 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -142,6 +145,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #wdict{font-size:15px;line-height:1.45}
 #wdict p{margin:3px 0}#wdict i{color:var(--rmut);font-style:normal}
 #wmsg{font-size:14px;color:var(--rmut);margin:4px 0}#wmsg:empty{display:none}
+#wvia{font-size:12px;color:var(--rmut);margin:4px 0 0}#wvia:empty{display:none}
 #wfreq{font-size:14px;margin:10px 0 12px;padding-top:10px;border-top:1px solid var(--rline);color:var(--rmut)}
 #wfreq b{color:var(--rink);font-size:17px}
 #wadd{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--coral);color:#1c1020;font-weight:700;font-size:16px}
@@ -152,7 +156,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div id="view"><div id="cols"></div></div>
 <div id="topzone" data-act="ui"></div>
 <div id="foot" data-act="ui"><span id="fch"></span><span id="fpg"></span></div>
-<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
+<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
 <button id="back" hidden>← Back to where you were</button>
 <div id="bar">
 <button class="ib" data-act="lib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -186,7 +190,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .dlist .exl{display:block;font-size:12px;font-weight:600;color:var(--coral);margin-top:6px}
 .dlist q{display:block;font:italic 14px/1.4 var(--serif);color:var(--mut)}
 .dlist small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
-.dlist .ib svg{width:20px;height:20px}
+.dlist .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eacts{display:flex;flex:none}.eacts .ib{width:40px}
+.exed{border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:10px}.exed textarea{display:block;width:100%;font:15px/1.4 var(--sans);padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);margin-top:6px}.exed .exrm{border:0;background:none;color:#d93b2b;font-weight:600;min-height:36px;padding:0}
+.fl select{display:block;width:100%;margin-top:6px;font:16px var(--sans);min-height:44px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .note-body{font:17px/1.55 var(--serif)}
 .note-body p{margin:0 0 .5em}
 .dlg p{margin:4px 0 18px}
@@ -240,8 +247,32 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lh b{flex:1;font:700 24px/1.1 var(--serif)}
 .lh .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #lbody{flex:1;display:flex;flex-direction:column;min-height:0;padding:6px max(18px,var(--sr)) calc(var(--sb) + 16px) max(18px,var(--sl));overflow:auto}
+.tday{display:flex;align-items:center;gap:18px;background:var(--card);border-radius:18px;padding:16px 18px;margin:6px 0 12px}
+.tday svg{width:74px;height:74px;flex:none}
+.tday small{display:block;font-size:16px;color:var(--mut)}
+.tday b{font:700 40px/1 var(--sans)}.tday b span{font-size:26px;color:var(--mut);font-weight:500}
+.tday button{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--plum);margin-left:auto}
+.tday button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.stc{background:var(--card);border-radius:18px;padding:14px 14px 16px;margin-top:18px}
+.stc .seg{margin-bottom:14px}.stc .seg button{flex:1;white-space:nowrap;padding:0 6px;font-size:14px}
+.chart{position:relative;height:220px;margin:4px 0 30px 30px}
+.chart .gl{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.chart .gl span{position:absolute;left:-30px;top:-8px;width:26px;text-align:right;font-size:11px;color:var(--mut)}
+.bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.bars .col{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative;min-width:0}
+.bars .stk{display:flex;flex-direction:column;border-radius:6px 6px 0 0;overflow:hidden;margin:0 12%}
+.bars .stk i{display:flex;align-items:flex-start;justify-content:center;font:600 11px/1 var(--sans);color:#fff;padding-top:3px;min-height:0;overflow:hidden}
+.bars .stk .r{background:#f4cf86}.bars .stk .n{background:#d9809c}
+.bars .lab{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:6px;font-size:11px;color:var(--mut);white-space:nowrap}
+.sttab{display:grid;grid-template-columns:auto auto 1fr;gap:12px 18px;align-items:center;margin-top:8px;font-size:16px}
+.sttab .h{font-size:14px;color:var(--mut)}
+.sttab .v{font:600 20px/1 var(--sans);text-align:right;font-variant-numeric:tabular-nums}
+.sttab .k{display:flex;align-items:center;gap:10px}.sttab .k i{width:22px;height:22px;border-radius:6px;flex:none}
+.lnow{font-size:15px;margin:2px 0 10px}
 .lstats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}
-.lstats div{background:var(--card);border-radius:16px;padding:14px}
+.lstats button{background:var(--card);border-radius:16px;padding:14px;border:0;text-align:left;color:inherit;font:inherit;min-height:84px}
+.lstats button:disabled{cursor:default}
+.llist .dw{align-items:center}.llist .meta{font-size:13px;color:var(--mut);margin-top:2px}
 .lstats b{display:block;font:700 30px/1 var(--serif)}
 .lstats span{font-size:14px;color:var(--mut)}
 .lstats .hot{background:var(--plum);color:#fff}.lstats .hot span{color:#c9c7e6}
@@ -253,8 +284,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lnote{color:var(--mut);font-size:14px;text-align:center;margin:6px 0}
 .ltop{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}
 .ltop .dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:4px}.ltop .dots i.on{background:var(--coral)}
-.lstage{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}
-.lcard{position:relative;background:var(--card);border-radius:22px;padding:26px 22px;min-height:52vh;display:flex;flex-direction:column;justify-content:center;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s;box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.lstage{flex:1;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;padding-top:2vh}
+.lcard{position:relative;background:var(--card);border-radius:22px;padding:max(40px,8vh) 22px 26px;min-height:52vh;display:flex;flex-direction:column;justify-content:flex-start;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:transform .25s,opacity .25s;box-shadow:0 8px 30px rgba(0,0,0,.08)}
 .lcard.drag{transition:none}
 .lcard .lw{font:700 clamp(30px,9vw,44px)/1.1 var(--serif);overflow-wrap:anywhere}
 .lcard .lp{display:inline-block;margin:10px auto 0;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--bg);color:var(--mut)}
@@ -263,7 +294,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lcard .ltr{font:600 22px/1.3 var(--sans)}
 .lcard .lex{font:italic 16px/1.45 var(--serif);margin-top:14px;color:var(--ink)}
 .lcard .lex b{font-style:normal;background:rgba(255,196,0,.38);border-radius:3px;padding:0 2px}
-.lcard .lext{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.4}
+.lcard .lext{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.4;min-height:4.2em}
 .lcard .say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
 .lcard .say svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .lstamp{position:absolute;top:18px;font-weight:800;font-size:18px;padding:4px 12px;border-radius:10px;border:3px solid;opacity:0}
@@ -283,6 +314,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
+<input type="file" id="rfile" hidden accept=".json,application/json">
 <input type="file" id="file" multiple hidden accept=".epub,.fb2,.zip,application/epub+zip,application/x-fictionbook+xml,application/zip,application/xml,text/xml,application/octet-stream">
 
 <script>
@@ -678,21 +710,38 @@ const inFrame=(()=>{try{return window.top!==window}catch{return true}})();
 const tErr=()=>inFrame?'Translation works in the installed app. This preview inside Claude can’t go online.':'Couldn’t translate. Check your internet connection and try again.';
 function srcGuess(t){if(/[\u0400-\u04FF]/.test(t))return'ru';if(R.lang)return R.lang;const l=(R.book?.lang||'').slice(0,2).toLowerCase();if(l&&/^[a-z]{2}$/.test(l))return l;return /[Ѐ-ӿ]/.test(t)?'ru':'en'}
 const tcache=new Map();
+let gActive=0;const gWait=[];
+async function gslot(fn){if(gActive>=2)await new Promise(r=>gWait.push(r));gActive++;try{return await fn()}finally{gActive--;gWait.shift()?.()}}
+async function gtx(text,sl,tl){
+ const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&hl=en&dt=t&dt=bd&q='+encodeURIComponent(text));
+ if(!r.ok)throw new Error('google '+r.status);const d=await r.json();
+ const t=(d[0]||[]).map(x=>x&&x[0]).filter(Boolean).join('');if(!t)throw new Error('google empty');
+ return{text:t,dict:(d[1]||[]).map(e=>({pos:e[0]||'',terms:(e[1]||[]).slice(0,5),base:typeof e[3]==='string'?e[3]:''})),src:d[2]||'',via:'Google'};
+}
+async function gtxDj(text,sl,tl){
+ const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&dj=1&sl='+sl+'&tl='+tl+'&hl=en&dt=t&dt=bd&q='+encodeURIComponent(text));
+ if(!r.ok)throw new Error('google '+r.status);const d=await r.json();
+ const t=(d.sentences||[]).map(x=>x.trans).filter(Boolean).join('');if(!t)throw new Error('google empty');
+ return{text:t,dict:(d.dict||[]).map(e=>({pos:e.pos||'',terms:(e.terms||[]).slice(0,5),base:e.base_form||''})),src:d.src||'',via:'Google'};
+}
 async function translate(text,sl){
  sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
- let res;
- try{
-  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&hl=en&dt=t&dt=bd&q='+encodeURIComponent(text));
-  if(!r.ok)throw new Error(r.status);const d=await r.json();
-  res={text:(d[0]||[]).map(x=>x&&x[0]).filter(Boolean).join(''),dict:(d[1]||[]).map(e=>({pos:e[0]||'',terms:(e[1]||[]).slice(0,5),base:typeof e[3]==='string'?e[3]:''})),src:d[2]||''};
- }catch{
+ let res=null;
+ try{res=await gslot(()=>gtx(text,sl,tl))}catch{
+  await new Promise(r=>setTimeout(r,700));
+  try{res=await gslot(()=>gtxDj(text,sl,tl))}catch{}
+ }
+ if(!res){
   const src=sl!=='auto'?sl:srcGuess(text);if(src===tl)return{text,dict:[],src};
-  const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+src+'|'+tl);
-  const d=await r.json();const t=d?.responseData?.translatedText;if(!t||d.responseStatus>=400)throw new Error('failed');
-  res={text:t,dict:[],src};
+  const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+src+'|'+tl+'&mt=1');
+  const d=await r.json();
+  const mt=(d?.matches||[]).find(m=>m['created-by']==='MT!'&&m.translation);
+  const t=mt?.translation||d?.responseData?.translatedText;if(!t||d.responseStatus>=400)throw new Error('failed');
+  res={text:t,dict:[],src,via:'MyMemory'};
  }
  if(!res.text)throw new Error('empty');
- tcache.set(key,res);return res;
+ if(res.via==='Google')tcache.set(key,res);else{tcache.set(key,res);setTimeout(()=>tcache.delete(key),5*6e4)}
+ return res;
 }
 function mark(range){try{if(window.Highlight&&CSS.highlights){const hl=new Highlight(range);hl.priority=2;CSS.highlights.set('tw',hl)}}catch{}}
 function unmark(){try{CSS.highlights?.delete('tw')}catch{}}
@@ -776,6 +825,7 @@ async function buildIndex(book){
 
 /* personal dictionary */
 let DICT=ls.get('dict',[]);if(!Array.isArray(DICT))DICT=[];
+for(const d of DICT)if(!d.ex&&d.ctx){d.ex=[{s:d.ctx,book:d.book||''}];delete d.ctx}
 const saveDict=()=>{ls.set('dict',DICT);paintDict()};
 
 function paintDict(){
@@ -898,6 +948,7 @@ function renderW(){
  $('#wmain').textContent=W.same?`Already in ${LANG[S.tl]}`:(W.tr||(W.err?'':'Translating…'));
  $('#wdict').innerHTML=(W.dict||[]).map(d=>`<p><i>${esc(d.pos)}</i> ${esc(d.terms.join(', '))}</p>`).join('');
  $('#wmsg').textContent=W.err||'';
+ $('#wvia').textContent=W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'';
  if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
  else{
   const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
@@ -919,7 +970,7 @@ async function translateWord(hit){
  try{
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
-  W.tr=t.text;
+  W.tr=t.text;W.via=t.via||'';
   const p=W.pos;W.dict=p?[...t.dict].sort((a,b)=>(b.pos===p)-(a.pos===p)):t.dict;
   if(!W.local){const d0=t.dict[0];if(d0){W.pos=d0.pos;if(d0.base){W.lemma=d0.base;W.ks=[...new Set([wkey(hit.word),wkey(d0.base)])]}}}
  }catch{if(seq===wSeq)W.err=tErr()}
@@ -929,13 +980,13 @@ function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
  else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});toast(`“${W.lemma}” added with this sentence as an example`)}
- saveDict();renderW();
+ saveDict();renderW();setTimeout(prefetchEx,300);
 }
 function addExample(){
  if(!W)return;const e=findEntry(W.ks);if(!e||!W.ctx)return;
  e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:R.meta?.title||''});
  e.ks=[...new Set([...keysOf(e),...W.ks])];
- saveDict();renderW();toast('Example saved');
+ saveDict();renderW();toast('Example saved');setTimeout(prefetchEx,300);
 }
 const FQ=[['vo','Very often'],['of','Often'],['so','Sometimes'],['ra','Rare']];
 function fcat(d){const f=d.freq;if(!f||!f.total)return'';const r=f.n/f.total*1e4;return r>=10?'vo':r>=3?'of':r>=1?'so':'ra'}
@@ -969,15 +1020,17 @@ function renderDict(){
  $('#cp').innerHTML=[['new','Newest first'],['az','A–Z']].map(([v,l])=>`<button data-g="s" data-v="${v}" class="${DF.s===v?'on':''}">${l}</button>`).join('')+`<button disabled style="border:0;opacity:.7">${dictList().length} shown</button>`;
  const list=dictList();
  const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${stLabel(d)?`<span class="dst">${stLabel(d)}</span>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`}).join('')
+ $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${stLabel(d)?`<span class="dst">${stLabel(d)}</span>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q>`).join('')}</div><span class="eacts"><button class="ib" data-act="dedit" data-i="${i}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></span></div>`}).join('')
   :`<p class="dempty">${DICT.length?'No words match these filters.':'No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.'}</p>`;
 }
 /* ---------- learning (ReWord-style cards with spaced repetition) ---------- */
 const LSET=Object.assign({goal:10,dir:'fw',full:60},ls.get('learnset',{}));
 const HR=36e5,DY=24*HR,LADDER=[.5*HR,DY,3*DY,7*DY,14*DY,30*DY,60*DY,120*DY,240*DY];
-const NEED=3;
+const NEED=1;
 const sr=d=>d.srs||(d.srs={st:'new'});
-const dayKey=()=>{const t=new Date();return t.getFullYear()+'-'+(t.getMonth()+1)+'-'+t.getDate()};
+const ymd=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const dayKey=()=>ymd(new Date());
+function logStat(type,d){try{const S2=ls.get('stats',{});const k=dayKey();const day=S2[k]||(S2[k]={});const a=day[type]||(day[type]=[]);if(!a.includes(d.k))a.push(d.k);ls.set('stats',S2)}catch{}}
 function lday(){let x=ls.get('learnday',{d:'',n:0});if(x.d!==dayKey())x={d:dayKey(),n:0};return x}
 const saveL=()=>ls.set('dict',DICT);
 function lcount(){const t=Date.now(),c={new:0,lrn:0,due:0,rev:0,done:0,known:0,next:0};
@@ -993,20 +1046,60 @@ function renderStrip(){
  el.innerHTML=`<div class="lstrip"><div><b>Learn words</b><span>${c.due} to review · ${c.new+c.lrn} new · ${c.done} learned</span></div><button data-act="learn">${c.due?'Review':'Start'}</button></div>`;
 }
 let L=null;
-function openLearn(){$('#learnv').hidden=false;L=null;learnHome()}
+function openLearn(){$('#learnv').hidden=false;L=null;learnHome();prefetchEx()}
 function closeLearn(){$('#learnv').hidden=true;L=null;try{speechSynthesis.cancel()}catch{};renderStrip();if(!$('#dictv').hidden)renderDict()}
+function ring(v,g){const r=30,C=2*Math.PI*r,f=Math.min(1,g?v/g:0);return`<svg viewBox="0 0 74 74"><circle cx="37" cy="37" r="${r}" fill="none" stroke="var(--line)" stroke-width="7" ${f?'':'stroke-dasharray="6 6"'}/>${f?`<circle cx="37" cy="37" r="${r}" fill="none" stroke="${f>=1?'#6cc489':'var(--coral)'}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${C*f} ${C}" transform="rotate(-90 37 37)"/>`:''}</svg>`}
+let SP=ls.get('statp','7');
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function statsHtml(){
+ const S2=ls.get('stats',{});const today=new Date();today.setHours(12,0,0,0);
+ const days=n=>Array.from({length:n},(_,i)=>{const t=new Date(today);t.setDate(t.getDate()-(n-1-i));return t});
+ const uni=(keys,type)=>{const u=new Set();for(const k of keys)for(const id of (S2[k]?.[type]||[]))u.add(id);return u.size};
+ let buckets=[];
+ if(SP==='7'||SP==='30'){buckets=days(+SP).map((t,i,a)=>({keys:[ymd(t)],lab:(SP==='7'||i%5===(a.length-1)%5)?`${t.getDate()} ${MON[t.getMonth()]}`:''}))}
+ else if(SP==='90'){const ds=days(91);for(let i=0;i<13;i++){const w=ds.slice(i*7,i*7+7);buckets.push({keys:w.map(ymd),lab:i%3===0?`${w[0].getDate()} ${MON[w[0].getMonth()]}`:''})}}
+ else{const ks=Object.keys(S2).sort();const first=ks.length?new Date(ks[0]+'T12:00'):today;const m=[];const t=new Date(first.getFullYear(),first.getMonth(),1);
+  while(t<=today){m.push(new Date(t));t.setMonth(t.getMonth()+1)}
+  if(m.length<2){const n=Math.max(7,Math.round((today-first)/DY)+1);buckets=days(Math.min(n,31)).map((x,i,a)=>({keys:[ymd(x)],lab:(a.length<=7||i%5===(a.length-1)%5)?`${x.getDate()} ${MON[x.getMonth()]}`:''}))}
+  else buckets=m.map(x=>{const keys=Object.keys(S2).filter(k=>k.startsWith(ymd(x).slice(0,7)));return{keys,lab:MON[x.getMonth()]}})}
+ for(const b of buckets){b.n=uni(b.keys,'n');b.r=uni(b.keys,'r')}
+ const mx=Math.max(1,...buckets.map(b=>b.n+b.r));const step=mx<=4?1:mx<=10?2:mx<=25?5:mx<=50?10:mx<=100?20:Math.ceil(mx/5/50)*50;const top=Math.ceil(mx/step)*step;
+ const wide=buckets.length<=13;
+ const grid=Array.from({length:top/step+1},(_,i)=>`<div class="gl" style="bottom:${i*step/top*100}%"><span>${i*step}</span></div>`).join('');
+ const bars=buckets.map(b=>`<div class="col"><div class="stk" style="height:${(b.n+b.r)/top*100}%">${b.r?`<i class="r" style="flex:${b.r}">${wide?b.r:''}</i>`:''}${b.n?`<i class="n" style="flex:${b.n}">${wide?b.n:''}</i>`:''}</div>${b.lab?`<span class="lab">${b.lab}</span>`:''}</div>`).join('');
+ const allKeys=buckets.flatMap(b=>b.keys);
+ const per={n:uni(allKeys,'n'),r:uni(allKeys,'r'),m:uni(allKeys,'m'),k:uni(allKeys,'k')};
+ const tot={n:DICT.filter(d=>['rev','done'].includes(d.srs?.st)).length,r:DICT.filter(d=>d.srs?.revs).length,m:DICT.filter(d=>d.srs?.st==='done').length,k:DICT.filter(d=>d.srs?.st==='known').length};
+ const pl={'7':'7 days','30':'30 days','90':'90 days','all':'All time'}[SP];
+ const row=(k,c,l)=>`<span class="v">${tot[k]}</span><span class="v">${per[k]}</span><span class="k"><i style="background:${c}"></i>${l}</span>`;
+ const c=lcount();
+ return`<div class="stc"><div class="seg">${[['7','7 days'],['30','30 days'],['90','90 days'],['all','All time']].map(([v,l])=>`<button data-sp="${v}" class="${SP===v?'on':''}">${l}</button>`).join('')}</div>
+ <div class="chart">${grid}<div class="bars">${bars}</div></div>
+ <p class="lnow">Learning now: ${c.lrn} new ${c.lrn===1?'word':'words'}</p>
+ <div class="sttab"><span class="h">Total</span><span class="h">${pl}</span><span></span>${row('n','#d9809c','New words learned')}${row('r','#f4cf86','Reviewed (unique)')}${row('m','#6cc489','Mastered')}${row('k','#cfcfd4','Already known')}</div></div>`;
+}
 function learnHome(){
  $('#ltitle').textContent='Learn words';
  const c=lcount(),day=lday(),left=Math.max(0,LSET.goal-day.n);
  $('#lbody').innerHTML=DICT.length?`
- <div class="lstats"><div class="hot"><b>${c.due}</b><span>to review now</span></div><div><b>${c.new+c.lrn}</b><span>new words</span></div><div><b>${c.rev}</b><span>in repetition</span></div><div><b>${c.done}</b><span>fully learned</span></div></div>
- <p class="lgoal">Today: ${day.n} of ${LSET.goal} new words</p><div class="lbar"><i style="width:${Math.min(100,day.n/LSET.goal*100)}%"></i></div>
+ <div class="tday">${ring(day.n,LSET.goal)}<div><small>Learned today</small><b>${day.n}<span>/${LSET.goal}</span></b></div><button data-act="lset" aria-label="Change daily goal"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
+ <div class="lstats">${[['due',c.due,'to review now','hot'],['new',c.new+c.lrn,'new words',''],['rev',c.rev,'in repetition',''],['done',c.done,'fully learned','']].map(([k,n,l,cl])=>`<button class="${cl}" data-act="llist" data-c="${k}" ${n?'':'disabled'}><b>${n}</b><span>${l}${n?' ›':''}</span></button>`).join('')}</div>
  <button class="lbtn" data-act="lrev" ${c.due?'':'disabled'}>${c.due?`Review ${c.due} ${c.due===1?'word':'words'}`:'Nothing to review yet'}</button>
  <button class="lbtn sec" data-act="lnew" ${c.new+c.lrn?'':'disabled'}>${left?'Learn new words':'Learn more new words'}</button>
- <p class="lnote">${c.due?'':c.next?'Next review in '+untilText(c.next)+'.':''} ${c.new+c.lrn?'':'No new words left. Add more while reading or with + in the dictionary.'}</p>`
+ ${statsHtml()}`
  :`<p class="lnote" style="margin-top:30vh">Your dictionary is empty. While reading, tap a word and choose “Add to dictionary”. Then learn it here.</p>`;
 }
+$('#learnv').addEventListener('click',e=>{const b=e.target.closest('[data-sp]');if(!b)return;SP=b.dataset.sp;ls.set('statp',SP);const y=$('#lbody').scrollTop;learnHome();$('#lbody').scrollTop=y});
 /* sessions */
+function learnList(k){
+ const t=Date.now();
+ const pick={due:d=>sr(d).st==='rev'&&d.srs.due<=t,new:d=>['new','lrn'].includes(sr(d).st),rev:d=>sr(d).st==='rev',done:d=>sr(d).st==='done'}[k];
+ const title={due:'To review now',new:'New words',rev:'In repetition',done:'Fully learned'}[k];
+ let list=DICT.filter(pick);
+ if(k==='rev'||k==='due')list.sort((a,b)=>a.srs.due-b.srs.due);
+ L={mode:'list',cat:k};$('#ltitle').textContent=title;
+ $('#lbody').innerHTML=`<div class="dlist llist">${list.map(d=>{const s=d.srs||{};const meta=s.st==='rev'?(s.due<=t?'Due now':'Next review in '+untilText(s.due)):s.st==='lrn'?'Learning':s.st==='done'?'Learned':'New';return`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p><div class="meta">${meta}</div></div><span class="eacts"><button class="ib" data-act="lsay1" data-w="${esc(d.w)}" data-l="${esc(langOf(d))}" aria-label="Listen">${SPK}</button><button class="ib" data-act="dedit" data-i="${DICT.indexOf(d)}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>`}).join('')||'<p class="dempty">No words here.</p>'}</div>`;
+}
 function startNew(){
  const day=lday();const left=Math.max(1,LSET.goal-day.n);
  const lrn=DICT.filter(d=>sr(d).st==='lrn');
@@ -1024,7 +1117,7 @@ function showDecide(){
 }
 function decide(learn){
  const d=L.cur;const s=sr(d);
- if(learn){s.st='lrn';s.k=0;L.train.push(d);L.need--}else{s.st='known';s.at=Date.now()}
+ if(learn){s.st='lrn';s.k=0;L.train.push(d);L.need--}else{s.st='known';s.at=Date.now();logStat('k',d)}
  saveL();
  if(L.need>0&&L.pick.length)showDecide();else startTrain();
 }
@@ -1056,13 +1149,14 @@ function answer(ok){
  const d=L.cur,s=sr(d),t=Date.now();
  if(L.stage==='train'){
   if(ok){s.k=(s.k||0)+1;
-   if(s.k>=NEED){s.st='rev';s.step=0;s.due=t+LADDER[0];delete s.k;const day=lday();day.n++;ls.set('learnday',day);L.done++}
+   if(s.k>=NEED){s.st='rev';s.step=0;s.due=t+LADDER[0];delete s.k;const day=lday();day.n++;ls.set('learnday',day);L.done++;s.learned=t;logStat('n',d)}
    else L.queue.splice(Math.min(L.queue.length,2+Math.floor(Math.random()*2)),0,d);
   }else{s.k=0;L.queue.splice(Math.min(L.queue.length,2),0,d)}
  }else{
+  if(!L.seen)L.seen=new Set();if(!L.seen.has(d)){L.seen.add(d);s.revs=(s.revs||0)+1;logStat('r',d)}
   if(ok&&!L.retry.has(d)){
    const step=(s.step||0)+1;const iv=LADDER[Math.min(step,LADDER.length-1)];
-   if(iv>LSET.full*DY){s.st='done';s.at=t;toast(`“${d.w}” is fully learned`)}else{s.step=step;s.due=t+iv}
+   if(iv>LSET.full*DY){s.st='done';s.at=t;logStat('m',d);toast(`“${d.w}” is fully learned`)}else{s.step=step;s.due=t+iv}
   }else if(ok){s.step=0;s.due=t+LADDER[0];L.retry.delete(d)}
   else{s.step=0;s.due=t+LADDER[0];s.lapses=(s.lapses||0)+1;L.retry.add(d);L.queue.splice(Math.min(L.queue.length,3),0,d)}
  }
@@ -1077,7 +1171,7 @@ function finish(){
 function exHtml(v,d){
  if(!v)return'';const words=new Set([norm(d.form||''),norm(d.w)]);
  const html=esc(v.s).replace(/[\p{L}\p{M}'’-]+/gu,m=>words.has(norm(m))||keysOf(d).includes(wkeyL(m,langOf(d)))?`<b>${m}</b>`:m);
- return`<div class="lex">${html}</div><div class="lext" data-ext>${esc(v.tr||'')}</div>`;
+ return`<div class="lex">${html}</div><div class="lext" data-ext>${exOk(v)?esc(v.tr):''}</div>`;
 }
 function wkeyL(w,lang){const old=R.lang;try{R.lang=lang==='es'?'es':lang==='en'?'en':old;return wkey(w)}finally{R.lang=old}}
 const SPK='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
@@ -1089,7 +1183,7 @@ function drawCard(d,o){
  <div class="lacts">${o.decide?'<button class="no" data-act="lknow">I know it</button><button class="yes" data-act="llearn">Learn it</button>':'<button class="no" data-act="lno">Don’t remember</button><button class="yes" data-act="lyes">Remember</button>'}</div>`;
  L.say=[d.w,lang];
  if(o.dir!=='bw'&&!o.decide)say(d.w,lang);
- if(v&&!v.tr){translate(v.s).then(t=>{if(t?.text){v.tr=t.text;if(d.ex)saveL();const e=$('#lbody [data-ext]');if(e&&L?.cur===d)e.textContent=t.text}}).catch(()=>{})}
+ if(v&&!exOk(v)){translate(v.s).then(t=>{if(t?.text){v.tr=t.text;v.trl=S.tl;saveL();const e=$('#lbody [data-ext]');if(e&&L?.cur===d)e.textContent=t.text}}).catch(()=>{})}
  bindSwipe($('#lcard'),!!o.decide);
 }
 function flip(){const b=$('#lback');if(b&&b.hidden){b.hidden=false;$('#lbody .lhint').hidden=true;if(L.dir==='bw')say(L.say[0],L.say[1])}}
@@ -1109,8 +1203,115 @@ function learnSettings(){
  <div class="row"><span>New words a day</span>${seg('goal',[[5,'5'],[10,'10'],[15,'15'],[20,'20']])}</div>
  <div class="row" style="flex-wrap:wrap"><span>Card shows</span>${seg('dir',[['fw','Word'],['bw','Translation'],['mix','Mixed']])}</div>
  <div class="row"><span>Fully learned after</span>${seg('full',[[30,'30 d'],[60,'60 d'],[90,'90 d']])}</div>
- <p style="color:var(--mut);font-size:13px;margin:12px 0 0">New words must be remembered ${NEED} times in a row to move to repetition. Reviews then come after 30 minutes, 1 day, 3, 7, 14, 30 and 60 days. Forgetting a word starts its repetition again.</p>`);
+`);
  panel.onclick=e=>{const b=e.target.closest('[data-lk]');if(!b)return;const k=b.dataset.lk;LSET[k]=k==='dir'?b.dataset.v:+b.dataset.v;ls.set('learnset',LSET);learnSettings();if(!L)learnHome()};
+}
+/* example sentence translations: fetched in the background and kept on the phone */
+const exOk=v=>v&&v.tr&&(!v.trl||v.trl===S.tl);
+let pfRun=false;const pfFail=new Set();
+async function prefetchEx(){
+ if(pfRun)return;pfRun=true;
+ try{
+  const todo=[];for(const d of DICT)for(const v of d.ex||[])if(v.s&&!exOk(v)&&!pfFail.has(v.s))todo.push(v);
+  if(!todo.length)return;let n=0;
+  const work=async()=>{while(todo.length){const v=todo.shift();try{const t=await translate(v.s);if(t?.text){v.tr=t.text;v.trl=S.tl;if(++n%5===0)ls.set('dict',DICT)}}catch{pfFail.add(v.s)}}};
+  await work();if(n)ls.set('dict',DICT);
+ }finally{pfRun=false}
+}
+addEventListener('online',()=>{pfFail.clear();prefetchEx()});
+/* ---------- backup & restore ---------- */
+let BK=null,BKBOOKS=ls.get('bkbooks',true);
+function b64(buf){const u=new Uint8Array(buf);let s='';for(let i=0;i<u.length;i+=0x8000)s+=String.fromCharCode.apply(null,u.subarray(i,i+0x8000));return btoa(s)}
+function unb64(t){const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u.buffer}
+const fmtSize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
+function appSettings(){
+ BK=null;
+ openSheet(`<div class="bk"><h3>Settings <button class="x" data-act="close">Close</button></h3>
+ <h4>Backup</h4><p>Saves your reading places, dictionary, learning progress and settings${BKBOOKS?', plus the books themselves,':''} into one file. In the share menu choose <b>Save to Files → iCloud Drive</b>.</p>
+ <div class="row" style="border:0;padding-top:0"><span>Include books</span><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
+ <button class="lbtn" id="bkmake" data-act="bkmake">Create backup</button>
+ <h4 style="margin-top:22px">Restore</h4><p>Choose a backup file from Files or iCloud Drive. You’ll be asked to confirm before anything changes.</p>
+ <button class="lbtn sec" data-act="bkrestore">Restore from backup</button></div>`);
+ panel.onclick=e=>{const b=e.target.closest('[data-bkb]');if(!b)return;BKBOOKS=b.dataset.bkb==='1';ls.set('bkbooks',BKBOOKS);appSettings()};
+}
+async function makeBackup(){
+ const btn=$('#bkmake');
+ if(BK){shareBackup();return}
+ btn.disabled=true;btn.textContent='Preparing…';
+ try{
+  flush();
+  const metas=await st.all();const books=[];
+  for(const m of metas){const o={meta:m};if(BKBOOKS){const f=await st.file(m.id);if(f)o.file=b64(f)}books.push(o)}
+  const lsd={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.open')lsd[k]=localStorage.getItem(k)}}catch{}
+  const data=JSON.stringify({app:'reader-backup',v:1,created:Date.now(),withBooks:BKBOOKS,ls:lsd,books});
+  const d=new Date();const name=`Reader backup ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
+  BK={name,blob:new Blob([data],{type:'application/json'})};
+  btn.disabled=false;btn.textContent=`Save backup (${fmtSize(BK.blob.size)})`;
+ }catch(e){console.error(e);btn.disabled=false;btn.textContent='Create backup';toast('Couldn’t create the backup')}
+}
+async function shareBackup(){
+ const f=new File([BK.blob],BK.name,{type:'application/json'});
+ try{if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});toast('Backup saved');return}}catch(e){if(e?.name==='AbortError')return}
+ try{const u=URL.createObjectURL(BK.blob);const a=document.createElement('a');a.href=u;a.download=BK.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}catch{toast('Saving files isn’t allowed here')}
+}
+let RST=null;
+$('#rfile').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  const j=JSON.parse(await f.text());
+  if(j?.app!=='reader-backup'||!Array.isArray(j.books))throw new Error('bad');
+  RST=j;
+  let words=0;try{words=(JSON.parse(j.ls?.['rdr.dict']||'[]')||[]).length}catch{}
+  const when=new Date(j.created).toLocaleString();
+  openSheet(`<div class="dlg"><h3>Replace your data?</h3>
+  <p>Backup from <b>${esc(when)}</b>: ${j.books.length} ${j.books.length===1?'book':'books'}, ${words} ${words===1?'word':'words'} in the dictionary.</p>
+  <p><b>${j.withBooks?'All books, reading places, your dictionary, learning progress and settings on this phone will be replaced by the backup.':'Your dictionary, learning progress, settings and reading places will be replaced by the backup. Books on this phone stay.'}</b> This can’t be undone.</p>
+  <div class="acts"><button data-act="close">Cancel</button><button class="danger" data-act="bkdo">Replace with backup</button></div></div>`);
+ }catch{toast('This file isn’t a Reader backup',4000)}
+});
+async function doRestore(){
+ const j=RST;if(!j)return;RST=null;
+ const btn=panel.querySelector('[data-act=bkdo]');if(btn){btn.disabled=true;btn.textContent='Restoring…'}
+ try{
+  if(j.withBooks){for(const m of await st.all())await st.del(m.id)}
+  const have=new Set((await st.all()).map(m=>m.id));
+  for(const b of j.books){
+   if(b.file){await st.putFile(b.meta.id,unb64(b.file));await st.put(b.meta)}
+   else if(have.has(b.meta.id))await st.put(b.meta);
+  }
+  try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.'))del.push(k)}for(const k of del)localStorage.removeItem(k);for(const [k,v] of Object.entries(j.ls||{}))localStorage.setItem(k,v)}catch{}
+  R.meta=null;toast('Backup restored');setTimeout(()=>location.reload(),700);
+ }catch(e){console.error(e);closeSheet();toast('Restoring failed. Your data may be incomplete; try again.',5000)}
+}
+/* editing a dictionary word */
+let EDI=-1;
+function editSheet(i){
+ const d=DICT[i];if(!d)return;EDI=i;const ex=exOf(d);
+ const POSL=['','verb','noun','adjective','adverb','pronoun','preposition','conjunction','name','other'];
+ const cur=POSL.includes(d.pos||'')?d.pos||'':'other';
+ openSheet(`<h3>Edit word <button class="x" data-act="close">Cancel</button></h3>
+ <label class="fl">Base form<input id="ew" value="${esc(d.w)}" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+ <label class="fl">Part of speech<select id="ep">${POSL.map(v=>`<option value="${v}" ${v===cur?'selected':''}>${v?v[0].toUpperCase()+v.slice(1):'—'}</option>`).join('')}</select></label>
+ <label class="fl">Translation<input id="et" value="${esc(d.tr||'')}" autocomplete="off"></label>
+ <div class="fl">Examples</div><div id="exl">${ex.map((v,j)=>`<div class="exed" data-j="${j}"><textarea class="exs" rows="2" aria-label="Example sentence">${esc(v.s)}</textarea><textarea class="ext" rows="2" aria-label="Example translation" placeholder="Translation of the example">${esc(v.tr||'')}</textarea><button class="exrm" data-act="exrm">Remove example</button></div>`).join('')}</div>
+ <button class="lbtn sec" data-act="exadd" style="min-height:44px;font-size:15px">+ Add example</button>
+ <button class="lbtn" data-act="esave" style="margin-top:6px">Save</button>`);
+}
+function saveEdit(){
+ const d=DICT[EDI];if(!d){closeSheet();return}
+ const w=($('#ew').value||'').trim().toLowerCase();if(!w){toast('The base form can’t be empty');return}
+ const lang=langOf(d)||R.lang||'es';
+ if(w!==d.w){const ks=[...new Set([wkeyL(d.form||w,lang),wkeyL(w,lang)].concat(lang==='es'?['es:'+w]:[]))];const other=findEntry(ks);if(other&&other!==d){toast(`“${other.w}” is already in your dictionary`);return}d.ks=ks;d.k=ks[ks.length-1];d.w=w}
+ d.pos=$('#ep').value;d.tr=($('#et').value||'').trim();
+ const old=exOf(d);const out=[];
+ for(const box of panel.querySelectorAll('.exed')){const sTxt=box.querySelector('.exs').value.trim().replace(/\s+/g,' ');if(!sTxt)continue;const tTxt=box.querySelector('.ext').value.trim();const o=old[+box.dataset.j];
+  const e={s:sTxt,book:o?.book||''};if(tTxt&&!(o&&o.s!==sTxt&&tTxt===(o.tr||'')))e.tr=tTxt,e.trl=S.tl;out.push(e)}
+ d.ex=out;delete d.ctx;d.edited=Date.now();
+ saveDict();closeSheet();toast('Saved');
+ if(!$('#dictv').hidden)renderDict();
+ if(L&&L.mode==='list')learnList(L.cat);
+ if(W&&!$('#wpanel').hidden)renderW();
+ setTimeout(prefetchEx,300);
 }
 /* manual word adding */
 let ADDL=ls.get('addlang','');
@@ -1137,7 +1338,7 @@ async function addSave(){
  if(ex0){btn.disabled=false;btn.textContent='Add to dictionary';toast(`“${ex0.w}” is already in your dictionary`);return}
  let tr=trIn;if(!tr){try{const t=await translate(lemma,lang);if(!(t.src&&t.src.slice(0,2)===S.tl))tr=t.text}catch{}}
  DICT.unshift({k:ks[ks.length-1],ks,w:lemma,form:word,pos:a?.pos||'',tr,ex:ex?[{s:ex,book:''}]:[],tl:S.tl,at:Date.now(),freq:null,manual:true});
- saveDict();closeSheet();if(!$('#dictv').hidden)renderDict();renderStrip();
+ saveDict();closeSheet();if(!$('#dictv').hidden)renderDict();renderStrip();setTimeout(prefetchEx,300);
  toast(tr?`“${lemma}” added`:`“${lemma}” added without a translation (no internet?)`);
 }
 /* export for ReWord: "word";"translation";"example";"example translation" */
@@ -1147,9 +1348,9 @@ async function openExport(){
  const list=dictList();if(!list.length){toast('No words to export with these filters');return}
  EXP='';
  openSheet(`<h3>Export to ReWord <button class="x" data-act="close">Close</button></h3><p class="exn">${list.length} ${list.length===1?'word':'words'} · only the words your filters show</p><p id="exst">Translating example sentences…</p><div class="acts2"><button id="excopy" data-act="excopy" disabled>Copy</button><button id="exfile" data-act="exfile" disabled>Save file</button></div><p class="exh">Each line: "word";"translation";"example";"example translation". In ReWord, paste the text or import the saved .csv file.</p>`);
- const todo=list.map(d=>exOf(d)[0]).filter(v=>v&&!v.tr);let done=0,fail=0;
+ const todo=list.map(d=>exOf(d)[0]).filter(v=>v&&!exOk(v));let done=0,fail=0;
  const st=()=>{const e=$('#exst');if(e)e.textContent=`Translating example sentences ${done}/${todo.length}…`};
- const work=async()=>{while(todo.length){const v=todo.shift();try{const t=await translate(v.s);v.tr=t.text}catch{fail++}done++;st()}};
+ const work=async()=>{while(todo.length){const v=todo.shift();try{const t=await translate(v.s);v.tr=t.text;v.trl=S.tl}catch{fail++}done++;st()}};
  const total=todo.length;if(total){st();await Promise.all([work(),work(),work()])}
  for(const d of list){if(d.ex)continue;const e=exOf(d);if(e.length){d.ex=e;delete d.ctx}}
  ls.set('dict',DICT);
@@ -1235,7 +1436,7 @@ function setSheet(){
  panel.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.fs){S.fs=clamp(S.fs+ +b.dataset.fs,13,34)}
-  else if(b.dataset.k){const k=b.dataset.k;let v=b.dataset.v;S[k]=k==='lh'?+v:k==='just'?v==='true':v}
+  else if(b.dataset.k){const k=b.dataset.k;let v=b.dataset.v;S[k]=k==='lh'?+v:k==='just'?v==='true':v;if(k==='tl')setTimeout(prefetchEx,300)}
   else return;
   const p=R.page/R.pages;applySettings();measure();R.page=clamp(Math.round(p*R.pages),0,R.pages-1);apply();setSheet();
  };
@@ -1267,8 +1468,18 @@ document.addEventListener('click',e=>{
  else if(a==='dexport')openExport();
  else if(a==='learn')openLearn();
  else if(a==='addw')addWordSheet();
+ else if(a==='dedit')editSheet(+t.dataset.i);
+ else if(a==='esave')saveEdit();
+ else if(a==='exrm')t.closest('.exed').remove();
+ else if(a==='exadd'){const n=document.createElement('div');n.className='exed';n.dataset.j='-1';n.innerHTML='<textarea class="exs" rows="2" aria-label="Example sentence" placeholder="Example sentence"></textarea><textarea class="ext" rows="2" aria-label="Example translation" placeholder="Translation (optional)"></textarea><button class="exrm" data-act="exrm">Remove example</button>';$('#exl').appendChild(n);n.querySelector('textarea').focus()}
+ else if(a==='appset')appSettings();
+ else if(a==='bkmake')makeBackup();
+ else if(a==='bkrestore')$('#rfile').click();
+ else if(a==='bkdo')doRestore();
  else if(a==='addsave')addSave();
- else if(a==='lclose')closeLearn();
+ else if(a==='lclose'){if(L&&L.mode==='list'){L=null;learnHome()}else closeLearn()}
+ else if(a==='llist')learnList(t.dataset.c);
+ else if(a==='lsay1')say(t.dataset.w,t.dataset.l);
  else if(a==='lhome'){L=null;learnHome()}
  else if(a==='lnew')startNew();
  else if(a==='lrev')startRev();
@@ -1289,7 +1500,7 @@ document.addEventListener('drop',e=>{e.preventDefault();const fs=[...(e.dataTran
 /* start */
 (async()=>{
  try{await db()}catch{mem={b:new Map(),f:new Map()}}
- applySettings();await renderLib();
+ applySettings();await renderLib();setTimeout(prefetchEx,1500);
  const last=ls.get('open',null);if(last&&await st.get(last).catch(()=>null))openReader(last);
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
 })();
