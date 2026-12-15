@@ -28,7 +28,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <body>
 
 <style>
-.band{background:var(--plum);color:#fff;padding-top:calc(var(--st) + 14px);padding-bottom:28px}
+.band{background:var(--plum);color:#fff;padding-top:calc(var(--st) + 46px);padding-bottom:28px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
 .logo{font:700 20px/1 var(--serif);letter-spacing:.01em}
 .add{background:var(--coral);color:#1c1020;border:0;border-radius:999px;padding:0 18px;min-height:44px;font-weight:650}
@@ -74,7 +74,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <main class="wrap shelf">
 <div class="sh"><h2>Library</h2><span id="count"></span></div>
 <div id="grid"></div>
-<p class="libnote" id="libnote">Opens EPUB, FB2 and .fb2.zip files. Your books and reading positions are saved only in this browser on this device.</p>
+<p class="libnote" id="libnote" hidden></p>
 </main>
 </div>
 
@@ -83,7 +83,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #reader[data-rt=sepia]{--rbg:#f5ecd9;--rink:#3b2f24;--rmut:#8c7a62;--rline:#e3d6bb}
 #reader[data-rt=dark]{--rbg:#111114;--rink:#d2cfc7;--rmut:#77747f;--rline:#2a2a31}
 @media(prefers-color-scheme:dark){#reader[data-rt=auto]{--rbg:#111114;--rink:#d2cfc7;--rmut:#77747f;--rline:#2a2a31}}
-#view{position:absolute;left:var(--sl);right:var(--sr);top:calc(var(--st) + 30px);bottom:calc(var(--sb) + 34px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#view{position:absolute;left:var(--sl);right:var(--sr);top:calc(var(--st) + 44px);bottom:calc(var(--sb) + 34px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #cols{height:100%;column-fill:auto;font-family:var(--ff);font-size:var(--fs);line-height:var(--lh);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 #cols p{margin:0;text-indent:1.4em}
 #cols.just p{text-align:justify}
@@ -108,7 +108,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #foot{position:absolute;left:0;right:0;bottom:0;padding:0 max(20px,var(--sr)) calc(var(--sb) + 8px) max(20px,var(--sl));height:calc(var(--sb) + 34px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:12px;color:var(--rmut);pointer-events:none}
 #foot span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #foot span:last-child{flex:none;font-variant-numeric:tabular-nums}
-#bar{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 4px) max(8px,var(--sr)) 6px max(8px,var(--sl));display:flex;align-items:center;gap:4px;background:var(--rbg);border-bottom:1px solid var(--rline);transform:translateY(-100%);transition:transform .2s;z-index:3}
+#bar{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 18px) max(8px,var(--sr)) 6px max(8px,var(--sl));display:flex;align-items:center;gap:4px;background:var(--rbg);border-bottom:1px solid var(--rline);transform:translateY(-100%);transition:transform .2s;z-index:3}
 #reader.ui #bar{transform:none}
 #bar b{flex:1;text-align:center;font:600 15px/1.2 var(--sans);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ib{width:44px;height:44px;border:0;background:none;display:grid;place-items:center;border-radius:10px;flex:none}
@@ -123,7 +123,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #cols .tr{display:block;text-indent:0;text-align:left;font:normal .84em/1.4 var(--sans);margin:.3em 0 .6em;padding:.4em .65em;border-left:3px solid var(--coral);border-radius:4px;background:color-mix(in srgb,var(--coral) 11%,transparent);break-inside:avoid;hyphens:manual}
 #cols .tr.err{color:var(--rmut)}
 ::highlight(tw){background-color:color-mix(in srgb,#ff6a4d 32%,transparent)}
-#topzone{position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 30px);z-index:1}
+#topzone{position:absolute;left:0;right:0;top:0;height:calc(var(--st) + 44px);z-index:1}
 #foot{pointer-events:auto;z-index:1}
 ::highlight(dw){background-color:rgba(255,196,0,.38)}
 ::highlight(tw){background-color:rgba(255,106,77,.38)}
@@ -188,7 +188,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .dlg .acts{display:flex;gap:10px;justify-content:flex-end}
 .dlg .acts button{border:0;border-radius:999px;min-height:44px;padding:0 20px;background:var(--card);font-weight:600}
 .dlg .acts .danger{background:#d93b2b;color:#fff}
-#toast{position:fixed;left:50%;top:calc(var(--st) + 52px);pointer-events:none;transform:translateX(-50%);background:#1c1b22;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast{position:fixed;left:50%;top:calc(var(--st) + 70px);pointer-events:none;transform:translateX(-50%);background:#1c1b22;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
 </style>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
@@ -431,7 +431,7 @@ async function renderLib(){
   :`<div class="empty"><h1>Add your first book</h1><p>Tap “+ Add books” and choose an EPUB or FB2 file from Files. It stays on this device, and the reader remembers the page where you stopped.</p></div>`;
  $('#count').textContent=books.length?books.length+(books.length===1?' book':' books'):'';
  $('#grid').innerHTML=books.map(b=>`<div class="bk"><button class="bk" data-open="${esc(b.id)}" style="width:100%"><div class="cv">${coverHtml(b)}</div><b>${esc(b.title)}</b><em>${esc(b.author||'Unknown author')}</em><div class="mini"><i style="width:${pct(b)}%"></i></div></button><button class="del" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">×</button></div>`).join('');
- if(mem)$('#libnote').textContent='This browser blocks saved storage, so books will be lost when you close the page. Install the app or use Safari to keep them.';
+ if(mem)$('#libnote').hidden=false,$('#libnote').textContent='This browser blocks saved storage, so books will be lost when you close the page. Install the app or use Safari to keep them.';
 }
 async function addFiles(files){
  let added=0;
