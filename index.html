@@ -140,13 +140,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #wfreq{font-size:14px;margin:10px 0 12px;padding-top:10px;border-top:1px solid var(--rline);color:var(--rmut)}
 #wfreq b{color:var(--rink);font-size:17px}
 #wadd{width:100%;min-height:48px;border:0;border-radius:12px;background:var(--coral);color:#1c1020;font-weight:700;font-size:16px}
+#wex{width:100%;min-height:44px;margin-top:8px;border:1.5px solid var(--rline);border-radius:12px;background:none;color:var(--rink);font-weight:600;font-size:15px}
 #wadd.on{background:var(--rline);color:var(--rink);font-weight:600}
 </style>
 <div id="reader" hidden data-rt="auto">
 <div id="view"><div id="cols"></div></div>
 <div id="topzone" data-act="ui"></div>
 <div id="foot" data-act="ui"><span id="fch"></span><span id="fpg"></span></div>
-<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button></div>
+<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
 <button id="back" hidden>← Back to where you were</button>
 <div id="bar">
 <button class="ib" data-act="lib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -177,6 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .dlist b{font:700 19px/1.2 var(--serif)}
 .dlist i{font-style:normal;font-size:13px;color:var(--mut);margin-left:6px}
 .dlist p{margin:2px 0 4px;font-size:16px}
+.dlist .exl{display:block;font-size:12px;font-weight:600;color:var(--coral);margin-top:6px}
 .dlist q{display:block;font:italic 14px/1.4 var(--serif);color:var(--mut)}
 .dlist small{display:block;font-size:12px;color:var(--mut);margin-top:3px}
 .dlist .ib svg{width:20px;height:20px}
@@ -510,6 +512,9 @@ async function openReader(id){
   const buf=await st.file(id);if(!buf)throw new Error('The book file is missing.');
   R.book?.dispose();R={book:await openBook(buf,meta.fmt),meta,ch:0,page:0,pages:1,W:1,cache:new Map(),ret:null};
   cols.lang=R.book.lang||'';$('#rtitle').textContent=meta.title;ls.set('open',id);applySettings();
+  try{let smp='';for(const i of [Math.floor(R.book.count/2),0,R.book.count-1])if(smp.length<40000)smp+=' '+(await R.book.text(i)).slice(0,20000);R.lang=detectLang(smp)}catch{}
+  if(!R.lang){const l=(R.book.lang||'').slice(0,2).toLowerCase();R.lang=['en','es','ru'].includes(l)?l:''}
+  if(R.lang==='es')getEs();
   $('#busy').hidden=true;
   await showChapter(meta.pos?.ch||0,{pct:meta.pos?.pct||0});
   const bk=R.book;setTimeout(()=>buildIndex(bk),400);
@@ -572,23 +577,24 @@ function sentenceAt(hit){
  while((m=re.exec(text))){const e=m.index+m[0].length;if(e<=idx)start=e;else{end=e;break}}
  let endNode=nodes[nodes.length-1][0],endOff=endNode.data.length;
  for(const [n,o] of nodes){if(end<=o+n.data.length){endNode=n;endOff=end-o;break}}
- return{text:text.slice(start,end).replace(/\s+/g,' ').trim(),endNode,endOff};
+ const w=norm(hit.word);let occ=0;for(const mm of text.slice(start,idx).matchAll(WRE))if(norm(mm[0])===w)occ++;
+ return{text:text.slice(start,end).replace(/\s+/g,' ').trim(),endNode,endOff,occ};
 }
 function relayout(){if(!R.book)return;const keep=R.page;measure();R.page=clamp(keep,0,R.pages-1);view.scrollLeft=R.page*R.W;foot()}
 const LANG={ru:'Russian',en:'English'};
 const inFrame=(()=>{try{return window.top!==window}catch{return true}})();
 const tErr=()=>inFrame?'Translation works in the installed app. This preview inside Claude can’t go online.':'Couldn’t translate. Check your internet connection and try again.';
-function srcGuess(t){const l=(R.book?.lang||'').slice(0,2).toLowerCase();if(l&&/^[a-z]{2}$/.test(l))return l;return /[Ѐ-ӿ]/.test(t)?'ru':'en'}
+function srcGuess(t){if(/[\u0400-\u04FF]/.test(t))return'ru';if(R.lang)return R.lang;const l=(R.book?.lang||'').slice(0,2).toLowerCase();if(l&&/^[a-z]{2}$/.test(l))return l;return /[Ѐ-ӿ]/.test(t)?'ru':'en'}
 const tcache=new Map();
-async function translate(text){
- const tl=S.tl,key=tl+'|'+text;if(tcache.has(key))return tcache.get(key);
+async function translate(text,sl){
+ sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
  let res;
  try{
-  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl='+tl+'&hl=en&dt=t&dt=bd&q='+encodeURIComponent(text));
+  const r=await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl='+sl+'&tl='+tl+'&hl=en&dt=t&dt=bd&q='+encodeURIComponent(text));
   if(!r.ok)throw new Error(r.status);const d=await r.json();
   res={text:(d[0]||[]).map(x=>x&&x[0]).filter(Boolean).join(''),dict:(d[1]||[]).map(e=>({pos:e[0]||'',terms:(e[1]||[]).slice(0,5),base:typeof e[3]==='string'?e[3]:''})),src:d[2]||''};
  }catch{
-  const src=srcGuess(text);if(src===tl)return{text,dict:[],src};
+  const src=sl!=='auto'?sl:srcGuess(text);if(src===tl)return{text,dict:[],src};
   const r=await fetch('https://api.mymemory.translated.net/get?q='+encodeURIComponent(text.slice(0,480))+'&langpair='+src+'|'+tl);
   const d=await r.json();const t=d?.responseData?.translatedText;if(!t||d.responseStatus>=400)throw new Error('failed');
   res={text:t,dict:[],src};
@@ -638,34 +644,52 @@ const stemRu=(()=>{
 const norm=w=>w.toLowerCase().replace(/’/g,"'").replace(/'s$/,'').replace(/^['\-]+|['\-]+$/g,'');
 const kc=new Map();
 function wkey(w){
- w=norm(w);let k=kc.get(w);if(k)return k;
+ w=norm(w);const L=R.lang||'en',ck=L+'|'+w;let k=kc.get(ck);if(k)return k;
  if(/[Ѐ-ӿ]/.test(w))k='ru:'+stemRu(w.replace(/ё/g,'е'));
+ else if(L==='es')k='es:'+(R.formRoot?.get(w)||w);
  else if(/^[a-z'\-]+$/.test(w))k='en:'+stemEn(IRR[w]||w);
  else k='xx:'+w;
- kc.set(w,k);return k;
+ kc.set(ck,k);return k;
 }
+function detectLang(t){
+ if(!t)return'';const c=re=>(t.match(re)||[]).length;
+ if(c(/[Ѐ-ӿ]/g)>t.length*.2)return'ru';
+ const es=c(/(^|[^\p{L}])(el|los|las|que|del|una|por|con|para|pero|como|más|está|muy|también|había|cuando)(?=[^\p{L}]|$)/giu)+2*c(/[ñ¿¡]/g);
+ const en=c(/(^|[^\p{L}])(the|and|of|that|was|with|his|her|you|they|have|this|from|which|were)(?=[^\p{L}]|$)/giu);
+ return es>en*1.2?'es':en?'en':'';
+}
+let esP=null;
+function getEs(){if(!esP)esP=new Promise(res=>{if(window.esCompromise)return res(window.esCompromise);const s=document.createElement('script');s.src='es-compromise.js';s.onload=()=>res(window.esCompromise||null);s.onerror=()=>{esP=null;res(null)};document.head.appendChild(s)});return esP}
+function* chunks(t,n){for(let i=0;i<t.length;){let j=Math.min(t.length,i+n);if(j<t.length){const k=t.lastIndexOf('. ',j);if(k>i+n/4)j=k+1}yield t.slice(i,j);i=j}}
 const WRE=/\p{L}[\p{L}\p{M}'’\-]*/gu;
 
 /* whole-book word index for frequency */
 async function buildIndex(book){
- const map=new Map();let total=0;
+ const fc=new Map();let total=0;const es=R.lang==='es'?await getEs():null;const fr=es?new Map():null;
  for(let i=0;i<book.count;i++){
   if(R.book!==book)return;
   let t='';try{t=await book.text(i)}catch{}
-  for(const m of t.matchAll(WRE)){const f=norm(m[0]);if(!f)continue;const k=wkey(f);let e=map.get(k);if(!e){e={n:0,f:new Map()};map.set(k,e)}e.n++;e.f.set(f,(e.f.get(f)||0)+1);total++}
+  for(const m of t.matchAll(WRE)){const f=norm(m[0]);if(!f)continue;fc.set(f,(fc.get(f)||0)+1);total++}
+  if(es)for(const part of chunks(t,15000)){
+   try{const d=es(part);d.compute('root');for(const x of d.json())for(const term of x.terms||[]){const f=norm(term.text||''),r=String(term.root||term.normal||'').toLowerCase();if(!f||!r)continue;let mm=fr.get(f);if(!mm)fr.set(f,mm=new Map());mm.set(r,(mm.get(r)||0)+1)}}catch{}
+   await new Promise(r=>setTimeout(r,0));if(R.book!==book)return;
+  }
   await new Promise(r=>setTimeout(r,0));
  }
- if(R.book===book){R.index={map,total};if(W&&!$('#wpanel').hidden)renderW()}
+ if(R.book!==book)return;
+ if(fr){const best=new Map();for(const [f,mm] of fr){let b='',n=-1;for(const [r,c] of mm)if(c>n){b=r;n=c}best.set(f,b)}R.formRoot=best;kc.clear()}
+ const map=new Map();for(const [f,c] of fc){const k=wkey(f);let e=map.get(k);if(!e)map.set(k,e={n:0,f:new Map()});e.n+=c;e.f.set(f,(e.f.get(f)||0)+c)}
+ R.index={map,total};paintDict();if(W&&!$('#wpanel').hidden)renderW();
 }
 
 /* personal dictionary */
 let DICT=ls.get('dict',[]);if(!Array.isArray(DICT))DICT=[];
 const saveDict=()=>{ls.set('dict',DICT);paintDict()};
-const dictHas=k=>DICT.some(d=>d.k===k);
+
 function paintDict(){
  try{
   if(!(window.Highlight&&CSS.highlights))return;CSS.highlights.delete('dw');
-  if(!DICT.length||!R.book)return;const keys=new Set(DICT.map(d=>d.k)),ranges=[];
+  if(!DICT.length||!R.book)return;const keys=new Set(DICT.flatMap(d=>d.ks||[d.k])),ranges=[];
   const tw=document.createTreeWalker(cols,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   for(let n;(n=tw.nextNode());)for(const m of n.data.matchAll(WRE))if(keys.has(wkey(m[0]))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);ranges.push(r)}
   if(ranges.length)CSS.highlights.set('dw',new Highlight(...ranges));
@@ -674,47 +698,102 @@ function paintDict(){
 
 /* word panel */
 let W=null,wSeq=0;
+/* English grammar from the sentence (compromise library, loaded on first use) */
+let nlpP=null;
+function getNlp(){if(!nlpP)nlpP=new Promise(res=>{if(window.nlp)return res(window.nlp);const s=document.createElement('script');s.src='compromise.js';s.onload=()=>res(window.nlp||null);s.onerror=()=>{nlpP=null;res(null)};document.head.appendChild(s)});return nlpP}
+const POS=[['Modal','modal verb'],['Copula','verb'],['Verb','verb'],['ProperNoun','name'],['Pronoun','pronoun'],['Noun','noun'],['Adjective','adjective'],['Adverb','adverb'],['Preposition','preposition'],['Conjunction','conjunction'],['Determiner','determiner'],['Value','number'],['Expression','interjection']];
+function adjBase(w){
+ if(IRR[w])return IRR[w];const m=/^(.+?)(iest|ier|est|er)$/.exec(w);if(!m||m[1].length<2)return w;const b=m[1];
+ if(m[2][0]==='i')return b+'y';
+ if(/([bdgmnprt])\1$/.test(b))return b.slice(0,-1);
+ if(/e$/.test(b))return b+'e';
+ if(/[^aeiou]l$/.test(b)||/rg$/.test(b)||b==='strang')return b+'e';
+ if(/(^|[^aeiou])[aeiou][^aeiouwxy]$/.test(b))return b+'e';
+ return b;
+}
+async function analyzeEn(sent,word,occ){
+ const nlp=await getNlp();if(!nlp)return null;
+ try{
+  const w=norm(word);
+  const terms=nlp(sent||word).json().flatMap(s=>s.terms||[]);
+  const c=terms.filter(t=>norm(t.normal||t.text||'')===w);
+  const t=c[Math.min(occ||0,c.length-1)]||nlp(word).json().flatMap(s=>s.terms||[])[0];
+  const tags=t?.tags||[];
+  const pos=(POS.find(p=>tags.includes(p[0]))||[])[1]||'';
+  let lemma=w;
+  const ger=tags.includes('Gerund');const P=ger?'verb':pos;
+  if(P==='verb'){const v=nlp(w).tag('Verb').verbs().toInfinitive().text().trim().toLowerCase();if(v&&!/\s/.test(v))lemma=v}
+  else if(P==='noun'&&tags.includes('Plural')){const s=nlp(w).tag('Noun').tag('Plural').nouns().toSingular().text().trim().toLowerCase();if(s&&!/\s/.test(s))lemma=s}
+  else if(P==='adjective'&&(tags.includes('Comparative')||tags.includes('Superlative')||/(er|est)$/.test(w)))lemma=adjBase(w);
+  if(lemma===w&&IRR[w]&&(P==='verb'||P==='noun'))lemma=IRR[w];
+  return{lemma,pos:P};
+ }catch{return null}
+}
+async function analyzeEs(sent,word,occ){
+ const es=await getEs();if(!es)return null;
+ try{
+  const d=es(sent||word);d.compute('root');const w=norm(word);
+  const terms=d.json().flatMap(x=>x.terms||[]).filter(t=>t.text);
+  const c=terms.filter(t=>norm(t.text)===w);const t=c[Math.min(occ||0,c.length-1)];if(!t)return null;
+  const tags=t.tags||[];let pos=(POS.find(p=>tags.includes(p[0]))||[])[1]||'';if(tags.includes('Auxiliary'))pos='verb';
+  return{lemma:String(t.root||t.normal||w).toLowerCase(),pos};
+ }catch{return null}
+}
+/* dictionary entries: base form + all keys that should be highlighted + example sentences */
+const keysOf=d=>d.ks||[d.k];
+const exOf=d=>d.ex||(d.ctx?[{s:d.ctx,book:d.book||''}]:[]);
+const findEntry=ks=>DICT.find(d=>keysOf(d).some(k=>ks.includes(k)));
 function renderW(){
  if(!W)return;
- $('#wword').textContent=W.word;$('#wlem').textContent=W.lemma;
+ $('#wword').textContent=W.lemma!==norm(W.word)?`${W.word} → form of “${W.lemma}”`:W.word;
+ $('#wlem').textContent=W.lemma;
  $('#wpos').textContent=W.pos;$('#wpos').hidden=!W.pos;
  $('#wmain').textContent=W.same?`Already in ${LANG[S.tl]}`:(W.tr||(W.err?'':'Translating…'));
- $('#wdict').innerHTML=(W.dict||[]).map(d=>`<p><i>${esc(d.pos)}${d.base&&d.base!==W.lemma?' · '+esc(d.base):''}</i> ${esc(d.terms.join(', '))}</p>`).join('');
+ $('#wdict').innerHTML=(W.dict||[]).map(d=>`<p><i>${esc(d.pos)}</i> ${esc(d.terms.join(', '))}</p>`).join('');
  $('#wmsg').textContent=W.err||'';
- const e=R.index?.map.get(W.k);
  if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
- else if(!e)$('#wfreq').textContent='Not found elsewhere in this book.';
- else{const forms=[...e.f].sort((a,b)=>b[1]-a[1]);
-  $('#wfreq').innerHTML=`<b>${e.n===1?'Once':e.n+' times'}</b> in this book${forms.length>1?' · '+forms.slice(0,6).map(([f,n])=>`${esc(f)} ${n}`).join(' · '):''}`}
- const inD=dictHas(W.k);const b=$('#wadd');b.classList.toggle('on',inD);b.textContent=inD?'✓ In your dictionary · tap to remove':'+ Add to dictionary';
+ else{
+  const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
+  const forms=[...f].sort((a,b)=>b[1]-a[1]);
+  $('#wfreq').innerHTML=n?`<b>${n===1?'Once':n+' times'}</b> in this book${forms.length>1?' · '+forms.slice(0,6).map(([x,c])=>`${esc(x)} ${c}`).join(' · '):''}`:'Not found elsewhere in this book.';
+ }
+ const e=findEntry(W.ks);const b=$('#wadd');b.classList.toggle('on',!!e);b.textContent=e?'✓ In your dictionary · tap to remove':'+ Add to dictionary';
+ const x=$('#wex');const can=e&&W.ctx&&!exOf(e).some(v=>v.s===W.ctx);x.hidden=!can;
 }
 async function translateWord(hit){
  const seq=++wSeq;mark(hit.range);
- const low=hit.word.toLowerCase();
- W={word:hit.word,k:wkey(hit.word),lemma:IRR[norm(low)]||low,pos:'',tr:'',dict:[],ctx:sentenceAt(hit)?.text||''};
+ const low=norm(hit.word);const sa=sentenceAt(hit);
+ W={word:hit.word,lemma:IRR[low]||low,pos:'',tr:'',dict:[],ctx:sa?.text||'',ks:[wkey(hit.word)]};
  renderW();$('#wpanel').hidden=false;
+ const lang=/[\u0400-\u04FF]/.test(hit.word)?'ru':(R.lang||(/^[a-z'’\-]+$/i.test(hit.word)?'en':''));
+ const an=lang==='es'?analyzeEs:lang==='en'?analyzeEn:null;
+ if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.local=true}}
+ W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
-  const t=await translate(low);if(seq!==wSeq)return;
+  const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
-  W.tr=t.text;W.dict=t.dict;
-  const d0=t.dict[0];if(d0){W.pos=d0.pos;if(d0.base)W.lemma=d0.base}
+  W.tr=t.text;
+  const p=W.pos;W.dict=p?[...t.dict].sort((a,b)=>(b.pos===p)-(a.pos===p)):t.dict;
+  if(!W.local){const d0=t.dict[0];if(d0){W.pos=d0.pos;if(d0.base){W.lemma=d0.base;W.ks=[...new Set([wkey(hit.word),wkey(d0.base)])]}}}
  }catch{if(seq===wSeq)W.err=tErr()}
  if(seq===wSeq)renderW();
 }
 function dictToggle(){
- if(!W)return;
- if(dictHas(W.k)){DICT=DICT.filter(d=>d.k!==W.k);toast('Removed from your dictionary')}
- else{
-  const e={k:W.k,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ctx:W.ctx,book:R.meta?.title||'',tl:S.tl,at:Date.now()};
-  DICT.unshift(e);toast(`“${W.lemma}” added to your dictionary`);
-  if(!W.same&&W.lemma&&W.lemma!==W.word.toLowerCase())translate(W.lemma).then(t=>{if(t.text&&!(t.src&&t.src.slice(0,2)===S.tl)){e.tr=t.text;saveDict()}}).catch(()=>{});
- }
+ if(!W)return;const e=findEntry(W.ks);
+ if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
+ else{DICT.unshift({k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();
+}
+function addExample(){
+ if(!W)return;const e=findEntry(W.ks);if(!e||!W.ctx)return;
+ e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:R.meta?.title||''});
+ e.ks=[...new Set([...keysOf(e),...W.ks])];
+ saveDict();renderW();toast('Example saved');
 }
 function dictSheet(){
  const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- const rows=DICT.map((d,i)=>`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p>${d.ctx?`<q>${esc(d.ctx)}</q>`:''}<small>${esc(d.book)}</small></div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`).join('');
- openSheet(`<h3>My dictionary <button class="x" data-act="close">Close</button></h3>${DICT.length?`<div class="row" style="border:0;padding-top:0"><span>${DICT.length} ${DICT.length===1?'word':'words'}</span><button class="x" data-act="dcopy">Copy list</button></div>`:''}<div class="dlist">${rows||'<p style="color:var(--mut)">No words yet. While reading, tap a word and choose “Add to dictionary”. Saved words are highlighted in every book.</p>'}</div>`);
+ const rows=DICT.map((d,i)=>`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q><small>${esc(v.book)}</small>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`).join('');
+ openSheet(`<h3>My dictionary <button class="x" data-act="close">Close</button></h3>${DICT.length?`<div class="row" style="border:0;padding-top:0"><span>${DICT.length} ${DICT.length===1?'word':'words'}</span><button class="x" data-act="dcopy">Copy list</button></div>`:''}<div class="dlist">${rows||'<p style="color:var(--mut)">No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.</p>'}</div>`);
  panel.onclick=e=>{const b=e.target.closest('[data-dx]');if(!b)return;DICT.splice(+b.dataset.dx,1);saveDict();if(W&&!$('#wpanel').hidden)renderW();dictSheet()};
 }
 async function translateSentence(hit){
@@ -803,8 +882,9 @@ document.addEventListener('click',e=>{
  else if(a==='ui'){closeWord();reader.classList.toggle('ui')}
  else if(a==='wclose')closeWord();
  else if(a==='dadd')dictToggle();
+ else if(a==='dex')addExample();
  else if(a==='dict')dictSheet();
- else if(a==='dcopy'){const txt=DICT.map(d=>[d.w,d.pos,d.tr,d.ctx].join('\t')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into Notes or a spreadsheet.'),()=>toast('Copying isn’t allowed here'))}catch{toast('Copying isn’t allowed here')}}
+ else if(a==='dcopy'){const txt=DICT.map(d=>[d.w,d.pos,d.tr,(d.ex||(d.ctx?[{s:d.ctx}]:[])).map(v=>v.s).join(' | ')].join('\t')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into Notes or a spreadsheet.'),()=>toast('Copying isn’t allowed here'))}catch{toast('Copying isn’t allowed here')}}
 });
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
 $('#file').addEventListener('change',e=>{const fs=[...e.target.files];e.target.value='';if(fs.length)addFiles(fs)});
@@ -818,7 +898,7 @@ document.addEventListener('drop',e=>{e.preventDefault();const fs=[...(e.dataTran
  const last=ls.get('open',null);if(last&&await st.get(last).catch(()=>null))openReader(last);
  try{if('serviceWorker' in navigator&&window.top===window&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch{}
 })();
-window.__R=()=>R;window.__wk=wkey;
+window.__R=()=>R;window.__wk=wkey;window.__an=analyzeEn;
 }
 </script>
 </body>
