@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v21 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v22 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -308,6 +308,32 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lstats .hot{background:var(--plum);color:#fff}.lstats .hot span{color:#c9c7e6}
 .lgoal{font-size:14px;color:var(--mut);margin:4px 0 6px}
 .lbar{height:8px;border-radius:4px;background:var(--card);overflow:hidden;margin-bottom:18px}.lbar i{display:block;height:100%;background:var(--coral)}
+.st h4{font:600 13px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:22px 4px 8px}
+.st h3+h4{margin-top:8px}
+.sgrp{background:var(--card);border-radius:14px;overflow:hidden}
+.srow{display:flex;align-items:center;gap:10px;min-height:52px;padding:10px 14px;width:100%;border:0;background:none;text-align:left;font-size:16px;color:var(--ink)}
+.srow+.srow,.sedit+.srow{border-top:1px solid var(--line)}
+.stx{flex:1;display:flex;flex-direction:column;gap:2px}
+.stx b{font-weight:600;font-size:16px}
+.stx small{color:var(--mut);font-size:13px;line-height:1.35}
+.sval{color:var(--mut);font-size:13px;margin-top:2px;font-variant-numeric:tabular-nums;display:inline-flex;align-items:center;gap:6px}
+.sval .dot{width:7px;height:7px;border-radius:50%;background:#34a853;display:inline-block}.sval .dot.off{background:var(--mut);opacity:.5}
+.sbtn{flex:none;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:34px;padding:0 14px;font-size:14px;font-weight:600}
+.sbtn.pri{background:var(--plum);border-color:var(--plum);color:#fff}
+.sbtn.srm{border-color:transparent;background:none;color:#d93b2b;margin-left:auto;padding:0 4px}
+.sedit{padding:0 14px 14px}
+.sedit input{display:block;width:100%;font:16px/1.4 var(--sans);padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.sacts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sact{color:var(--plum);font-weight:600;cursor:pointer}
+@media(prefers-color-scheme:dark){.sact{color:#b9b6f0}}
+:root[data-theme=dark] .sact{color:#b9b6f0}:root[data-theme=light] .sact{color:var(--plum)}
+.sact:disabled{opacity:.5}
+.st .seg{background:var(--bg)}
+.st .seg button{min-height:34px;font-size:14px}
+.st .seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sfoot{color:var(--mut);font-size:13px;line-height:1.45;margin:8px 4px 0}
+.sfoot:empty{display:none}
+.sfoot b{color:var(--ink);font-weight:600}
 .lbtn{width:100%;min-height:54px;border:0;border-radius:14px;font-weight:700;font-size:17px;margin-bottom:10px;background:var(--coral);color:#1c1020}
 .lbtn.sec{background:var(--card);color:var(--ink)}
 .lbtn:disabled{opacity:.4}
@@ -1376,24 +1402,30 @@ function unb64(t){const s=atob(t);const u=new Uint8Array(s.length);for(let i=0;i
 const fmtSize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' KB';
 function appSettings(){
  BK=null;
- openSheet(`<div class="bk"><h3>Settings <button class="x" data-act="close">Close</button></h3>
+ const keyRow=(id,name,desc,key,edit,inp,ph)=>{
+  const set=!!key;
+  const head=`<div class="srow"><div class="stx"><b>${name}</b><small>${desc}</small><span class="sval">${set?`<i class="dot"></i>Key ••••${esc(key.slice(-4))}`:'<i class="dot off"></i>No key'}</span></div>${edit?'':`<button class="sbtn" data-act="${id}rep">${set?'Change':'Add key'}</button>`}</div>`;
+  const body=edit?`<div class="sedit"><input id="${inp}" type="password" placeholder="${ph}" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="sacts"><button class="sbtn pri" data-act="${id}save">Save and test</button><button class="sbtn" data-act="${id}cancel">Cancel</button>${set?`<button class="sbtn srm" data-act="${id}del">Remove key</button>`:''}</div></div>`:'';
+  return head+body;
+ };
+ openSheet(`<div class="st"><h3>Settings <button class="x" data-act="close">Done</button></h3>
  <h4>Translation</h4>
- <p style="margin-top:4px"><b>Gemini</b> translates the word in the context of its sentence. ${gemkey()?'':'Paste a Gemini API key from Google AI Studio.'}</p>
- ${gemkey()&&!GEMEDIT?`<div class="row" style="border:0;padding-top:0"><span>Gemini key saved · ••••${esc(gemkey().slice(-4))}</span></div><div class="acts2" style="margin-bottom:6px"><button data-act="gmrep">Replace key</button><button data-act="gmdel">Remove key</button></div>`
- :`<label class="fl" style="font-weight:400"><input id="gm" type="password" placeholder="Gemini API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="acts2" style="margin-bottom:6px"><button data-act="gmsave">Save and test</button><button data-act="${gemkey()?'gmcancel':'gmdel'}" ${gemkey()?'':'disabled'}>${gemkey()?'Cancel':'Remove key'}</button></div>`}
- <p id="gmst" style="margin:6px 0 16px"></p>
- <div class="row" style="border:0;padding-top:0"><span>Translate to</span><div class="seg">${[['ru','Russian'],['en','English']].map(([v,l])=>`<button data-tlv="${v}" class="${S.tl===v?'on':''}">${l}</button>`).join('')}</div></div>
- <p>${gkey()?'Using <b>Google Cloud Translation</b> with your key.':'Using the free Google Translate. Paste a Google Cloud Translation API key to use the official, more reliable service.'} The key is stored only on this phone.</p>
- ${gkey()&&!GKEDIT?`<div class="row" style="border:0;padding-top:0"><span>Key saved · ••••${esc(gkey().slice(-4))}</span></div>
- <div class="acts2" style="margin-bottom:6px"><button data-act="gkrep">Replace key</button><button data-act="gkdel">Remove key</button></div>`
- :`<label class="fl" style="font-weight:400"><input id="gk" type="password" placeholder="Google Cloud API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
- <div class="acts2" style="margin-bottom:6px"><button data-act="gksave">Save and test</button><button data-act="${gkey()?'gkcancel':'gkdel'}" ${gkey()?'':'disabled'}>${gkey()?'Cancel':'Remove key'}</button></div>`}
- <p id="gkst" style="margin:6px 0 18px"></p>
- <h4>Backup</h4><p>Saves your reading places, dictionary, learning progress and settings${BKBOOKS?', plus the books themselves,':''} into one file. In the share menu choose <b>Save to Files → iCloud Drive</b>.</p>
- <div class="row" style="border:0;padding-top:0"><span>Include books</span><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
- <button class="lbtn" id="bkmake" data-act="bkmake">Create backup</button>
- <h4 style="margin-top:22px">Restore</h4><p>Choose a backup file from Files or iCloud Drive. You’ll be asked to confirm before anything changes.</p>
- <button class="lbtn sec" data-act="bkrestore">Restore from backup</button></div>`);
+ <div class="sgrp"><div class="srow"><div class="stx"><b>Translate to</b></div><div class="seg">${[['ru','Russian'],['en','English']].map(([v,l])=>`<button data-tlv="${v}" class="${S.tl===v?'on':''}">${l}</button>`).join('')}</div></div></div>
+ <h4>API keys</h4>
+ <div class="sgrp">
+ ${keyRow('gm','Gemini','Translates a word in the context of its sentence',gemkey(),GEMEDIT,'gm','Gemini API key from Google AI Studio')}
+ ${keyRow('gk','Google Cloud Translation',gkey()?'Translates words and sentences':'Without a key, the free Google Translate is used',gkey(),GKEDIT,'gk','Google Cloud API key')}
+ </div>
+ <p class="sfoot" id="gmst"></p><p class="sfoot" id="gkst"></p>
+ <p class="sfoot">Keys are stored only on this phone and are not included in backups.</p>
+ <h4>Backup</h4>
+ <div class="sgrp">
+ <div class="srow"><div class="stx"><b>Include books</b><small>${BKBOOKS?'Larger file, books restored too':'Only progress, dictionary and settings'}</small></div><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
+ <button class="srow sact" id="bkmake" data-act="bkmake">Create backup</button>
+ <button class="srow sact" data-act="bkrestore">Restore from backup…</button>
+ </div>
+ <p class="sfoot">A backup saves your reading places, dictionary, learning progress and settings into one file. In the share menu choose <b>Save to Files → iCloud Drive</b>. Before restoring, you’ll be asked to confirm.</p>
+ </div>`);
  panel.onclick=e=>{const tv=e.target.closest('[data-tlv]');if(tv){S.tl=tv.dataset.tlv;ls.set('settings',S);tcache.clear();setTimeout(prefetchEx,300);appSettings();toast(`Translating to ${LANG[S.tl]}`);return}const b=e.target.closest('[data-bkb]');if(!b)return;BKBOOKS=b.dataset.bkb==='1';ls.set('bkbooks',BKBOOKS);appSettings()};
 }
 async function makeBackup(){
