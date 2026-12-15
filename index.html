@@ -190,6 +190,35 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .dlg .acts .danger{background:#d93b2b;color:#fff}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 70px);pointer-events:none;transform:translateX(-50%);background:#1c1b22;color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.3)}
 </style>
+<style>
+#dictv{position:fixed;inset:0;z-index:8;background:var(--bg);color:var(--ink);overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.dh{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(var(--st) + 30px) max(14px,var(--sr)) 10px max(6px,var(--sl));border-bottom:1px solid var(--line)}
+.dht{display:flex;align-items:center;gap:6px}
+.dht b{flex:1;font:700 24px/1.1 var(--serif)}
+.dht .x{border:0;background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600}
+.dht .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dq{width:100%;margin:10px 0 2px 8px;width:calc(100% - 8px);font-size:16px;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0 0 8px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:none;border-radius:999px;min-height:38px;padding:0 14px;font-size:15px;white-space:nowrap}
+.chips button.on{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600}
+.chips button span{opacity:.65;margin-left:4px}
+.chips select{flex:none;min-height:38px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:15px;padding:0 12px;max-width:70vw}
+#dl{padding:0 max(18px,var(--sr)) calc(var(--sb) + 30px) max(18px,var(--sl))}
+.fq{display:inline-block;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;background:var(--card);color:var(--mut)}
+.fq.vo{background:#ff6a4d;color:#1c1020}.fq.of{background:#ffc94d;color:#2b2000}.fq.so{background:#cfe3f7;color:#16324d}.fq.ra{background:var(--card);color:var(--mut)}
+.dempty{color:var(--mut);padding:28px 0}
+</style>
+<div id="dictv" hidden>
+<div class="dh">
+<div class="dht"><button class="ib" data-act="dclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b>My dictionary</b><button class="x" data-act="dcopy">Copy list</button></div>
+<input id="dq" type="search" placeholder="Search words, translations, examples" autocomplete="off">
+<div class="chips" id="cf"></div>
+<div class="chips" id="cp"></div>
+<div class="chips" id="cb"></div>
+</div>
+<div id="dl" class="dlist"></div>
+</div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
 <input type="file" id="file" multiple hidden accept=".epub,.fb2,.zip,application/epub+zip,application/x-fictionbook+xml,application/zip,application/xml,text/xml,application/octet-stream">
@@ -679,7 +708,7 @@ async function buildIndex(book){
  if(R.book!==book)return;
  if(fr){const best=new Map();for(const [f,mm] of fr){let b='',n=-1;for(const [r,c] of mm)if(c>n){b=r;n=c}best.set(f,b)}R.formRoot=best;kc.clear()}
  const map=new Map();for(const [f,c] of fc){const k=wkey(f);let e=map.get(k);if(!e)map.set(k,e={n:0,f:new Map()});e.n+=c;e.f.set(f,(e.f.get(f)||0)+c)}
- R.index={map,total};paintDict();if(W&&!$('#wpanel').hidden)renderW();
+ R.index={map,total};refreshFreq();paintDict();if(W&&!$('#wpanel').hidden)renderW();
 }
 
 /* personal dictionary */
@@ -781,7 +810,7 @@ async function translateWord(hit){
 function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
- else{DICT.unshift({k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});toast(`“${W.lemma}” added with this sentence as an example`)}
+ else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();
 }
 function addExample(){
@@ -790,12 +819,41 @@ function addExample(){
  e.ks=[...new Set([...keysOf(e),...W.ks])];
  saveDict();renderW();toast('Example saved');
 }
-function dictSheet(){
- const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- const rows=DICT.map((d,i)=>`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q><small>${esc(v.book)}</small>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`).join('');
- openSheet(`<h3>My dictionary <button class="x" data-act="close">Close</button></h3>${DICT.length?`<div class="row" style="border:0;padding-top:0"><span>${DICT.length} ${DICT.length===1?'word':'words'}</span><button class="x" data-act="dcopy">Copy list</button></div>`:''}<div class="dlist">${rows||'<p style="color:var(--mut)">No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.</p>'}</div>`);
- panel.onclick=e=>{const b=e.target.closest('[data-dx]');if(!b)return;DICT.splice(+b.dataset.dx,1);saveDict();if(W&&!$('#wpanel').hidden)renderW();dictSheet()};
+const FQ=[['vo','Very often'],['of','Often'],['so','Sometimes'],['ra','Rare']];
+function fcat(d){const f=d.freq;if(!f||!f.total)return'';const r=f.n/f.total*1e4;return r>=10?'vo':r>=3?'of':r>=1?'so':'ra'}
+function pgrp(p){p=(p||'').toLowerCase();return/verb/.test(p)?'verb':/noun|name/.test(p)?'noun':/adj/.test(p)?'adjective':p?'other':''}
+const DF=Object.assign({q:'',f:'all',p:'all',b:'all',s:'new'},ls.get('dfilter',{}));
+function countKs(ks){if(!R.index)return null;let n=0;for(const k of new Set(ks)){const e=R.index.map.get(k);if(e)n+=e.n}return n}
+function refreshFreq(){
+ if(!R.index||!R.meta)return;const t=R.meta.title;let ch=false;
+ for(const d of DICT){if(d.freq?d.freq.book===t:exOf(d).some(v=>v.book===t)){const n=countKs(keysOf(d));if(n!=null&&(!d.freq||d.freq.n!==n||d.freq.total!==R.index.total)){d.freq={n,total:R.index.total,book:t};ch=true}}}
+ if(ch)ls.set('dict',DICT);
 }
+function openDict(){$('#dq').value=DF.q;$('#dictv').hidden=false;$('#dictv').scrollTop=0;renderDict()}
+function renderDict(){
+ ls.set('dfilter',DF);
+ const books=[...new Set(DICT.flatMap(d=>exOf(d).map(v=>v.book).concat(d.freq?[d.freq.book]:[])).filter(Boolean))];
+ if(DF.b!=='all'&&!books.includes(DF.b))DF.b='all';
+ const q=DF.q.trim().toLowerCase();
+ const base=DICT.filter(d=>(DF.b==='all'||exOf(d).some(v=>v.book===DF.b)||d.freq?.book===DF.b)&&(!q||[d.w,d.tr,d.form,...exOf(d).map(v=>v.s)].join(' ').toLowerCase().includes(q)));
+ const cnt=(fn)=>base.filter(fn).length;
+ const chip=(grp,v,l,n)=>`<button data-g="${grp}" data-v="${esc(v)}" class="${DF[grp]===v?'on':''}">${esc(l)}${n!=null?`<span>${n}</span>`:''}</button>`;
+ $('#cf').innerHTML=chip('f','all','Any frequency',null)+FQ.map(([v,l])=>chip('f',v,l,cnt(d=>fcat(d)===v))).join('');
+ $('#cp').innerHTML=chip('p','all','All words',null)+[['verb','Verbs'],['noun','Nouns'],['adjective','Adjectives'],['other','Other']].map(([v,l])=>chip('p',v,l,cnt(d=>pgrp(d.pos)===v))).join('')+chip('s','new','Newest',null)+chip('s','az','A–Z',null);
+ $('#cb').innerHTML=books.length>1?`<select id="bsel" aria-label="Book"><option value="all">All books</option>${books.map(b=>`<option value="${esc(b)}" ${DF.b===b?'selected':''}>${esc(b)}</option>`).join('')}</select>`:'';
+ $('#cb').hidden=books.length<2;
+ let list=base.filter(d=>(DF.f==='all'||fcat(d)===DF.f)&&(DF.p==='all'||pgrp(d.pos)===DF.p));
+ if(DF.s==='az')list=[...list].sort((a,b)=>a.w.localeCompare(b.w));
+ const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q><small>${esc(v.book)}</small>`).join('')}</div><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></div>`}).join('')
+  :`<p class="dempty">${DICT.length?'No words match these filters.':'No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.'}</p>`;
+}
+$('#dq').addEventListener('input',e=>{DF.q=e.target.value;renderDict()});
+$('#dictv').addEventListener('click',e=>{
+ const c=e.target.closest('[data-g]');if(c){DF[c.dataset.g]=c.dataset.v;renderDict();return}
+ const b=e.target.closest('[data-dx]');if(b){const d=DICT[+b.dataset.dx];if(d){DICT.splice(+b.dataset.dx,1);saveDict();if(W&&!$('#wpanel').hidden)renderW();toast(`“${d.w}” removed`)}renderDict()}
+});
+$('#dictv').addEventListener('change',e=>{if(e.target.id==='bsel'){DF.b=e.target.value;renderDict()}});
 async function translateSentence(hit){
  closeWord();const s=sentenceAt(hit);if(!s||!s.text)return;
  const nx=s.endOff===s.endNode.data.length?s.endNode.nextSibling:null;
@@ -883,7 +941,8 @@ document.addEventListener('click',e=>{
  else if(a==='wclose')closeWord();
  else if(a==='dadd')dictToggle();
  else if(a==='dex')addExample();
- else if(a==='dict')dictSheet();
+ else if(a==='dict')openDict();
+ else if(a==='dclose')$('#dictv').hidden=true;
  else if(a==='dcopy'){const txt=DICT.map(d=>[d.w,d.pos,d.tr,(d.ex||(d.ctx?[{s:d.ctx}]:[])).map(v=>v.s).join(' | ')].join('\t')).join('\n');try{navigator.clipboard.writeText(txt).then(()=>toast('Copied. Paste it into Notes or a spreadsheet.'),()=>toast('Copying isn’t allowed here'))}catch{toast('Copying isn’t allowed here')}}
 });
 sheet.addEventListener('click',e=>{if(e.target===sheet)closeSheet()});
