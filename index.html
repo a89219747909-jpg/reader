@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v15 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v16 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -141,6 +141,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #wlem{font:700 27px/1.15 var(--serif)}
 #wpos{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rline)}
 #wctx{margin:8px 0 0;font-size:15px;color:var(--rmut)}#wctx b{display:block;font:600 19px/1.3 var(--sans);color:var(--rink)}
+#wrows{margin:4px 0 2px}
+.wrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:6px 0}
+.wrow+.wrow{border-top:1px solid var(--rline)}
+.wrow .w{font:700 24px/1.2 var(--serif)}
+.wrow .d{color:var(--rmut)}
+.wrow .t{font:600 20px/1.3 var(--sans)}
+.wrow .t.wait{color:var(--rmut);font-weight:400}
+.wrow .p{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--rline);align-self:center}
+#wctx,#wmain{display:none!important}
 #wform{margin:6px 0 0;font-size:15px;line-height:1.35;padding:6px 10px;border-radius:10px;background:var(--rline)}
 #wmain{font:600 19px/1.3 var(--sans);margin:8px 0 4px}
 #wdict{font-size:15px;line-height:1.45}
@@ -150,6 +159,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #wfreq{font-size:14px;margin:10px 0 12px;padding-top:10px;border-top:1px solid var(--rline);color:var(--rmut)}
 #wfreq b{color:var(--rink);font-size:17px}
 #wpick{margin:4px 0 12px}#wpick p{font-size:14px;color:var(--rmut);margin:0 0 8px}
+#wcustom{display:block;width:100%;margin-top:10px;font:16px/1.3 var(--sans);padding:10px 12px;border-radius:12px;border:1.5px solid var(--rline);background:var(--rbg);color:var(--rink)}
 #wpick .ch{display:flex;flex-wrap:wrap;gap:8px}
 #wpick button{border:1.5px solid var(--rline);background:none;color:var(--rink);border-radius:999px;min-height:40px;padding:0 14px;font-size:15px}
 #wpick button.on{background:var(--plum);border-color:var(--plum);color:#fff;font-weight:600}
@@ -162,7 +172,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div id="view"><div id="cols"></div></div>
 <div id="topzone" data-act="ui"></div>
 <div id="foot" data-act="ui"><span id="fch"></span><span id="fpg"></span></div>
-<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wctx" hidden></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><div id="wpick" hidden></div><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
+<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div id="wrows"></div><div class="wl" hidden><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wctx" hidden></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><div id="wpick" hidden><p>Tap one or more translations to save, or type your own:</p><div class="ch" id="wpc"></div><input id="wcustom" placeholder="Your own translation" autocomplete="off" spellcheck="false"></div><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
 <button id="back" hidden>← Back to where you were</button>
 <div id="bar">
 <button class="ib" data-act="lib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -994,7 +1004,15 @@ const exOf=d=>d.ex||(d.ctx?[{s:d.ctx,book:d.book||''}]:[]);
 const findEntry=ks=>DICT.find(d=>keysOf(d).some(k=>ks.includes(k)));
 function renderW(){
  if(!W)return;
- $('#wword').textContent=W.lemma!==norm(W.word)?`${W.word} → form of “${W.lemma}”`:W.word;
+ $('#wword').textContent='';
+ {const diff=norm(W.word)!==W.lemma;
+  const wait=W.err?'':'…';
+  const baseTr=W.same?`already in ${LANG[S.tl]}`:(W.basectx||(!diff&&W.ctxw)||W.tr||'');
+  const row=(w,t,pos)=>`<div class="wrow"><span class="w">${esc(w)}</span>${pos?`<span class="p">${esc(pos)}</span>`:''}<span class="d">—</span><span class="t ${t?'':'wait'}">${esc(t||wait)}</span></div>`;
+  let h='';
+  if(diff&&(W.ctxw||W.ctxPending))h+=row(W.word,W.ctxw,'');
+  h+=row(W.lemma,baseTr,W.pos);
+  $('#wrows').innerHTML=h;}
  $('#wlem').textContent=W.lemma;
  $('#wpos').textContent=W.pos;$('#wpos').hidden=!W.pos;
  $('#wform').textContent=W.form?'Form: '+W.form:'';$('#wform').hidden=!W.form;
@@ -1015,24 +1033,26 @@ function renderW(){
  const opts=[];const add=v=>{v=(v||'').trim();if(v&&!opts.some(o=>o.toLowerCase()===v.toLowerCase()))opts.push(v)};
  if(!W.same){add(W.basectx);add(W.ctxw);add(W.tr);for(const d of W.dict||[])for(const t of d.terms.slice(0,3))add(t)}
  W.picks=(W.picks||[]).filter(x=>opts.includes(x));
- const pk=$('#wpick');pk.hidden=!!e||!opts.length;
- if(!pk.hidden)pk.innerHTML=`<p>Tap one or more translations to save:</p><div class="ch">${opts.slice(0,8).map(o=>`<button data-act="wpick" data-v="${esc(o)}" class="${W.picks.includes(o)?'on':''}">${esc(o)}</button>`).join('')}</div>`;
+ const pk=$('#wpick');pk.hidden=!!e;
+ if(!pk.hidden)$('#wpc').innerHTML=opts.slice(0,8).map(o=>`<button data-act="wpick" data-v="${esc(o)}" class="${W.picks.includes(o)?'on':''}">${esc(o)}</button>`).join('');
  $('#wdict').hidden=!pk.hidden;
- b.disabled=!e&&opts.length>0&&!W.picks.length;
- b.textContent=e?'✓ In your dictionary · tap to remove':W.picks.length||!opts.length?'+ Add to dictionary':'Choose a translation first';
+ const cu=(W.custom||'').trim();
+ b.disabled=!e&&!W.picks.length&&!cu;
+ b.textContent=e?'✓ In your dictionary · tap to remove':W.picks.length||cu?'+ Add to dictionary':'Choose or type a translation';
  const x=$('#wex');const can=e&&W.ctx&&!exOf(e).some(v=>v.s===W.ctx);x.hidden=!can;
 }
 async function translateWord(hit){
  const seq=++wSeq;mark(hit.range);
  const low=norm(hit.word);const sa=sentenceAt(hit);
  W={word:hit.word,lemma:IRR[low]||low,pos:'',tr:'',dict:[],ctx:sa?.text||'',ks:[wkey(hit.word)]};
+ $('#wcustom').value='';
  renderW();$('#wpanel').hidden=false;
  const lang=/[\u0400-\u04FF]/.test(hit.word)?'ru':(R.lang||(/^[a-z'’\-]+$/i.test(hit.word)?'en':''));
  const an=lang==='es'?analyzeEs:lang==='en'?analyzeEn:null;
  if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.form=a.form||'';W.local=true}}
  W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
-  if(gkey()&&W.ctx)ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(c&&seq===wSeq){W.ctxw=c.word;renderW();resolveBase(seq,hit,sa?.occ||0)}}).catch(()=>{});
+  if(gkey()&&W.ctx){W.ctxPending=true;ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(seq!==wSeq)return;W.ctxPending=false;if(c){W.ctxw=c.word;resolveBase(seq,hit,sa?.occ||0)}renderW()}).catch(()=>{if(seq===wSeq){W.ctxPending=false;renderW()}})}
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
   W.tr=t.text;W.via=t.via||'';
@@ -1044,7 +1064,7 @@ async function translateWord(hit){
 function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
- else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});if(W.picks?.length)DICT[0].tr=W.picks.join(', ');else if(W.basectx||W.ctxw)DICT[0].tr=W.basectx||W.ctxw;toast(`“${W.lemma}” added with this sentence as an example`)}
+ else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});{const all=[...(W.picks||[]),...((W.custom||'').trim()?[W.custom.trim()]:[])];if(all.length)DICT[0].tr=all.join(', ');else if(W.basectx||W.ctxw)DICT[0].tr=W.basectx||W.ctxw}toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();setTimeout(prefetchEx,300);
 }
 function addExample(){
@@ -1450,6 +1470,7 @@ async function saveFile(t){
  try{const f=new File(['﻿'+t],name,{type:'text/csv'});if(navigator.canShare?.({files:[f]})){await navigator.share({files:[f]});return}}catch(e){if(e?.name==='AbortError')return}
  try{const u=URL.createObjectURL(new Blob(['﻿'+t],{type:'text/csv'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch{toast('Saving files isn’t allowed here. Use Copy instead.')}
 }
+$('#wcustom').addEventListener('input',e=>{if(W){W.custom=e.target.value;renderW()}});
 $('#dq').addEventListener('input',e=>{DF.q=e.target.value;renderDict()});
 $('#dictv').addEventListener('click',e=>{
  const c=e.target.closest('[data-g]');if(c){DF[c.dataset.g]=c.dataset.v;renderDict();return}
