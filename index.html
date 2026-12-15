@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v12 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v13 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -724,10 +724,27 @@ async function gtxDj(text,sl,tl){
  const t=(d.sentences||[]).map(x=>x.trans).filter(Boolean).join('');if(!t)throw new Error('google empty');
  return{text:t,dict:(d.dict||[]).map(e=>({pos:e.pos||'',terms:(e.terms||[]).slice(0,5),base:e.base_form||''})),src:d.src||'',via:'Google'};
 }
+const gkey=()=>{try{return localStorage.getItem('rdr.gkey')||''}catch{return''}};
+const unent=t=>{const e=document.createElement('textarea');e.innerHTML=t;return e.value};
+async function gcloud(text,sl,tl,key){
+ const body={q:text,target:tl,format:'text'};if(sl&&sl!=='auto')body.source=sl;
+ const r=await fetch('https://translation.googleapis.com/language/translate/v2?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let d=null;try{d=await r.json()}catch{}
+ if(!r.ok)throw new Error(d?.error?.message||('HTTP '+r.status));
+ const t=d?.data?.translations?.[0];if(!t?.translatedText)throw new Error('empty');
+ return{text:unent(t.translatedText),dict:[],src:t.detectedSourceLanguage||(sl!=='auto'?sl:''),via:'Google Cloud'};
+}
 async function translate(text,sl){
  sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
- let res=null;
- try{res=await gslot(()=>gtx(text,sl,tl))}catch{
+ let res=null;const k=gkey();
+ if(k){
+  try{
+   const single=!/\s/.test(text.trim());
+   const [c,g]=await Promise.all([gcloud(text,sl,tl,k),single?gslot(()=>gtx(text,sl,tl)).catch(()=>null):Promise.resolve(null)]);
+   res=c;if(g){res.dict=g.dict;if(!res.src)res.src=g.src}
+  }catch(e){console.warn('Google Cloud:',e.message)}
+ }
+ if(!res)try{res=await gslot(()=>gtx(text,sl,tl))}catch{
   await new Promise(r=>setTimeout(r,700));
   try{res=await gslot(()=>gtxDj(text,sl,tl))}catch{}
  }
@@ -740,7 +757,7 @@ async function translate(text,sl){
   res={text:t,dict:[],src,via:'MyMemory'};
  }
  if(!res.text)throw new Error('empty');
- if(res.via==='Google')tcache.set(key,res);else{tcache.set(key,res);setTimeout(()=>tcache.delete(key),5*6e4)}
+ if(res.via!=='MyMemory')tcache.set(key,res);else{tcache.set(key,res);setTimeout(()=>tcache.delete(key),5*6e4)}
  return res;
 }
 function mark(range){try{if(window.Highlight&&CSS.highlights){const hl=new Highlight(range);hl.priority=2;CSS.highlights.set('tw',hl)}}catch{}}
@@ -1082,7 +1099,6 @@ function learnHome(){
  $('#ltitle').textContent='Learn words';
  const c=lcount(),day=lday(),left=Math.max(0,LSET.goal-day.n);
  $('#lbody').innerHTML=DICT.length?`
- <div class="tday">${ring(day.n,LSET.goal)}<div><small>Learned today</small><b>${day.n}<span>/${LSET.goal}</span></b></div><button data-act="lset" aria-label="Change daily goal"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></div>
  <div class="lstats">${[['due',c.due,'to review now','hot'],['new',c.new+c.lrn,'new words',''],['rev',c.rev,'in repetition',''],['done',c.done,'fully learned','']].map(([k,n,l,cl])=>`<button class="${cl}" data-act="llist" data-c="${k}" ${n?'':'disabled'}><b>${n}</b><span>${l}${n?' ›':''}</span></button>`).join('')}</div>
  <button class="lbtn" data-act="lrev" ${c.due?'':'disabled'}>${c.due?`Review ${c.due} ${c.due===1?'word':'words'}`:'Nothing to review yet'}</button>
  <button class="lbtn sec" data-act="lnew" ${c.new+c.lrn?'':'disabled'}>${left?'Learn new words':'Learn more new words'}</button>
@@ -1098,7 +1114,7 @@ function learnList(k){
  let list=DICT.filter(pick);
  if(k==='rev'||k==='due')list.sort((a,b)=>a.srs.due-b.srs.due);
  L={mode:'list',cat:k};$('#ltitle').textContent=title;
- $('#lbody').innerHTML=`<div class="dlist llist">${list.map(d=>{const s=d.srs||{};const meta=s.st==='rev'?(s.due<=t?'Due now':'Next review in '+untilText(s.due)):s.st==='lrn'?'Learning':s.st==='done'?'Learned':'New';return`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p><div class="meta">${meta}</div></div><span class="eacts"><button class="ib" data-act="lsay1" data-w="${esc(d.w)}" data-l="${esc(langOf(d))}" aria-label="Listen">${SPK}</button><button class="ib" data-act="dedit" data-i="${DICT.indexOf(d)}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>`}).join('')||'<p class="dempty">No words here.</p>'}</div>`;
+ $('#lbody').innerHTML=`<div class="dlist llist">${list.map(d=>{const s=d.srs||{};const meta=s.st==='rev'?(s.due<=t?'Due now':'Next review in '+untilText(s.due)):s.st==='lrn'?'Learning':s.st==='done'?'Learned':'New';return`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p><div class="meta">${meta}</div></div><span class="eacts"><button class="ib" data-act="dedit" data-i="${DICT.indexOf(d)}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>`}).join('')||'<p class="dempty">No words here.</p>'}</div>`;
 }
 function startNew(){
  const day=lday();const left=Math.max(1,LSET.goal-day.n);
@@ -1179,7 +1195,7 @@ function drawCard(d,o){
  const v=exOf(d)[0];const lang=langOf(d);
  const front=o.dir==='bw'?`<div class="lw" style="font-family:var(--sans);font-size:clamp(24px,7vw,34px)">${esc(d.tr)}</div>`:`<div class="lw">${esc(d.w)}</div>`;
  const ans=`<div class="lans">${o.dir==='bw'?`<div class="lw" style="font-size:clamp(26px,8vw,38px)">${esc(d.w)}</div>`:`<div class="ltr">${esc(d.tr||'—')}</div>`}${exHtml(v,d)}</div>`;
- $('#lbody').innerHTML=`<div class="ltop">${o.top||''}</div><div class="lstage"><div class="lcard" id="lcard"><span class="lstamp l">${o.decide?'KNOW IT':'FORGOT'}</span><span class="lstamp r">${o.decide?'LEARN':'REMEMBER'}</span><button class="say" data-act="lsay" aria-label="Listen">${SPK}</button>${front}${d.pos?`<span class="lp">${esc(d.pos)}</span>`:''}<div id="lback" ${o.flipped?'':'hidden'}>${ans}</div><div class="lhint" ${o.flipped?'hidden':''}>Tap the card to check yourself</div></div></div>
+ $('#lbody').innerHTML=`<div class="ltop">${o.top||''}</div><div class="lstage"><div class="lcard" id="lcard"><span class="lstamp l">${o.decide?'KNOW IT':'FORGOT'}</span><span class="lstamp r">${o.decide?'LEARN':'REMEMBER'}</span>${front}${d.pos?`<span class="lp">${esc(d.pos)}</span>`:''}<div id="lback" ${o.flipped?'':'hidden'}>${ans}</div><div class="lhint" ${o.flipped?'hidden':''}>Tap the card to check yourself</div></div></div>
  <div class="lacts">${o.decide?'<button class="no" data-act="lknow">I know it</button><button class="yes" data-act="llearn">Learn it</button>':'<button class="no" data-act="lno">Don’t remember</button><button class="yes" data-act="lyes">Remember</button>'}</div>`;
  L.say=[d.w,lang];
  if(o.dir!=='bw'&&!o.decide)say(d.w,lang);
@@ -1227,6 +1243,9 @@ const fmtSize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' 
 function appSettings(){
  BK=null;
  openSheet(`<div class="bk"><h3>Settings <button class="x" data-act="close">Close</button></h3>
+ <h4>Translation</h4><p>${gkey()?'Using <b>Google Cloud Translation</b> with your key.':'Using the free Google Translate. Paste a Google Cloud Translation API key to use the official, more reliable service.'} The key is stored only on this phone.</p>
+ <label class="fl" style="font-weight:400"><input id="gk" value="${esc(gkey())}" placeholder="Google Cloud API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+ <div class="acts2" style="margin-bottom:6px"><button data-act="gksave">Save and test</button><button data-act="gkdel" ${gkey()?'':'disabled'}>Remove key</button></div><p id="gkst" style="margin:6px 0 18px"></p>
  <h4>Backup</h4><p>Saves your reading places, dictionary, learning progress and settings${BKBOOKS?', plus the books themselves,':''} into one file. In the share menu choose <b>Save to Files → iCloud Drive</b>.</p>
  <div class="row" style="border:0;padding-top:0"><span>Include books</span><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
  <button class="lbtn" id="bkmake" data-act="bkmake">Create backup</button>
@@ -1242,7 +1261,7 @@ async function makeBackup(){
   flush();
   const metas=await st.all();const books=[];
   for(const m of metas){const o={meta:m};if(BKBOOKS){const f=await st.file(m.id);if(f)o.file=b64(f)}books.push(o)}
-  const lsd={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.open')lsd[k]=localStorage.getItem(k)}}catch{}
+  const lsd={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.open'&&k!=='rdr.gkey')lsd[k]=localStorage.getItem(k)}}catch{}
   const data=JSON.stringify({app:'reader-backup',v:1,created:Date.now(),withBooks:BKBOOKS,ls:lsd,books});
   const d=new Date();const name=`Reader backup ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   BK={name,blob:new Blob([data],{type:'application/json'})};
@@ -1279,7 +1298,7 @@ async function doRestore(){
    if(b.file){await st.putFile(b.meta.id,unb64(b.file));await st.put(b.meta)}
    else if(have.has(b.meta.id))await st.put(b.meta);
   }
-  try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.'))del.push(k)}for(const k of del)localStorage.removeItem(k);for(const [k,v] of Object.entries(j.ls||{}))localStorage.setItem(k,v)}catch{}
+  try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.gkey')del.push(k)}for(const k of del)localStorage.removeItem(k);for(const [k,v] of Object.entries(j.ls||{}))localStorage.setItem(k,v)}catch{}
   R.meta=null;toast('Backup restored');setTimeout(()=>location.reload(),700);
  }catch(e){console.error(e);closeSheet();toast('Restoring failed. Your data may be incomplete; try again.',5000)}
 }
@@ -1312,6 +1331,13 @@ function saveEdit(){
  if(L&&L.mode==='list')learnList(L.cat);
  if(W&&!$('#wpanel').hidden)renderW();
  setTimeout(prefetchEx,300);
+}
+async function saveGkey(){
+ const v=($('#gk')?.value||'').trim();const st=$('#gkst');
+ if(!v){toast('Paste your key first');return}
+ st.textContent='Testing the key…';
+ try{const r=await gcloud('hola','es',S.tl,v);try{localStorage.setItem('rdr.gkey',v)}catch{}tcache.clear();appSettings();$('#gkst').textContent=`Works: “hola” → “${r.text}”. Key saved.`;toast('Google Cloud key saved')}
+ catch(e){st.textContent='The key didn’t work: '+(e.message||'unknown error')+(inFrame?' (this preview inside Claude can’t go online; test it in the installed app)':'')}
 }
 /* manual word adding */
 let ADDL=ls.get('addlang','');
@@ -1473,6 +1499,8 @@ document.addEventListener('click',e=>{
  else if(a==='exrm')t.closest('.exed').remove();
  else if(a==='exadd'){const n=document.createElement('div');n.className='exed';n.dataset.j='-1';n.innerHTML='<textarea class="exs" rows="2" aria-label="Example sentence" placeholder="Example sentence"></textarea><textarea class="ext" rows="2" aria-label="Example translation" placeholder="Translation (optional)"></textarea><button class="exrm" data-act="exrm">Remove example</button>';$('#exl').appendChild(n);n.querySelector('textarea').focus()}
  else if(a==='appset')appSettings();
+ else if(a==='gksave')saveGkey();
+ else if(a==='gkdel'){try{localStorage.removeItem('rdr.gkey')}catch{}tcache.clear();toast('Key removed');appSettings()}
  else if(a==='bkmake')makeBackup();
  else if(a==='bkrestore')$('#rfile').click();
  else if(a==='bkdo')doRestore();
