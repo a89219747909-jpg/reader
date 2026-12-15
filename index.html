@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v13 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v14 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -86,11 +86,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </div>
 
 <style>
-#reader{position:fixed;inset:0;background:var(--rbg);color:var(--rink);--rbg:#fff;--rink:#1c1b22;--rmut:#8a8894;--rline:#e7e6ee;overscroll-behavior:none}
+#reader{position:fixed;inset:0;--rsb:min(env(safe-area-inset-bottom),18px);background:var(--rbg);color:var(--rink);--rbg:#fff;--rink:#1c1b22;--rmut:#8a8894;--rline:#e7e6ee;overscroll-behavior:none}
 #reader[data-rt=sepia]{--rbg:#f5ecd9;--rink:#3b2f24;--rmut:#8c7a62;--rline:#e3d6bb}
 #reader[data-rt=dark]{--rbg:#111114;--rink:#d2cfc7;--rmut:#77747f;--rline:#2a2a31}
 @media(prefers-color-scheme:dark){#reader[data-rt=auto]{--rbg:#111114;--rink:#d2cfc7;--rmut:#77747f;--rline:#2a2a31}}
-#view{position:absolute;left:var(--sl);right:var(--sr);top:calc(var(--st) + 44px);bottom:calc(var(--sb) + 34px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#view{position:absolute;left:var(--sl);right:var(--sr);top:calc(var(--st) + 44px);bottom:calc(var(--rsb) + 26px);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 #cols{height:100%;column-fill:auto;font-family:var(--ff);font-size:var(--fs);line-height:var(--lh);hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 #cols p{margin:0;text-indent:1.4em}
 #cols.just p{text-align:justify}
@@ -112,7 +112,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #cols td,#cols th{border:1px solid var(--rline);padding:.2em .4em}
 #cols pre{white-space:pre-wrap;font-size:.85em}
 #cols hr{border:0;border-top:1px solid var(--rline);margin:1em 20%}
-#foot{position:absolute;left:0;right:0;bottom:0;padding:0 max(20px,var(--sr)) calc(var(--sb) + 8px) max(20px,var(--sl));height:calc(var(--sb) + 34px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:12px;color:var(--rmut);pointer-events:none}
+#foot{position:absolute;left:0;right:0;bottom:0;padding:0 max(20px,var(--sr)) calc(var(--rsb) + 4px) max(20px,var(--sl));height:calc(var(--rsb) + 26px);display:flex;align-items:flex-end;justify-content:space-between;gap:16px;font-size:12px;color:var(--rmut);pointer-events:none}
 #foot span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #foot span:last-child{flex:none;font-variant-numeric:tabular-nums}
 #bar{position:absolute;left:0;right:0;top:0;padding:calc(var(--st) + 18px) max(8px,var(--sr)) 6px max(8px,var(--sl));display:flex;align-items:center;gap:4px;background:var(--rbg);border-bottom:1px solid var(--rline);transform:translateY(-100%);transition:transform .2s;z-index:3}
@@ -140,6 +140,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .wl{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px}
 #wlem{font:700 27px/1.15 var(--serif)}
 #wpos{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--rline)}
+#wctx{margin:8px 0 0;font-size:15px;color:var(--rmut)}#wctx b{display:block;font:600 19px/1.3 var(--sans);color:var(--rink)}
 #wform{margin:6px 0 0;font-size:15px;line-height:1.35;padding:6px 10px;border-radius:10px;background:var(--rline)}
 #wmain{font:600 19px/1.3 var(--sans);margin:8px 0 4px}
 #wdict{font-size:15px;line-height:1.45}
@@ -156,7 +157,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div id="view"><div id="cols"></div></div>
 <div id="topzone" data-act="ui"></div>
 <div id="foot" data-act="ui"><span id="fch"></span><span id="fpg"></span></div>
-<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
+<div id="wpanel" hidden><div class="wh"><span id="wword"></span><button class="ib" data-act="wclose" aria-label="Close translation"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="wl"><span id="wlem"></span><span id="wpos" hidden></span></div><p id="wform" hidden></p><div id="wctx" hidden></div><div id="wmain"></div><div id="wdict"></div><p id="wmsg"></p><p id="wvia"></p><p id="wfreq"></p><button id="wadd" data-act="dadd"></button><button id="wex" data-act="dex" hidden>+ Save this sentence as another example</button></div>
 <button id="back" hidden>← Back to where you were</button>
 <div id="bar">
 <button class="ib" data-act="lib" aria-label="Library"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
@@ -235,7 +236,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div id="dictv" hidden>
 <div class="dh">
 <div class="dht"><button class="ib" data-act="dclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b>Dictionary</b><button class="x" data-act="learn">Learn</button><button class="x" data-act="dexport">Export</button><button class="ib" data-act="addw" aria-label="Add a word"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button></div>
-<input id="dq" type="search" placeholder="Search words, translations, examples" autocomplete="off">
+<input id="dq" type="search" placeholder="Search words" autocomplete="off">
 <div class="frow" id="cf"></div>
 <div class="chips" id="cp"></div>
 </div>
@@ -549,7 +550,7 @@ async function renderLib(){
  let books=[];try{books=await st.all()}catch{}
  books.sort((a,b)=>(b.last||b.added)-(a.last||a.added));
  const cur=books.find(b=>b.last);
- $('#hero').innerHTML=cur?`<div class="hero"><div class="cv">${coverHtml(cur)}</div><div><small>Continue reading</small><h1>${esc(cur.title)}</h1><p class="au">${esc(cur.author||'Unknown author')}</p><div class="bar"><i style="width:${pct(cur)}%"></i></div><p class="pc">${pct(cur)}% read · your place is saved</p><button class="go" data-open="${esc(cur.id)}">Continue</button></div></div>`
+ $('#hero').innerHTML=cur?`<div class="hero"><div class="cv">${coverHtml(cur)}</div><div><small>Continue reading</small><h1>${esc(cur.title)}</h1><p class="au">${esc(cur.author||'Unknown author')}</p><div class="bar"><i style="width:${pct(cur)}%"></i></div><p class="pc">${pct(cur)}% read</p><button class="go" data-open="${esc(cur.id)}">Continue</button></div></div>`
   :books.length?`<div class="empty"><h1>Pick a book to start</h1><p>Your place in each book is saved automatically as you turn pages.</p></div>`
   :`<div class="empty"><h1>Add your first book</h1><p>Tap “+ Add” and choose an EPUB or FB2 file from Files. It stays on this device, and the reader remembers the page where you stopped.</p></div>`;
  $('#count').textContent=books.length?books.length+(books.length===1?' book':' books'):'';
@@ -733,6 +734,20 @@ async function gcloud(text,sl,tl,key){
  if(!r.ok)throw new Error(d?.error?.message||('HTTP '+r.status));
  const t=d?.data?.translations?.[0];if(!t?.translatedText)throw new Error('empty');
  return{text:unent(t.translatedText),dict:[],src:t.detectedSourceLanguage||(sl!=='auto'?sl:''),via:'Google Cloud'};
+}
+const ctxCache=new Map();
+async function ctxTranslate(sent,word,occ,sl){
+ const k=gkey();if(!k||!sent||!/\s/.test(sent))return null;
+ const tl=S.tl,ck=sl+'>'+tl+'|'+occ+'|'+word+'|'+sent;if(ctxCache.has(ck))return ctxCache.get(ck);
+ const w=norm(word);let n=0,html='',last=0,done=false;
+ for(const m of sent.matchAll(WRE)){if(!done&&norm(m[0])===w){if(n===occ){html+=esc(sent.slice(last,m.index))+'<b>'+esc(m[0])+'</b>';last=m.index+m[0].length;done=true}n++}}
+ if(!done)return null;html+=esc(sent.slice(last));
+ const body={q:html,target:tl,format:'html'};if(sl&&sl!=='auto')body.source=sl;
+ const r=await fetch('https://translation.googleapis.com/language/translate/v2?key='+encodeURIComponent(k),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ if(!r.ok)return null;const d=await r.json();const t=d?.data?.translations?.[0]?.translatedText||'';
+ const mm=t.match(/<b>([\s\S]*?)<\/b>/i);if(!mm)return null;
+ const out={word:unent(mm[1].replace(/<[^>]+>/g,'')).trim(),sent:unent(t.replace(/<[^>]+>/g,''))};
+ if(!out.word)return null;ctxCache.set(ck,out);return out;
 }
 async function translate(text,sl){
  sl=sl||'auto';const tl=S.tl,key=sl+'>'+tl+'|'+text;if(tcache.has(key))return tcache.get(key);
@@ -964,6 +979,7 @@ function renderW(){
  $('#wform').textContent=W.form?'Form: '+W.form:'';$('#wform').hidden=!W.form;
  $('#wmain').textContent=W.same?`Already in ${LANG[S.tl]}`:(W.tr||(W.err?'':'Translating…'));
  $('#wdict').innerHTML=(W.dict||[]).map(d=>`<p><i>${esc(d.pos)}</i> ${esc(d.terms.join(', '))}</p>`).join('');
+ $('#wctx').hidden=!W.ctxw;if(W.ctxw){$('#wctx').innerHTML=`<b>${esc(W.ctxw)}</b>in this sentence · base meaning:`}
  $('#wmsg').textContent=W.err||'';
  $('#wvia').textContent=W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'';
  if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
@@ -985,6 +1001,7 @@ async function translateWord(hit){
  if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.form=a.form||'';W.local=true}}
  W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
+  if(gkey()&&W.ctx)ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(c&&seq===wSeq){W.ctxw=c.word;renderW()}}).catch(()=>{});
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
   W.tr=t.text;W.via=t.via||'';
@@ -1018,7 +1035,7 @@ function refreshFreq(){
 function openDict(){$('#dq').value=DF.q;$('#dictv').hidden=false;$('#dictv').scrollTop=0;renderDict()}
 function dictBase(){
  const q=DF.q.trim().toLowerCase();
- return DICT.filter(d=>(DF.b==='all'||exOf(d).some(v=>v.book===DF.b)||d.freq?.book===DF.b)&&(!q||[d.w,d.tr,d.form,...exOf(d).map(v=>v.s)].join(' ').toLowerCase().includes(q)));
+ return DICT.filter(d=>(DF.b==='all'||exOf(d).some(v=>v.book===DF.b)||d.freq?.book===DF.b)&&(!q||[d.w,d.form].join(' ').toLowerCase().includes(q)));
 }
 function dictList(){
  let list=dictBase().filter(d=>(DF.f==='all'||fcat(d)===DF.f)&&(DF.p==='all'||pgrp(d.pos)===DF.p));
@@ -1037,7 +1054,7 @@ function renderDict(){
  $('#cp').innerHTML=[['new','Newest first'],['az','A–Z']].map(([v,l])=>`<button data-g="s" data-v="${v}" class="${DF.s===v?'on':''}">${l}</button>`).join('')+`<button disabled style="border:0;opacity:.7">${dictList().length} shown</button>`;
  const list=dictList();
  const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${stLabel(d)?`<span class="dst">${stLabel(d)}</span>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p>${exOf(d).map(v=>`<span class="exl">Example</span><q>${esc(v.s)}</q>`).join('')}</div><span class="eacts"><button class="ib" data-act="dedit" data-i="${i}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></span></div>`}).join('')
+ $('#dl').innerHTML=list.length?list.map(d=>{const c=fcat(d);const i=DICT.indexOf(d);return `<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}${stLabel(d)?`<span class="dst">${stLabel(d)}</span>`:''}${c?`<span class="fq ${c}">${FQ.find(f=>f[0]===c)[1]} · ${d.freq.n}×</span>`:''}<p>${esc(d.tr||'—')}</p></div><span class="eacts"><button class="ib" data-act="dedit" data-i="${i}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button><button class="ib" data-dx="${i}" aria-label="Remove ${esc(d.w)}">${x}</button></span></div>`}).join('')
   :`<p class="dempty">${DICT.length?'No words match these filters.':'No words yet. While reading, tap a word and choose “Add to dictionary”. Its base form is saved with the sentence as an example, and every form of it is highlighted in your books.'}</p>`;
 }
 /* ---------- learning (ReWord-style cards with spaced repetition) ---------- */
@@ -1243,15 +1260,20 @@ const fmtSize=n=>n>1e6?(n/1e6).toFixed(1)+' MB':Math.max(1,Math.round(n/1e3))+' 
 function appSettings(){
  BK=null;
  openSheet(`<div class="bk"><h3>Settings <button class="x" data-act="close">Close</button></h3>
- <h4>Translation</h4><p>${gkey()?'Using <b>Google Cloud Translation</b> with your key.':'Using the free Google Translate. Paste a Google Cloud Translation API key to use the official, more reliable service.'} The key is stored only on this phone.</p>
- <label class="fl" style="font-weight:400"><input id="gk" value="${esc(gkey())}" placeholder="Google Cloud API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
- <div class="acts2" style="margin-bottom:6px"><button data-act="gksave">Save and test</button><button data-act="gkdel" ${gkey()?'':'disabled'}>Remove key</button></div><p id="gkst" style="margin:6px 0 18px"></p>
+ <h4>Translation</h4>
+ <div class="row" style="border:0;padding-top:0"><span>Translate to</span><div class="seg">${[['ru','Russian'],['en','English']].map(([v,l])=>`<button data-tlv="${v}" class="${S.tl===v?'on':''}">${l}</button>`).join('')}</div></div>
+ <p>${gkey()?'Using <b>Google Cloud Translation</b> with your key.':'Using the free Google Translate. Paste a Google Cloud Translation API key to use the official, more reliable service.'} The key is stored only on this phone.</p>
+ ${gkey()&&!GKEDIT?`<div class="row" style="border:0;padding-top:0"><span>Key saved · ••••${esc(gkey().slice(-4))}</span></div>
+ <div class="acts2" style="margin-bottom:6px"><button data-act="gkrep">Replace key</button><button data-act="gkdel">Remove key</button></div>`
+ :`<label class="fl" style="font-weight:400"><input id="gk" type="password" placeholder="Google Cloud API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
+ <div class="acts2" style="margin-bottom:6px"><button data-act="gksave">Save and test</button><button data-act="${gkey()?'gkcancel':'gkdel'}" ${gkey()?'':'disabled'}>${gkey()?'Cancel':'Remove key'}</button></div>`}
+ <p id="gkst" style="margin:6px 0 18px"></p>
  <h4>Backup</h4><p>Saves your reading places, dictionary, learning progress and settings${BKBOOKS?', plus the books themselves,':''} into one file. In the share menu choose <b>Save to Files → iCloud Drive</b>.</p>
  <div class="row" style="border:0;padding-top:0"><span>Include books</span><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
  <button class="lbtn" id="bkmake" data-act="bkmake">Create backup</button>
  <h4 style="margin-top:22px">Restore</h4><p>Choose a backup file from Files or iCloud Drive. You’ll be asked to confirm before anything changes.</p>
  <button class="lbtn sec" data-act="bkrestore">Restore from backup</button></div>`);
- panel.onclick=e=>{const b=e.target.closest('[data-bkb]');if(!b)return;BKBOOKS=b.dataset.bkb==='1';ls.set('bkbooks',BKBOOKS);appSettings()};
+ panel.onclick=e=>{const tv=e.target.closest('[data-tlv]');if(tv){S.tl=tv.dataset.tlv;ls.set('settings',S);tcache.clear();setTimeout(prefetchEx,300);appSettings();toast(`Translating to ${LANG[S.tl]}`);return}const b=e.target.closest('[data-bkb]');if(!b)return;BKBOOKS=b.dataset.bkb==='1';ls.set('bkbooks',BKBOOKS);appSettings()};
 }
 async function makeBackup(){
  const btn=$('#bkmake');
@@ -1332,11 +1354,12 @@ function saveEdit(){
  if(W&&!$('#wpanel').hidden)renderW();
  setTimeout(prefetchEx,300);
 }
+let GKEDIT=false;
 async function saveGkey(){
  const v=($('#gk')?.value||'').trim();const st=$('#gkst');
  if(!v){toast('Paste your key first');return}
  st.textContent='Testing the key…';
- try{const r=await gcloud('hola','es',S.tl,v);try{localStorage.setItem('rdr.gkey',v)}catch{}tcache.clear();appSettings();$('#gkst').textContent=`Works: “hola” → “${r.text}”. Key saved.`;toast('Google Cloud key saved')}
+ try{const r=await gcloud('hola','es',S.tl,v);try{localStorage.setItem('rdr.gkey',v)}catch{}GKEDIT=false;tcache.clear();appSettings();$('#gkst').textContent=`Works: “hola” → “${r.text}”. Key saved.`;toast('Google Cloud key saved')}
  catch(e){st.textContent='The key didn’t work: '+(e.message||'unknown error')+(inFrame?' (this preview inside Claude can’t go online; test it in the installed app)':'')}
 }
 /* manual word adding */
@@ -1498,9 +1521,11 @@ document.addEventListener('click',e=>{
  else if(a==='esave')saveEdit();
  else if(a==='exrm')t.closest('.exed').remove();
  else if(a==='exadd'){const n=document.createElement('div');n.className='exed';n.dataset.j='-1';n.innerHTML='<textarea class="exs" rows="2" aria-label="Example sentence" placeholder="Example sentence"></textarea><textarea class="ext" rows="2" aria-label="Example translation" placeholder="Translation (optional)"></textarea><button class="exrm" data-act="exrm">Remove example</button>';$('#exl').appendChild(n);n.querySelector('textarea').focus()}
- else if(a==='appset')appSettings();
+ else if(a==='appset'){GKEDIT=false;appSettings()}
  else if(a==='gksave')saveGkey();
- else if(a==='gkdel'){try{localStorage.removeItem('rdr.gkey')}catch{}tcache.clear();toast('Key removed');appSettings()}
+ else if(a==='gkrep'){GKEDIT=true;appSettings();setTimeout(()=>$('#gk')?.focus(),50)}
+ else if(a==='gkcancel'){GKEDIT=false;appSettings()}
+ else if(a==='gkdel'){GKEDIT=false;try{localStorage.removeItem('rdr.gkey')}catch{}tcache.clear();toast('Key removed');appSettings()}
  else if(a==='bkmake')makeBackup();
  else if(a==='bkrestore')$('#rfile').click();
  else if(a==='bkdo')doRestore();
