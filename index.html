@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v20 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v21 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -619,7 +619,7 @@ function applySettings(){
 function measure(){
  const W=view.clientWidth,H=view.clientHeight;const pad=Math.round(clamp(W*.06,16,48));
  R.W=W;cols.style.padding=`0 ${pad}px`;cols.style.columnWidth=(W-2*pad)+'px';cols.style.columnGap=(2*pad)+'px';
- reader.style.setProperty('--ph',H+'px');view.scrollLeft=0;R.pages=Math.max(1,Math.ceil((view.scrollWidth-2)/W));
+ reader.style.setProperty('--ph',H+'px');cols.style.transform='none';view.scrollLeft=0;R.pages=Math.max(1,Math.ceil((view.scrollWidth-2)/W));
 }
 const imgsReady=el=>Promise.all([...el.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r;setTimeout(r,3000)}))).then(()=>new Promise(r=>requestAnimationFrame(()=>r())));
 async function getChapter(i){
@@ -641,7 +641,8 @@ async function showChapter(ch,where){
  }catch(e){console.error(e);toast('This chapter could not be shown.')}
  finally{busy=false}
 }
-function apply(){view.scrollLeft=R.page*R.W;closeWord();foot();persist()}
+function goPage(){view.scrollLeft=0;cols.style.transform=R.page?`translateX(${-R.page*R.W}px)`:'none'}
+function apply(){goPage();closeWord();foot();persist()}
 function progress(){return Math.min(1,(R.ch+(R.page+1)/R.pages)/R.book.count)}
 function foot(){
  const t=R.book.titleAt(R.ch)||R.meta.title;const p=Math.round(progress()*100);
@@ -734,7 +735,7 @@ function sentenceAt(hit){
  const w=norm(hit.word);let occ=0;for(const mm of text.slice(start,idx).matchAll(WRE))if(norm(mm[0])===w)occ++;
  return{text:text.slice(start,end).replace(/\s+/g,' ').trim(),endNode,endOff,occ};
 }
-function relayout(){if(!R.book)return;const keep=R.page;measure();R.page=clamp(keep,0,R.pages-1);view.scrollLeft=R.page*R.W;foot()}
+function relayout(){if(!R.book)return;const keep=R.page;measure();R.page=clamp(keep,0,R.pages-1);goPage();foot()}
 const LANG={ru:'Russian',en:'English'};
 const inFrame=(()=>{try{return window.top!==window}catch{return true}})();
 const tErr=()=>inFrame?'Translation works in the installed app. This preview inside Claude can’t go online.':'Couldn’t translate. Check your internet connection and try again.';
@@ -763,6 +764,39 @@ async function gcloud(text,sl,tl,key){
  if(!r.ok)throw new Error(d?.error?.message||('HTTP '+r.status));
  const t=d?.data?.translations?.[0];if(!t?.translatedText)throw new Error('empty');
  return{text:unent(t.translatedText),dict:[],src:t.detectedSourceLanguage||(sl!=='auto'?sl:''),via:'Google Cloud'};
+}
+const gemkey=()=>{try{return localStorage.getItem('rdr.gemkey')||''}catch{return''}};
+const GEM_MODELS=['gemini-flash-lite-latest','gemini-3.1-flash-lite','gemini-flash-latest'];
+const gemCache=new Map();
+async function gemCall(key,prompt){
+ let last;const ok=ls.get('gemmodel','');
+ for(const m of ok?[ok,...GEM_MODELS.filter(x=>x!==ok)]:GEM_MODELS){
+  const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+m+':generateContent?key='+encodeURIComponent(key),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({contents:[{role:'user',parts:[{text:prompt}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json'}})});
+  let d=null;try{d=await r.json()}catch{}
+  if(r.ok){const t=(d?.candidates?.[0]?.content?.parts||[]).map(p=>p.text||'').join('');if(m!==ok)ls.set('gemmodel',m);return t}
+  last=new Error(d?.error?.message||('HTTP '+r.status));
+  if(r.status!==404&&r.status!==400)throw last;
+ }
+ throw last||new Error('No model available');
+}
+async function gemWord(sent,word,occ,lang){
+ const key=gemkey();if(!key)return null;
+ const tl=LANG[S.tl],src={es:'Spanish',en:'English',ru:'Russian'}[lang]||'the original language';
+ const ck=tl+'|'+occ+'|'+word+'|'+sent;if(gemCache.has(ck))return gemCache.get(ck);
+ const prompt=`You help a language learner reading a book in ${src}. Translate into ${tl}.
+Sentence: «${sent}»
+Word: «${word}»${occ?` (occurrence number ${occ+1} of this word in the sentence)`:''}
+Return only JSON with these keys:
+"in_context": how this exact word is translated in this sentence, in the matching ${tl} form (1-3 words, no explanation);
+"lemma": the dictionary base form of the word in ${src} (infinitive for verbs, singular for nouns, masculine singular for adjectives);
+"lemma_translation": the ${tl} translation of the base form in the meaning used in this sentence (an infinitive for verbs, 1-3 words);
+"pos": one of "verb","noun","adjective","adverb","pronoun","preposition","conjunction","article","other";
+"form": short grammatical description of the word as used, in English (for example "Preterite · 1st person plural", "Plural · feminine").`;
+ const t=await gemCall(key,prompt);
+ let j=null;try{j=JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch{}
+ if(!j||!j.in_context)throw new Error('bad answer');
+ const out={ctx:String(j.in_context).trim(),lemma:String(j.lemma||'').trim().toLowerCase(),base:String(j.lemma_translation||'').trim(),pos:String(j.pos||'').trim().toLowerCase(),form:String(j.form||'').trim()};
+ gemCache.set(ck,out);return out;
 }
 const ctxCache=new Map();
 async function ctxTranslate(sent,word,occ,sl,repl){
@@ -798,7 +832,7 @@ function baseFix(t){
  return terms[0]||t;
 }
 async function resolveBase(seq,hit,occ){
- if(!W||seq!==wSeq||!W.ctxw||W.baseDone)return;
+ if(!W||seq!==wSeq||!W.ctxw||W.baseDone||W.gem)return;
  if(norm(hit.word)===W.lemma){W.basectx=baseFix(W.ctxw);W.baseDone=true;renderW();return}
  const p=pickBase(W.ctxw,W.dict||[],W.pos);
  if(p){W.basectx=baseFix(p);W.baseDone=true;renderW();return}
@@ -1050,7 +1084,7 @@ function renderW(){
  $('#wmain').hidden=!!W.ctxw&&!(W.basectx&&W.basectx!==W.ctxw);
  if(W.ctxw&&W.basectx&&W.basectx!==W.ctxw)$('#wmain').textContent=`${W.lemma} — ${W.basectx}`;
  $('#wmsg').textContent=W.err||'';
- $('#wvia').textContent=[W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'',gkey()?'':'No Google Cloud key, so the word is translated without context. Add a key in ⚙ Settings on the main screen.'].filter(Boolean).join(' ');
+ $('#wvia').textContent=[W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'',gemkey()?(W.gemErr?'Gemini didn’t answer ('+W.gemErr+'), so the translation is without context.':''):'No Gemini key, so the word is translated without context. Add a key in ⚙ Settings on the main screen.'].filter(Boolean).join(' ');
  if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
  else{
   const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
@@ -1080,6 +1114,10 @@ async function translateWord(hit){
  if(an){const a=await an(W.ctx,hit.word,sa?.occ||0);if(seq!==wSeq)return;if(a){W.lemma=a.lemma;W.pos=a.pos;W.form=a.form||'';W.local=true}}
  W.lang=lang;W.ks=[...new Set([wkey(hit.word),wkey(W.lemma)].concat(lang==='es'?['es:'+W.lemma]:[]))];renderW();
  try{
+  if(gemkey()&&W.ctx){W.ctxPending=true;gemWord(W.ctx,hit.word,sa?.occ||0,W.lang||R.lang||'').then(g=>{if(seq!==wSeq)return;W.ctxPending=false;
+    if(g){W.gem=true;W.ctxw=g.ctx;W.basectx=g.base;W.baseDone=true;if(g.pos)W.pos=g.pos;if(g.form&&!W.form)W.form=g.form;
+     if(g.lemma&&g.lemma!==W.lemma&&/^[\p{L}'’ -]+$/u.test(g.lemma)){W.lemma=g.lemma;W.ks=[...new Set([...W.ks,wkey(g.lemma)].concat(W.lang==='es'?['es:'+g.lemma]:[]))]}}
+    renderW()}).catch(e=>{console.warn('Gemini:',e.message);if(seq===wSeq){W.ctxPending=false;W.gemErr=e.message;renderW()}})}
   if(false&&gkey()&&W.ctx){W.ctxPending=true;ctxTranslate(W.ctx,hit.word,sa?.occ||0,W.lang||'auto').then(c=>{if(seq!==wSeq)return;W.ctxPending=false;if(c){W.ctxw=c.word;resolveBase(seq,hit,sa?.occ||0)}renderW()}).catch(()=>{if(seq===wSeq){W.ctxPending=false;renderW()}})}
   const t=await translate(W.lemma,W.lang||'auto');if(seq!==wSeq)return;
   if(t.src&&t.src.slice(0,2)===S.tl)W.same=true;
@@ -1340,6 +1378,10 @@ function appSettings(){
  BK=null;
  openSheet(`<div class="bk"><h3>Settings <button class="x" data-act="close">Close</button></h3>
  <h4>Translation</h4>
+ <p style="margin-top:4px"><b>Gemini</b> translates the word in the context of its sentence. ${gemkey()?'':'Paste a Gemini API key from Google AI Studio.'}</p>
+ ${gemkey()&&!GEMEDIT?`<div class="row" style="border:0;padding-top:0"><span>Gemini key saved · ••••${esc(gemkey().slice(-4))}</span></div><div class="acts2" style="margin-bottom:6px"><button data-act="gmrep">Replace key</button><button data-act="gmdel">Remove key</button></div>`
+ :`<label class="fl" style="font-weight:400"><input id="gm" type="password" placeholder="Gemini API key" autocomplete="off" autocapitalize="none" spellcheck="false"></label><div class="acts2" style="margin-bottom:6px"><button data-act="gmsave">Save and test</button><button data-act="${gemkey()?'gmcancel':'gmdel'}" ${gemkey()?'':'disabled'}>${gemkey()?'Cancel':'Remove key'}</button></div>`}
+ <p id="gmst" style="margin:6px 0 16px"></p>
  <div class="row" style="border:0;padding-top:0"><span>Translate to</span><div class="seg">${[['ru','Russian'],['en','English']].map(([v,l])=>`<button data-tlv="${v}" class="${S.tl===v?'on':''}">${l}</button>`).join('')}</div></div>
  <p>${gkey()?'Using <b>Google Cloud Translation</b> with your key.':'Using the free Google Translate. Paste a Google Cloud Translation API key to use the official, more reliable service.'} The key is stored only on this phone.</p>
  ${gkey()&&!GKEDIT?`<div class="row" style="border:0;padding-top:0"><span>Key saved · ••••${esc(gkey().slice(-4))}</span></div>
@@ -1362,7 +1404,7 @@ async function makeBackup(){
   flush();
   const metas=await st.all();const books=[];
   for(const m of metas){const o={meta:m};if(BKBOOKS){const f=await st.file(m.id);if(f)o.file=b64(f)}books.push(o)}
-  const lsd={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.open'&&k!=='rdr.gkey')lsd[k]=localStorage.getItem(k)}}catch{}
+  const lsd={};try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.open'&&k!=='rdr.gkey'&&k!=='rdr.gemkey')lsd[k]=localStorage.getItem(k)}}catch{}
   const data=JSON.stringify({app:'reader-backup',v:1,created:Date.now(),withBooks:BKBOOKS,ls:lsd,books});
   const d=new Date();const name=`Reader backup ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;
   BK={name,blob:new Blob([data],{type:'application/json'})};
@@ -1399,7 +1441,7 @@ async function doRestore(){
    if(b.file){await st.putFile(b.meta.id,unb64(b.file));await st.put(b.meta)}
    else if(have.has(b.meta.id))await st.put(b.meta);
   }
-  try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.gkey')del.push(k)}for(const k of del)localStorage.removeItem(k);for(const [k,v] of Object.entries(j.ls||{}))localStorage.setItem(k,v)}catch{}
+  try{const del=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('rdr.')&&k!=='rdr.gkey'&&k!=='rdr.gemkey')del.push(k)}for(const k of del)localStorage.removeItem(k);for(const [k,v] of Object.entries(j.ls||{}))localStorage.setItem(k,v)}catch{}
   R.meta=null;toast('Backup restored');setTimeout(()=>location.reload(),700);
  }catch(e){console.error(e);closeSheet();toast('Restoring failed. Your data may be incomplete; try again.',5000)}
 }
@@ -1433,7 +1475,14 @@ function saveEdit(){
  if(W&&!$('#wpanel').hidden)renderW();
  setTimeout(prefetchEx,300);
 }
-let GKEDIT=false;
+let GKEDIT=false,GEMEDIT=false;
+async function saveGem(){
+ const v=($('#gm')?.value||'').trim();const st=$('#gmst');if(!v){toast('Paste your key first');return}
+ st.textContent='Testing the key…';
+ try{const t=await gemCall(v,'Return only JSON: {"ok":true,"word":"<the Russian translation of the Spanish word hola>"}');let j={};try{j=JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch{}
+  try{localStorage.setItem('rdr.gemkey',v)}catch{}gemCache.clear();GEMEDIT=false;appSettings();$('#gmst').textContent=`Works${j.word?`: “hola” → “${j.word}”`:''}. Key saved.`;toast('Gemini key saved')}
+ catch(e){st.textContent='The key didn’t work: '+(e.message||'unknown error')+(inFrame?' (this preview inside Claude can’t go online; test it in the installed app)':'')}
+}
 async function saveGkey(){
  const v=($('#gk')?.value||'').trim();const st=$('#gkst');
  if(!v){toast('Paste your key first');return}
@@ -1522,7 +1571,7 @@ async function translateSentence(hit){
  if(sr.left>=vr.right-2)toast('The translation continues on the next page');
 }
 addEventListener('keydown',e=>{if(reader.hidden||!sheet.hidden)return;if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}});
-let roT;new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(()=>{if(reader.hidden||!R.book||busy||!view.clientWidth)return;const p=R.page/R.pages;measure();R.page=clamp(Math.round(p*R.pages),0,R.pages-1);view.scrollLeft=R.page*R.W;foot()},120)}).observe(view);
+let roT;new ResizeObserver(()=>{clearTimeout(roT);roT=setTimeout(()=>{if(reader.hidden||!R.book||busy||!view.clientWidth)return;const p=R.page/R.pages;measure();R.page=clamp(Math.round(p*R.pages),0,R.pages-1);goPage();foot()},120)}).observe(view);
 
 async function followLink(a){
  const r=R.book.resolve(a.dataset.link);if(!r)return;
@@ -1604,8 +1653,12 @@ document.addEventListener('click',e=>{
  else if(a==='esave')saveEdit();
  else if(a==='exrm')t.closest('.exed').remove();
  else if(a==='exadd'){const n=document.createElement('div');n.className='exed';n.dataset.j='-1';n.innerHTML='<textarea class="exs" rows="2" aria-label="Example sentence" placeholder="Example sentence"></textarea><textarea class="ext" rows="2" aria-label="Example translation" placeholder="Translation (optional)"></textarea><button class="exrm" data-act="exrm">Remove example</button>';$('#exl').appendChild(n);n.querySelector('textarea').focus()}
- else if(a==='appset'){GKEDIT=false;appSettings()}
+ else if(a==='appset'){GKEDIT=false;GEMEDIT=false;appSettings()}
  else if(a==='gksave')saveGkey();
+ else if(a==='gmsave')saveGem();
+ else if(a==='gmrep'){GEMEDIT=true;appSettings();setTimeout(()=>$('#gm')?.focus(),50)}
+ else if(a==='gmcancel'){GEMEDIT=false;appSettings()}
+ else if(a==='gmdel'){GEMEDIT=false;try{localStorage.removeItem('rdr.gemkey')}catch{}gemCache.clear();toast('Gemini key removed');appSettings()}
  else if(a==='gkrep'){GKEDIT=true;appSettings();setTimeout(()=>$('#gk')?.focus(),50)}
  else if(a==='gkcancel'){GKEDIT=false;appSettings()}
  else if(a==='gkdel'){GKEDIT=false;try{localStorage.removeItem('rdr.gkey')}catch{}tcache.clear();toast('Key removed');appSettings()}
