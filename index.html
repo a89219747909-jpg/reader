@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v22 · 15 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v23 · 16 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -370,6 +370,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </div>
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
+<input type="file" id="ifile" hidden accept=".csv,.txt,text/csv,text/plain,text/tab-separated-values">
 <input type="file" id="rfile" hidden accept=".json,application/json">
 <input type="file" id="file" multiple hidden accept=".epub,.fb2,.zip,application/epub+zip,application/x-fictionbook+xml,application/zip,application/xml,text/xml,application/octet-stream">
 
@@ -1522,11 +1523,70 @@ async function saveGkey(){
  try{const r=await gcloud('hola','es',S.tl,v);try{localStorage.setItem('rdr.gkey',v)}catch{}GKEDIT=false;tcache.clear();appSettings();$('#gkst').textContent=`Works: “hola” → “${r.text}”. Key saved.`;toast('Google Cloud key saved')}
  catch(e){st.textContent='The key didn’t work: '+(e.message||'unknown error')+(inFrame?' (this preview inside Claude can’t go online; test it in the installed app)':'')}
 }
+/* ---------- import from ReWord (CSV / pasted text) ---------- */
+function parseRows(txt){
+ txt=txt.replace(/^﻿/,'').replace(/\r\n?/g,'\n');
+ const first=txt.split('\n').find(l=>l.trim())||'';
+ const cnt=c=>first.replace(/"[^"]*"/g,'').split(c).length-1;
+ const sep=[';','\t',','].map(c=>[c,cnt(c)]).sort((a,b)=>b[1]-a[1])[0];
+ const d=sep[1]?sep[0]:';';
+ const rows=[];let row=[],f='',q=false;
+ for(let i=0;i<txt.length;i++){const c=txt[i];
+  if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c;continue}
+  if(c==='"'&&f.trim()===''){q=true;f='';continue}
+  if(c===d){row.push(f);f='';continue}
+  if(c==='\n'){row.push(f);rows.push(row);row=[];f='';continue}
+  f+=c}
+ row.push(f);rows.push(row);
+ return rows.map(r=>r.map(x=>x.trim())).filter(r=>r.some(Boolean));
+}
+function rowsToWords(rows){
+ if(rows.length&&/^(word|слово|palabra)$/i.test(rows[0][0])&&/(trans|перев|tradu)/i.test(rows[0].join(' ')))rows=rows.slice(1);
+ const isTr=x=>/^[\[\/].*[\]\/]$/.test(x);
+ return rows.map(r=>{let c=[...r];if(c.length>2&&isTr(c[1]))c.splice(1,1);
+  const [w,t,ex,ext]=c;return w?{w:w.replace(/^to\s+/i,'').trim(),tr:t||'',ex:ex||'',ext:ext||''}:null}).filter(Boolean);
+}
+let IMP=null;
+function importSheet(){
+ if(!ADDL)ADDL=R.lang==='en'?'en':'es';
+ openSheet(`<h3>Import words <button class="x" data-act="close">Cancel</button></h3>
+ <p style="color:var(--mut);font-size:14px;margin:0 0 12px">Choose the file exported from ReWord (.csv), or paste its text below. Each line: word; translation; example; example translation.</p>
+ <button class="lbtn" data-act="impfile" style="min-height:48px">Choose file</button>
+ <label class="fl" style="margin-top:6px">Or paste text<textarea id="imptxt" rows="4" placeholder='"hola";"привет";"¡Hola, amigo!";"Привет, друг!"'></textarea></label>
+ <div class="row" style="border:0;padding-top:0"><span>Language of the words</span><div class="seg">${[['es','Spanish'],['en','English']].map(([v,l])=>`<button data-al="${v}" class="${ADDL===v?'on':''}">${l}</button>`).join('')}</div></div>
+ <button class="lbtn sec" data-act="impparse" style="min-height:46px">Check pasted text</button>
+ <div id="impres"></div>`);
+ panel.onclick=e=>{const b=e.target.closest('[data-al]');if(!b)return;ADDL=b.dataset.al;ls.set('addlang',ADDL);for(const x of panel.querySelectorAll('[data-al]'))x.classList.toggle('on',x===b);if(IMP)previewImport(IMP.items)};
+}
+function previewImport(items){
+ const lang=ADDL;const out=[];let dup=0;const seen=new Set();
+ for(const it of items){const w=it.w.toLowerCase();const ks=[...new Set([wkeyL(w,lang)].concat(lang==='es'?['es:'+w]:[]))];
+  if(findEntry(ks)||ks.some(k=>seen.has(k))){dup++;continue}ks.forEach(k=>seen.add(k));out.push({...it,w,ks})}
+ IMP={items,ready:out};
+ const r=$('#impres');if(!r)return;
+ r.innerHTML=items.length?`<p style="margin:14px 0 8px"><b>${out.length}</b> new ${out.length===1?'word':'words'} found${dup?` · ${dup} already in your dictionary (skipped)`:''}.</p>
+ <div class="dlist" style="max-height:30vh;overflow:auto;margin-bottom:12px">${out.slice(0,50).map(x=>`<div class="dw" style="padding:6px 0"><div><b style="font-size:16px">${esc(x.w)}</b><p style="margin:0">${esc(x.tr||'—')}</p></div></div>`).join('')}${out.length>50?`<p style="color:var(--mut)">…and ${out.length-50} more</p>`:''}</div>
+ <button class="lbtn" data-act="impdo" ${out.length?'':'disabled'}>Import ${out.length} ${out.length===1?'word':'words'}</button>`
+ :'<p style="margin-top:14px;color:#d93b2b">No words found. Check that each line has a word and a translation.</p>';
+}
+async function doImport(){
+ if(!IMP?.ready?.length)return;const lang=ADDL;const btn=panel.querySelector('[data-act=impdo]');if(btn){btn.disabled=true;btn.textContent='Importing…'}
+ const now=Date.now();let i=0;
+ for(const x of IMP.ready){let pos='';
+  try{const a=lang==='es'?await analyzeEs(x.w,x.w,0):await analyzeEn(x.w,x.w,0);pos=a?.pos||''}catch{}
+  DICT.push({k:x.ks[x.ks.length-1],ks:x.ks,w:x.w,form:x.w,pos,tr:x.tr,ex:x.ex?[{s:x.ex,book:'',...(x.ext?{tr:x.ext,trl:S.tl}:{})}]:[],tl:S.tl,at:now-(i++),freq:null,imported:'reword'});
+ }
+ const n=IMP.ready.length;IMP=null;saveDict();closeSheet();renderStrip();if(!$('#dictv').hidden)renderDict();
+ toast(`Imported ${n} ${n===1?'word':'words'}`);setTimeout(prefetchEx,500);
+}
+$('#ifile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{const buf=await f.arrayBuffer();const items=rowsToWords(parseRows(decodeText(new Uint8Array(buf))));previewImport(items)}catch{toast('Couldn’t read this file')}});
 /* manual word adding */
 let ADDL=ls.get('addlang','');
 function addWordSheet(){
  if(!ADDL)ADDL=R.lang==='en'?'en':'es';
  openSheet(`<h3>Add a word <button class="x" data-act="close">Cancel</button></h3>
+ <button class="lbtn sec" data-act="imp" style="min-height:46px;font-size:15px;margin-bottom:16px">Import a list from ReWord…</button>
  <label class="fl">Word<input id="aw" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
  <label class="fl">Translation <small>· leave empty to translate automatically</small><input id="at" autocomplete="off"></label>
  <label class="fl">Example sentence <small>· optional</small><textarea id="ae" rows="2"></textarea></label>
@@ -1681,6 +1741,10 @@ document.addEventListener('click',e=>{
  else if(a==='dexport')openExport();
  else if(a==='learn')openLearn();
  else if(a==='addw')addWordSheet();
+ else if(a==='imp'){IMP=null;importSheet()}
+ else if(a==='impfile')$('#ifile').click();
+ else if(a==='impparse'){const t=$('#imptxt')?.value||'';previewImport(rowsToWords(parseRows(t)))}
+ else if(a==='impdo')doImport();
  else if(a==='dedit')editSheet(+t.dataset.i);
  else if(a==='esave')saveEdit();
  else if(a==='exrm')t.closest('.exed').remove();
