@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v23 · 16 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v24 · 16 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -1278,10 +1278,10 @@ function learnList(k){
  $('#lbody').innerHTML=`<div class="dlist llist">${list.map(d=>{const s=d.srs||{};const meta=s.st==='rev'?(s.due<=t?'Due now':'Next review in '+untilText(s.due)):s.st==='lrn'?'Learning':s.st==='done'?'Learned':'New';return`<div class="dw"><div><b>${esc(d.w)}</b>${d.pos?`<i>${esc(d.pos)}</i>`:''}<p>${esc(d.tr||'—')}</p><div class="meta">${meta}</div></div><span class="eacts"><button class="ib" data-act="dedit" data-i="${DICT.indexOf(d)}" aria-label="Edit ${esc(d.w)}"><svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></button></span></div>`}).join('')||'<p class="dempty">No words here.</p>'}</div>`;
 }
 function startNew(){
- const day=lday();const left=Math.max(1,LSET.goal-day.n);
+ const day=lday();const rem=LSET.goal-day.n;const left=rem>0?rem:LSET.goal;
  const lrn=DICT.filter(d=>sr(d).st==='lrn');
  const fresh=DICT.filter(d=>sr(d).st==='new').reverse();
- L={mode:'new',pick:fresh,train:lrn.slice(0,10),need:Math.max(0,Math.min(10,left)-lrn.length),done:0};
+ L={mode:'new',pick:fresh,train:lrn.slice(0,left),need:Math.max(0,left-lrn.length),done:0};
  if(!L.need||!fresh.length)return startTrain();
  showDecide();
 }
@@ -1419,6 +1419,10 @@ function appSettings(){
  </div>
  <p class="sfoot" id="gmst"></p><p class="sfoot" id="gkst"></p>
  <p class="sfoot">Keys are stored only on this phone and are not included in backups.</p>
+ <h4>Import</h4>
+ <div class="sgrp">
+ <div class="srow"><div class="stx"><b>Words from ReWord</b><small>A .csv file or pasted text, added to your dictionary</small></div><button class="x" data-act="imp">Import</button></div>
+ </div>
  <h4>Backup</h4>
  <div class="sgrp">
  <div class="srow"><div class="stx"><b>Include books</b><small>${BKBOOKS?'Larger file, books restored too':'Only progress, dictionary and settings'}</small></div><div class="seg"><button data-bkb="1" class="${BKBOOKS?'on':''}">Yes</button><button data-bkb="0" class="${BKBOOKS?'':'on'}">No</button></div></div>
@@ -1586,7 +1590,6 @@ let ADDL=ls.get('addlang','');
 function addWordSheet(){
  if(!ADDL)ADDL=R.lang==='en'?'en':'es';
  openSheet(`<h3>Add a word <button class="x" data-act="close">Cancel</button></h3>
- <button class="lbtn sec" data-act="imp" style="min-height:46px;font-size:15px;margin-bottom:16px">Import a list from ReWord…</button>
  <label class="fl">Word<input id="aw" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
  <label class="fl">Translation <small>· leave empty to translate automatically</small><input id="at" autocomplete="off"></label>
  <label class="fl">Example sentence <small>· optional</small><textarea id="ae" rows="2"></textarea></label>
