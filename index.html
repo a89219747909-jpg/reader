@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v29 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v30 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -1200,12 +1200,12 @@ async function translateWord(hit){
 function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
- else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:srcTitle()}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:srcTitle()}]:[],tl:S.tl,at:Date.now()});{const cu=(W.custom||'').trim();const bt=cu||W.basectx||(norm(W.word)===W.lemma?W.ctxw:'');if(bt)DICT[0].tr=bt}toast(`“${W.lemma}” added with this sentence as an example`)}
+ else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:srcTitle()}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:srcTitle(),...(!$('#videov').hidden&&VCUR?{src:'video'}:{})}]:[],tl:S.tl,at:Date.now()});{const cu=(W.custom||'').trim();const bt=cu||W.basectx||(norm(W.word)===W.lemma?W.ctxw:'');if(bt)DICT[0].tr=bt}toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();setTimeout(prefetchEx,300);
 }
 function addExample(){
  if(!W)return;const e=findEntry(W.ks);if(!e||!W.ctx)return;
- e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:srcTitle()});
+ e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:srcTitle(),...(!$('#videov').hidden&&VCUR?{src:'video'}:{})});
  e.ks=[...new Set([...keysOf(e),...W.ks])];
  saveDict();renderW();toast('Example saved');setTimeout(prefetchEx,300);
 }
@@ -1220,9 +1220,13 @@ function refreshFreq(){
  if(ch)ls.set('dict',DICT);
 }
 function openDict(){$('#dq').value=DF.q;$('#dictv').hidden=false;$('#dictv').scrollTop=0;renderDict()}
+function srcsOf(d){const vt=new Set(VIDS.map(v=>v.title));const out=new Set();
+ for(const v of exOf(d))if(v.book)out.add((v.src==='video'||vt.has(v.book)?'v:':'b:')+v.book);
+ if(d.freq?.book&&!out.size)out.add((vt.has(d.freq.book)?'v:':'b:')+d.freq.book);
+ if(!out.size||d.manual||d.imported)out.add('own');return[...out]}
 function dictBase(){
  const q=DF.q.trim().toLowerCase();
- return DICT.filter(d=>(DF.b==='all'||exOf(d).some(v=>v.book===DF.b)||d.freq?.book===DF.b)&&(!q||[d.w,d.form].join(' ').toLowerCase().includes(q)));
+ return DICT.filter(d=>(DF.b==='all'||srcsOf(d).includes(DF.b))&&(!q||[d.w,d.form].join(' ').toLowerCase().includes(q)));
 }
 function dictList(){
  let list=dictBase().filter(d=>(DF.f==='all'||fcat(d)===DF.f)&&(DF.p==='all'||pgrp(d.pos)===DF.p));
@@ -1234,14 +1238,14 @@ function lprog(d){const s=d.srs||{};if(!s.st||s.st==='new')return -1;if(s.st==='
  const max=LADDER.filter(x=>x<=full).length;return Math.min(.95,.15+.8*((s.step||0)+1)/max)}
 function lcolor(d){const p=lprog(d);if(p<0)return'var(--line)';return`hsl(${Math.round(10+p*120)} 62% 52%)`}
 function renderDict(){
- const books=[...new Set(DICT.flatMap(d=>exOf(d).map(v=>v.book).concat(d.freq?[d.freq.book]:[])).filter(Boolean))];
+ const srcs=[...new Set(DICT.flatMap(srcsOf))];const books=srcs;
  if(DF.b!=='all'&&!books.includes(DF.b))DF.b='all';
  ls.set('dfilter',DF);
  const base=dictBase(),cnt=fn=>base.filter(fn).length;
  const sel=(g,opts,label)=>`<select data-f="${g}" aria-label="${label}" class="${DF[g]!=='all'?'on':''}">${opts.map(([v,l])=>`<option value="${esc(v)}" ${DF[g]===v?'selected':''}>${esc(l)}</option>`).join('')}</select>`;
  $('#cf').innerHTML=sel('f',[['all','Any frequency'],...FQ.map(([v,l])=>[v,`${l} (${cnt(d=>fcat(d)===v)})`])],'Frequency')
   +sel('p',[['all','All word types'],...[['verb','Verbs'],['noun','Nouns'],['adjective','Adjectives'],['other','Other']].map(([v,l])=>[v,`${l} (${cnt(d=>pgrp(d.pos)===v)})`])],'Word type')
-  +(books.length>1?sel('b',[['all','All books'],...books.map(b=>[b,b])],'Book'):'');
+  +(srcs.length>1?sel('b',[['all','All sources'],...(srcs.includes('own')?[['own','My own words']]:[]),...srcs.filter(x=>x.startsWith('b:')).sort().map(x=>[x,'Book · '+x.slice(2)]),...srcs.filter(x=>x.startsWith('v:')).sort().map(x=>[x,'Video · '+x.slice(2)])],'Source'):'');
  $('#cp').innerHTML=[['new','Newest first'],['az','A–Z']].map(([v,l])=>`<button data-g="s" data-v="${v}" class="${DF.s===v?'on':''}">${l}</button>`).join('')+`<button disabled style="border:0;opacity:.7">${dictList().length} shown</button>`;
  const list=dictList();
  const x='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
