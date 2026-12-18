@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v26 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v27 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -390,6 +390,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .vit .vt small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
 .vit .vt small.no{color:var(--coral)}
 .vit .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vbtns{display:flex;gap:8px;padding:0 0 10px 132px;border-bottom:1px solid var(--line);margin-top:-1px}
+.vbtns .vb{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:36px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:600 13px var(--sans);text-decoration:none;white-space:nowrap}
+.vbtns a.vb{background:var(--plum);border-color:var(--plum);color:#fff}
+@media(max-width:420px){.vbtns{padding-left:0}}
 .vplay{flex:none;background:#000;aspect-ratio:16/9;width:100%}
 .vplay iframe,.vplay>div{width:100%;height:100%;display:block;border:0}
 #vsubs{flex:1;min-height:0;overflow:auto;padding:10px max(18px,var(--sr)) calc(var(--sb) + 40vh) max(18px,var(--sl));font:19px/1.5 var(--serif);-webkit-user-select:text;user-select:text;-webkit-touch-callout:none}
@@ -1672,7 +1676,7 @@ function openVideos(){
  if(!R.book)R.lang=undefined;
  const groups=new Map();for(const v of VIDS){const k=v.series||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}
  const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
- const item=v=>`<div class="vit"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" data-act="vopen" data-id="${esc(v.id)}"><div class="vt" data-act="vopen" data-id="${esc(v.id)}"><b>${esc(v.title)}</b>${v.subs?.length?`<small>${v.subs.length} subtitle lines${v.pos>10?` · ${Math.floor(v.pos/60)}:${String(Math.floor(v.pos%60)).padStart(2,'0')} watched`:''}</small>`:'<small class="no">No subtitles yet · tap to add</small>'}</div><button class="ib" data-act="vdel" data-id="${esc(v.id)}" aria-label="Remove video">${X}</button></div>`;
+ const item=v=>`<div class="vit"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" data-act="vopen" data-id="${esc(v.id)}"><div class="vt" data-act="vopen" data-id="${esc(v.id)}"><b>${esc(v.title)}</b>${v.subs?.length?`<small>${v.subs.length} subtitle lines${v.pos>10?` · ${Math.floor(v.pos/60)}:${String(Math.floor(v.pos%60)).padStart(2,'0')} watched`:''}</small>`:'<small class="no">No subtitles yet</small>'}</div><button class="ib" data-act="vdel" data-id="${esc(v.id)}" aria-label="Remove video">${X}</button></div>${v.subs?.length?'':`<div class="vbtns"><a class="vb" href="https://downsub.com/?url=${encodeURIComponent('https://www.youtube.com/watch?v='+v.id)}" target="_blank" rel="noopener">1 · Get subtitles</a><button class="vb" data-act="vsubs" data-id="${esc(v.id)}">2 · Add the file</button></div>`}`;
  $('#vbody').innerHTML=VIDS.length?[...groups].map(([k,a])=>`${k?`<p class="vser">${esc(k)}</p>`:''}${a.map(item).join('')}`).join('')
   :`<p class="vnosub">Add a YouTube video or a whole playlist with <b>+ Add</b>. Then add Spanish subtitles (.srt or .vtt) to each video, and tap any word in them to translate it.</p>`;
 }
