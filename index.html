@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v27 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v29 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -396,7 +396,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 @media(max-width:420px){.vbtns{padding-left:0}}
 .vplay{flex:none;background:#000;aspect-ratio:16/9;width:100%}
 .vplay iframe,.vplay>div{width:100%;height:100%;display:block;border:0}
-#vsubs{flex:1;min-height:0;overflow:auto;padding:10px max(18px,var(--sr)) calc(var(--sb) + 40vh) max(18px,var(--sl));font:19px/1.5 var(--serif);-webkit-user-select:text;user-select:text;-webkit-touch-callout:none}
+#vsubs{position:relative;flex:1;min-height:0;overflow:auto;padding:10px max(18px,var(--sr)) calc(var(--sb) + 40vh) max(18px,var(--sl));font:19px/1.5 var(--serif);-webkit-user-select:text;user-select:text;-webkit-touch-callout:none}
 #vsubs .cue{margin:0;padding:6px 10px;border-radius:10px;color:var(--mut);transition:background .2s,color .2s}
 #vsubs .ts{border:0;background:none;font:600 12px/1 var(--sans);color:var(--mut);padding:4px 8px 4px 0;vertical-align:2px;min-width:40px;text-align:left}
 #vsubs .cue.on{color:var(--ink);background:var(--card)}
@@ -1677,8 +1677,11 @@ function openVideos(){
  const groups=new Map();for(const v of VIDS){const k=v.series||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}
  const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
  const item=v=>`<div class="vit"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" data-act="vopen" data-id="${esc(v.id)}"><div class="vt" data-act="vopen" data-id="${esc(v.id)}"><b>${esc(v.title)}</b>${v.subs?.length?`<small>${v.subs.length} subtitle lines${v.pos>10?` · ${Math.floor(v.pos/60)}:${String(Math.floor(v.pos%60)).padStart(2,'0')} watched`:''}</small>`:'<small class="no">No subtitles yet</small>'}</div><button class="ib" data-act="vdel" data-id="${esc(v.id)}" aria-label="Remove video">${X}</button></div>${v.subs?.length?'':`<div class="vbtns"><a class="vb" href="https://downsub.com/?url=${encodeURIComponent('https://www.youtube.com/watch?v='+v.id)}" target="_blank" rel="noopener">1 · Get subtitles</a><button class="vb" data-act="vsubs" data-id="${esc(v.id)}">2 · Add the file</button></div>`}`;
- $('#vbody').innerHTML=VIDS.length?[...groups].map(([k,a])=>`${k?`<p class="vser">${esc(k)}</p>`:''}${a.map(item).join('')}`).join('')
-  :`<p class="vnosub">Add a YouTube video or a whole playlist with <b>+ Add</b>. Then add Spanish subtitles (.srt or .vtt) to each video, and tap any word in them to translate it.</p>`;
+ const lastV=[...VIDS].filter(v=>v.subs?.length&&v.pos>10).sort((a,b)=>(b.last||0)-(a.last||0))[0];
+ const fmt=t=>`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`;
+ const cont=lastV?`<div class="lstrip" style="margin:6px 0 4px"><div><b>Continue watching</b><span>${esc(lastV.title)} · from ${fmt(lastV.pos)}</span></div><button data-act="vopen" data-id="${esc(lastV.id)}">Play</button></div>`:'';
+ $('#vbody').innerHTML=cont+(VIDS.length?[...groups].map(([k,a])=>`${k?`<p class="vser">${esc(k)}</p>`:''}${a.map(item).join('')}`).join('')
+  :`<p class="vnosub">Add a YouTube video or a whole playlist with <b>+ Add</b>. Then add Spanish subtitles (.srt or .vtt) to each video, and tap any word in them to translate it.</p>`);
 }
 function closeVideos(){stopPlayer();closeWord();const wp=$('#wpanel');if(wp.parentElement!==reader)reader.appendChild(wp);$('#videov').hidden=true;VCUR=null;if(!R.book)R.lang=undefined;renderLib()}
 function stopPlayer(){clearInterval(VTIMER);VTIMER=null;if(YTP&&VCUR){try{VCUR.pos=YTP.getCurrentTime();saveVids()}catch{}}try{YTP?.destroy()}catch{}YTP=null}
@@ -1694,21 +1697,25 @@ async function openVideo(id){
  body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · tap the time to jump there</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
  const wp=$('#wpanel');if(wp.parentElement!==$('#videov'))$('#videov').appendChild(wp);
  paintDict();
- const vs=$('#vsubs');
- vs.addEventListener('scroll',()=>{VUSERSCROLL=Date.now()},{passive:true});
+ const vs=$('#vsubs');v.last=Date.now();saveVids();
+ {const p0=v.pos||0;let i0=-1;for(let i=0;i<v.subs.length&&v.subs[i][0]<=p0;i++)i0=i;
+  if(i0>=0){VLAST=i0;const el=vs.querySelector(`.cue[data-i="${i0}"]`);el?.classList.add('on');requestAnimationFrame(()=>{if(el)vs.scrollTop=Math.max(0,el.getBoundingClientRect().top-vs.getBoundingClientRect().top+vs.scrollTop-vs.clientHeight*0.25)})}}
+ for(const ev of ['touchstart','touchmove','wheel'])vs.addEventListener(ev,()=>{VUSERSCROLL=Date.now()},{passive:true});
  vs.addEventListener('click',onSubTap);
  const YT=await ytApi();
  if(!YT){$('.vplay').innerHTML='<p class="vnosub" style="color:#fff;padding:16px">The YouTube player could not load. Check your internet connection.</p>';return}
  if(VCUR!==v)return;
  YTP=new YT.Player('ytp',{videoId:v.id,playerVars:{playsinline:1,rel:0,modestbranding:1,start:Math.max(0,Math.floor((v.pos||0)-2))},events:{onReady:()=>{VTIMER=setInterval(syncSubs,250)},onStateChange:e=>{if(e.data===2&&VCUR){try{VCUR.pos=YTP.getCurrentTime();saveVids()}catch{}}}}});
 }
+function saveVPos(){if(YTP&&VCUR){try{const t=YTP.getCurrentTime();if(t>0){VCUR.pos=t;saveVids()}}catch{}}}
+addEventListener('pagehide',saveVPos);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveVPos()});
 function syncSubs(){
  if(!YTP?.getCurrentTime||!VCUR)return;let t=0;try{t=YTP.getCurrentTime()}catch{return}
  const S=VCUR.subs;let i=VLAST>=0&&S[VLAST]&&t>=S[VLAST][0]?VLAST:0;
  while(i+1<S.length&&S[i+1][0]<=t)i++;
  if(t<S[0][0])i=-1;
  if(i!==VLAST){const vs=$('#vsubs');vs.querySelector('.cue.on')?.classList.remove('on');VLAST=i;
-  if(i>=0){const el=vs.querySelector(`.cue[data-i="${i}"]`);el?.classList.add('on');if(el&&Date.now()-VUSERSCROLL>4000&&$('#wpanel').hidden){vs.scrollTo({top:el.offsetTop-vs.clientHeight*0.25,behavior:'smooth'})}}}
+  if(i>=0){const el=vs.querySelector(`.cue[data-i="${i}"]`);el?.classList.add('on');if(el&&Date.now()-VUSERSCROLL>4000&&$('#wpanel').hidden){const y=el.getBoundingClientRect().top-vs.getBoundingClientRect().top+vs.scrollTop-vs.clientHeight*0.25;vs.scrollTo({top:Math.max(0,y),behavior:'smooth'})}}}
  if(Math.floor(t)%5===0&&VCUR.pos!==Math.floor(t)){VCUR.pos=Math.floor(t);saveVids()}
 }
 function onSubTap(e){
