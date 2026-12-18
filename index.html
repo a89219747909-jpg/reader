@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v25 · 17 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v26 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -81,6 +81,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <main class="wrap shelf">
 <div id="lstrip"></div>
+<div id="vstrip"></div>
 <div class="sh"><h2>Library</h2><span id="count"></span></div>
 <div id="grid"></div>
 <p class="libnote" id="libnote" hidden></p>
@@ -158,6 +159,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .wpen{top:-6px!important;right:-8px!important;opacity:.55}
 #wform{background:none!important;padding:0!important;border-radius:0!important;font-size:13px!important;color:var(--rmut);margin:12px 0 0!important}
 #wdict{font-size:13px!important;color:var(--rmut);margin-top:4px}
+#wfreq:empty{display:none}
 #wfreq{border-top:0!important;padding-top:0!important;margin:4px 0 14px!important}
 #wedit{display:block;width:100%;margin-top:4px;font:600 16px/1.3 var(--sans);padding:6px 8px;border-radius:8px;border:1.5px solid var(--plum);background:var(--rbg);color:var(--rink)}
 .wrow small{display:block;font-size:12px;color:var(--rmut);margin-bottom:4px}
@@ -374,6 +376,36 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 <div class="lh"><button class="ib" data-act="lclose" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b id="ltitle">Learn words</b><button class="ib" data-act="lset" aria-label="Learning settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button></div>
 <div id="lbody"></div>
 </div>
+<style>
+#videov{position:fixed;inset:0;z-index:7;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;--rbg:var(--bg);--rink:var(--ink);--rline:var(--line);--rmut:var(--mut);--rsb:min(env(safe-area-inset-bottom),18px)}
+.vh{display:flex;align-items:center;gap:6px;padding:calc(var(--st) + 30px) max(12px,var(--sr)) 8px max(6px,var(--sl))}
+.vh b{flex:1;font:700 22px/1.15 var(--serif);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vh .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vh .x{border:0;background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-weight:600;font-size:14px}
+#vbody{flex:1;min-height:0;overflow:auto;padding:0 max(16px,var(--sr)) calc(var(--sb) + 24px) max(16px,var(--sl))}
+.vser{font:700 17px/1.2 var(--serif);margin:18px 0 8px}
+.vit{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.vit img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;flex:none;background:var(--card)}
+.vit .vt{flex:1;min-width:0}.vit .vt b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;line-height:1.25}
+.vit .vt small{display:block;font-size:13px;color:var(--mut);margin-top:3px}
+.vit .vt small.no{color:var(--coral)}
+.vit .ib svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.vplay{flex:none;background:#000;aspect-ratio:16/9;width:100%}
+.vplay iframe,.vplay>div{width:100%;height:100%;display:block;border:0}
+#vsubs{flex:1;min-height:0;overflow:auto;padding:10px max(18px,var(--sr)) calc(var(--sb) + 40vh) max(18px,var(--sl));font:19px/1.5 var(--serif);-webkit-user-select:text;user-select:text;-webkit-touch-callout:none}
+#vsubs .cue{margin:0;padding:6px 10px;border-radius:10px;color:var(--mut);transition:background .2s,color .2s}
+#vsubs .ts{border:0;background:none;font:600 12px/1 var(--sans);color:var(--mut);padding:4px 8px 4px 0;vertical-align:2px;min-width:40px;text-align:left}
+#vsubs .cue.on{color:var(--ink);background:var(--card)}
+.vnosub{padding:24px 0;color:var(--mut);font:15px/1.5 var(--sans)}
+.vtools{display:flex;gap:8px;align-items:center;padding:8px max(16px,var(--sr)) 4px max(16px,var(--sl));font-size:13px;color:var(--mut)}
+.vtools button{border:0;background:var(--card);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:600}
+.vtools span{flex:1}
+</style>
+<div id="videov" hidden>
+<div class="vh"><button class="ib" data-act="vback" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><b id="vtitle">Videos</b><button class="x" data-act="vadd" id="vaddb">+ Add</button></div>
+<div id="vbody"></div>
+</div>
+<input type="file" id="sfile" hidden accept=".srt,.vtt,.txt,text/vtt,application/x-subrip,text/plain">
 <div class="sheet" id="sheet" hidden><div class="scrim" data-act="close"></div><div class="panel" id="panel"></div></div>
 <div id="toast" hidden></div>
 <input type="file" id="ifile" hidden accept=".csv,.txt,text/csv,text/plain,text/tab-separated-values">
@@ -617,7 +649,7 @@ async function renderLib(){
   :`<div class="empty"><h1>Add your first book</h1><p>Tap “+ Add” and choose an EPUB or FB2 file from Files. It stays on this device, and the reader remembers the page where you stopped.</p></div>`;
  $('#count').textContent=books.length?books.length+(books.length===1?' book':' books'):'';
  $('#grid').innerHTML=books.map(b=>`<div class="bk"><button class="bk" data-open="${esc(b.id)}" style="width:100%"><div class="cv">${coverHtml(b)}</div><b>${esc(b.title)}</b><em>${esc(b.author||'Unknown author')}</em><div class="mini"><i style="width:${pct(b)}%"></i></div></button><button class="del" data-del="${esc(b.id)}" aria-label="Remove ${esc(b.title)}">×</button></div>`).join('');
- renderStrip();
+ renderStrip();renderVStrip();
  if(mem)$('#libnote').hidden=false,$('#libnote').textContent='This browser blocks saved storage, so books will be lost when you close the page. Install the app or use Safari to keep them.';
 }
 async function addFiles(files){
@@ -743,9 +775,9 @@ function caretAt(x,y){
  if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(!p)return null;const r=document.createRange();r.setStart(p.offsetNode,p.offset);return r}
  return null;
 }
-function wordAt(x,y){
- const r=caretAt(x,y);if(!r)return null;const n=r.startContainer;
- if(n.nodeType!==3||!cols.contains(n)||n.parentElement.closest('.tr,a'))return null;
+function wordAt(x,y,root){
+ root=root||cols;const r=caretAt(x,y);if(!r)return null;const n=r.startContainer;
+ if(n.nodeType!==3||!root.contains(n)||n.parentElement.closest('.tr,a'))return null;
  const s=n.data;let i=r.startOffset,a=i,b=i;
  while(a>0&&WCH.test(s[a-1]))a--;while(b<s.length&&WCH.test(s[b]))b++;
  if(a===b)return null;
@@ -987,8 +1019,9 @@ const saveDict=()=>{ls.set('dict',DICT);paintDict()};
 function paintDict(){
  try{
   if(!(window.Highlight&&CSS.highlights))return;CSS.highlights.delete('dw');
-  if(!DICT.length||!R.book)return;const keys=new Set(DICT.flatMap(d=>d.ks||[d.k])),ranges=[];
-  const tw=document.createTreeWalker(cols,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const vroot=!$('#videov').hidden?$('#vsubs'):null;const root=vroot||cols;
+  if(!DICT.length||(!R.book&&!vroot))return;const keys=new Set(DICT.flatMap(d=>d.ks||[d.k])),ranges=[];
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
   for(let n;(n=tw.nextNode());)for(const m of n.data.matchAll(WRE))if(keys.has(wkey(m[0]))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);ranges.push(r)}
   if(ranges.length)CSS.highlights.set('dw',new Highlight(...ranges));
  }catch{}
@@ -1118,7 +1151,7 @@ function renderW(){
  if(W.ctxw&&W.basectx&&W.basectx!==W.ctxw)$('#wmain').textContent=`${W.lemma} — ${W.basectx}`;
  $('#wmsg').textContent=W.err||'';
  $('#wvia').textContent=[W.via==='MyMemory'?'Google Translate didn’t answer, so this comes from the backup service (MyMemory) and may be less accurate.':'',gemkey()?(W.gemErr?'Gemini didn’t answer ('+W.gemErr+'), so the translation is without context.':''):'No Gemini key, so the word is translated without context. Add a key in ⚙ Settings on the main screen.'].filter(Boolean).join(' ');
- if(!R.index)$('#wfreq').textContent='Counting this word in the book…';
+ if(!R.index)$('#wfreq').textContent=R.book?'Counting this word in the book…':'';
  else{
   const f=new Map();let n=0;for(const k of new Set(W.ks)){const e=R.index.map.get(k);if(!e)continue;n+=e.n;for(const [x,c] of e.f)f.set(x,(f.get(x)||0)+c)}
   const forms=[...f].sort((a,b)=>b[1]-a[1]);
@@ -1163,12 +1196,12 @@ async function translateWord(hit){
 function dictToggle(){
  if(!W)return;const e=findEntry(W.ks);
  if(e){DICT=DICT.filter(d=>d!==e);toast(`“${e.w}” removed from your dictionary`)}
- else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:R.meta?.title||''}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:R.meta?.title||''}]:[],tl:S.tl,at:Date.now()});{const cu=(W.custom||'').trim();const bt=cu||W.basectx||(norm(W.word)===W.lemma?W.ctxw:'');if(bt)DICT[0].tr=bt}toast(`“${W.lemma}” added with this sentence as an example`)}
+ else{const n0=countKs(W.ks);DICT.unshift({freq:n0!=null?{n:n0,total:R.index.total,book:srcTitle()}:null,k:W.ks[W.ks.length-1],ks:W.ks,w:W.lemma,form:W.word,pos:W.pos,tr:W.same?'':W.tr,ex:W.ctx?[{s:W.ctx,book:srcTitle()}]:[],tl:S.tl,at:Date.now()});{const cu=(W.custom||'').trim();const bt=cu||W.basectx||(norm(W.word)===W.lemma?W.ctxw:'');if(bt)DICT[0].tr=bt}toast(`“${W.lemma}” added with this sentence as an example`)}
  saveDict();renderW();setTimeout(prefetchEx,300);
 }
 function addExample(){
  if(!W)return;const e=findEntry(W.ks);if(!e||!W.ctx)return;
- e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:R.meta?.title||''});
+ e.ex=exOf(e);delete e.ctx;e.ex.push({s:W.ctx,book:srcTitle()});
  e.ks=[...new Set([...keysOf(e),...W.ks])];
  saveDict();renderW();toast('Example saved');setTimeout(prefetchEx,300);
 }
@@ -1609,6 +1642,108 @@ async function doImport(){
 }
 $('#ifile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
  try{const buf=await f.arrayBuffer();const items=rowsToWords(parseRows(decodeText(new Uint8Array(buf))));previewImport(items)}catch{toast('Couldn’t read this file')}});
+/* ---------- videos with clickable subtitles ---------- */
+let VIDS=ls.get('videos',[]);if(!Array.isArray(VIDS))VIDS=[];
+let VCUR=null,YTP=null,VTIMER=null,VLAST=-1,VUSERSCROLL=0,VSUBID=null;
+const saveVids=()=>{try{localStorage.setItem('rdr.videos',JSON.stringify(VIDS))}catch{toast('Not enough space to save videos')}};
+function srcTitle(){return R.meta?.title||(!$('#videov').hidden&&VCUR?VCUR.title:'')||''}
+function ytId(u){u=(u||'').trim();let m=u.match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);if(m)return m[1];if(/^[\w-]{11}$/.test(u))return u;return''}
+function ytList(u){const m=(u||'').match(/[?&]list=([\w-]+)/);return m?m[1]:''}
+function parseSubs(t){
+ t=String(t||'').replace(/^\ufeff/,'').replace(/\r/g,'');
+ const tm=x=>{const m=String(x||'').trim().match(/^(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})/);return m?(+(m[1]||0))*3600+(+m[2])*60+(+m[3])+(+m[4].padEnd(3,'0'))/1000:null};
+ const out=[];let prev=[];
+ for(const b of t.split(/\n\s*\n/)){
+  const L=b.split('\n');const i=L.findIndex(l=>l.includes('-->'));if(i<0)continue;
+  const [a,c]=L[i].split('-->');const st=tm(a),en=tm((c||'').trim().split(/\s+/)[0]);if(st==null)continue;
+  let lines=L.slice(i+1).map(l=>unent(l.replace(/<[^>]*>/g,'')).replace(/\s+/g,' ').trim()).filter(Boolean);
+  const fresh=lines.filter(l=>!prev.includes(l));prev=lines;
+  const txt=fresh.join(' ').trim();if(!txt)continue;
+  out.push([st,en??st+3,txt]);
+ }
+ return out;
+}
+function renderVStrip(){
+ const el=$('#vstrip');if(!el)return;
+ el.innerHTML=`<div class="lstrip"><div><b>Watch videos</b><span>${VIDS.length?`${VIDS.length} ${VIDS.length===1?'video':'videos'} · tap words in subtitles`:'YouTube with clickable Spanish subtitles'}</span></div><button data-act="videos">Open</button></div>`;
+}
+function openVideos(){
+ $('#videov').hidden=false;VCUR=null;stopPlayer();$('#vtitle').textContent='Videos';$('#vaddb').hidden=false;
+ if(!R.book)R.lang=undefined;
+ const groups=new Map();for(const v of VIDS){const k=v.series||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(v)}
+ const X='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+ const item=v=>`<div class="vit"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy" data-act="vopen" data-id="${esc(v.id)}"><div class="vt" data-act="vopen" data-id="${esc(v.id)}"><b>${esc(v.title)}</b>${v.subs?.length?`<small>${v.subs.length} subtitle lines${v.pos>10?` · ${Math.floor(v.pos/60)}:${String(Math.floor(v.pos%60)).padStart(2,'0')} watched`:''}</small>`:'<small class="no">No subtitles yet · tap to add</small>'}</div><button class="ib" data-act="vdel" data-id="${esc(v.id)}" aria-label="Remove video">${X}</button></div>`;
+ $('#vbody').innerHTML=VIDS.length?[...groups].map(([k,a])=>`${k?`<p class="vser">${esc(k)}</p>`:''}${a.map(item).join('')}`).join('')
+  :`<p class="vnosub">Add a YouTube video or a whole playlist with <b>+ Add</b>. Then add Spanish subtitles (.srt or .vtt) to each video, and tap any word in them to translate it.</p>`;
+}
+function closeVideos(){stopPlayer();closeWord();const wp=$('#wpanel');if(wp.parentElement!==reader)reader.appendChild(wp);$('#videov').hidden=true;VCUR=null;if(!R.book)R.lang=undefined;renderLib()}
+function stopPlayer(){clearInterval(VTIMER);VTIMER=null;if(YTP&&VCUR){try{VCUR.pos=YTP.getCurrentTime();saveVids()}catch{}}try{YTP?.destroy()}catch{}YTP=null}
+let ytP=null;
+function ytApi(){if(!ytP)ytP=new Promise(res=>{if(window.YT&&YT.Player)return res(window.YT);const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev?.();res(window.YT)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytP=null;res(null)};document.head.appendChild(sc)});return ytP}
+async function openVideo(id){
+ const v=VIDS.find(x=>x.id===id);if(!v)return;
+ if(!v.subs?.length){VSUBID=id;$('#sfile').click();return}
+ stopPlayer();VCUR=v;VLAST=-1;
+ R.lang=R.book?R.lang:(detectLang(v.subs.slice(0,200).map(c=>c[2]).join(' '))||'es');if(R.lang==='es')getEs();else getNlp();
+ $('#vtitle').textContent=v.title;$('#vaddb').hidden=true;
+ $('#vbody').innerHTML='';const body=$('#vbody');body.style.padding='0';body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
+ body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · tap the time to jump there</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
+ const wp=$('#wpanel');if(wp.parentElement!==$('#videov'))$('#videov').appendChild(wp);
+ paintDict();
+ const vs=$('#vsubs');
+ vs.addEventListener('scroll',()=>{VUSERSCROLL=Date.now()},{passive:true});
+ vs.addEventListener('click',onSubTap);
+ const YT=await ytApi();
+ if(!YT){$('.vplay').innerHTML='<p class="vnosub" style="color:#fff;padding:16px">The YouTube player could not load. Check your internet connection.</p>';return}
+ if(VCUR!==v)return;
+ YTP=new YT.Player('ytp',{videoId:v.id,playerVars:{playsinline:1,rel:0,modestbranding:1,start:Math.max(0,Math.floor((v.pos||0)-2))},events:{onReady:()=>{VTIMER=setInterval(syncSubs,250)},onStateChange:e=>{if(e.data===2&&VCUR){try{VCUR.pos=YTP.getCurrentTime();saveVids()}catch{}}}}});
+}
+function syncSubs(){
+ if(!YTP?.getCurrentTime||!VCUR)return;let t=0;try{t=YTP.getCurrentTime()}catch{return}
+ const S=VCUR.subs;let i=VLAST>=0&&S[VLAST]&&t>=S[VLAST][0]?VLAST:0;
+ while(i+1<S.length&&S[i+1][0]<=t)i++;
+ if(t<S[0][0])i=-1;
+ if(i!==VLAST){const vs=$('#vsubs');vs.querySelector('.cue.on')?.classList.remove('on');VLAST=i;
+  if(i>=0){const el=vs.querySelector(`.cue[data-i="${i}"]`);el?.classList.add('on');if(el&&Date.now()-VUSERSCROLL>4000&&$('#wpanel').hidden){vs.scrollTo({top:el.offsetTop-vs.clientHeight*0.25,behavior:'smooth'})}}}
+ if(Math.floor(t)%5===0&&VCUR.pos!==Math.floor(t)){VCUR.pos=Math.floor(t);saveVids()}
+}
+function onSubTap(e){
+ const hit=wordAt(e.clientX,e.clientY,$('#vsubs'));
+ if(hit){try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();translateWord(hit);return}
+}
+$('#sfile').addEventListener('change',async e=>{
+ const f=e.target.files[0];e.target.value='';const v=VIDS.find(x=>x.id===VSUBID);if(!f||!v)return;
+ try{const subs=parseSubs(decodeText(new Uint8Array(await f.arrayBuffer())));if(!subs.length)throw 0;v.subs=subs;saveVids();toast(`${subs.length} subtitle lines added`);if(VCUR?.id===v.id){VCUR=null;openVideo(v.id)}else openVideos()}
+ catch{toast('This doesn’t look like a subtitle file (.srt or .vtt)',4000)}
+});
+function addVideoSheet(){
+ openSheet(`<h3>Add videos <button class="x" data-act="close">Cancel</button></h3>
+ <label class="fl">YouTube link (a video or a whole playlist)<input id="vlink" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://youtu.be/…"></label>
+ <button class="lbtn" data-act="vaddgo">Add</button><p id="vaddst" style="color:var(--mut);font-size:14px"></p>`);
+ setTimeout(()=>$('#vlink')?.focus(),60);
+}
+async function vtitleOf(id){try{const r=await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent('https://www.youtube.com/watch?v='+id));if(r.ok){const j=await r.json();return j.title||''}}catch{}return''}
+async function addVideos(){
+ const u=($('#vlink')?.value||'').trim();const st=$('#vaddst');const id=ytId(u),list=ytList(u);
+ if(!id&&!list){st.textContent='That doesn’t look like a YouTube link.';return}
+ if(list&&!/[?&]v=/.test(u)&&!/youtu\.be\//.test(u)){
+  const k=gkey();if(!k){st.textContent='To add a whole playlist, add your Google Cloud key in Settings (with YouTube Data API v3 enabled), or add the episodes one by one by their links.';return}
+  st.textContent='Loading the playlist…';
+  try{
+   let ser='';try{const r=await fetch(`https://www.googleapis.com/youtube/v3/playlists?part=snippet&id=${list}&key=${encodeURIComponent(k)}`);const j=await r.json();ser=j.items?.[0]?.snippet?.title||''}catch{}
+   let page='',n=0,added=0;
+   do{const r=await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=snippet&maxResults=50&playlistId=${list}&key=${encodeURIComponent(k)}${page?'&pageToken='+page:''}`);const j=await r.json();
+    if(!r.ok)throw new Error(j?.error?.message||('HTTP '+r.status));
+    for(const it of j.items||[]){const vid=it.snippet?.resourceId?.videoId;const tt=it.snippet?.title||'';if(!vid||/^(Private|Deleted) video$/i.test(tt))continue;n++;if(!VIDS.some(x=>x.id===vid)){VIDS.push({id:vid,title:tt,series:ser,subs:[],pos:0,added:Date.now()+n});added++}}
+    page=j.nextPageToken||'';}while(page&&n<500);
+   saveVids();closeSheet();openVideos();toast(`${added} ${added===1?'episode':'episodes'} added`);
+  }catch(e){st.textContent='Couldn’t load the playlist: '+(e.message||'error')+'. Enable “YouTube Data API v3” for your Google Cloud key, or add the episodes one by one.'}
+  return;
+ }
+ if(VIDS.some(x=>x.id===id)){st.textContent='This video is already in your list.';return}
+ st.textContent='Adding…';const title=await vtitleOf(id)||'YouTube video';
+ VIDS.push({id,title,series:'',subs:[],pos:0,added:Date.now()});saveVids();closeSheet();openVideos();toast('Video added. Now add its Spanish subtitles.');
+}
 /* manual word adding */
 let ADDL=ls.get('addlang','');
 function addWordSheet(){
@@ -1768,6 +1903,14 @@ document.addEventListener('click',e=>{
  else if(a==='dexport')openExport();
  else if(a==='learn')openLearn();
  else if(a==='addw')addWordSheet();
+ else if(a==='videos')openVideos();
+ else if(a==='vback'){if(VCUR){const b=$('#vbody');b.removeAttribute('style');closeWord();openVideos()}else closeVideos()}
+ else if(a==='vadd')addVideoSheet();
+ else if(a==='vaddgo')addVideos();
+ else if(a==='vopen')openVideo(t.dataset.id);
+ else if(a==='vseek'){if(YTP?.seekTo&&VCUR){closeWord();YTP.seekTo(VCUR.subs[+t.dataset.i][0],true);try{YTP.playVideo()}catch{}VUSERSCROLL=0}}
+ else if(a==='vsubs'){VSUBID=t.dataset.id;$('#sfile').click()}
+ else if(a==='vdel'){const v=VIDS.find(x=>x.id===t.dataset.id);if(v){VIDS=VIDS.filter(x=>x!==v);saveVids();openVideos();toast('Video removed')}}
  else if(a==='imp'){IMP=null;importSheet()}
  else if(a==='impfile')$('#ifile').click();
  else if(a==='impparse'){const t=$('#imptxt')?.value||'';previewImport(rowsToWords(parseRows(t)))}
