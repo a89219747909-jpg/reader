@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v30 · 18 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v32 · 21 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -358,6 +358,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lcard .ltr{font:600 22px/1.3 var(--sans)}
 .lcard .lex{font:italic 16px/1.45 var(--serif);margin-top:14px;color:var(--ink)}
 .lcard .lex b{font-style:normal;background:rgba(255,196,0,.38);border-radius:3px;padding:0 2px}
+.lcard .lexf{font:16px/1.45 var(--sans);color:var(--mut);margin-top:14px;order:0}.lcard .lexf:empty{display:none}
 .lcard .lext{font-size:14px;color:var(--mut);margin-top:6px;line-height:1.4;min-height:4.2em}
 .lcard .say{position:absolute;top:10px;right:10px;width:44px;height:44px;border:0;background:none;border-radius:50%;display:grid;place-items:center}
 .lcard .say svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -399,6 +400,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 #vsubs{position:relative;flex:1;min-height:0;overflow:auto;padding:10px max(18px,var(--sr)) calc(var(--sb) + 40vh) max(18px,var(--sl));font:19px/1.5 var(--serif);-webkit-user-select:text;user-select:text;-webkit-touch-callout:none}
 #vsubs .cue{margin:0;padding:6px 10px;border-radius:10px;color:var(--mut);transition:background .2s,color .2s}
 #vsubs .ts{border:0;background:none;font:600 12px/1 var(--sans);color:var(--mut);padding:4px 8px 4px 0;vertical-align:2px;min-width:40px;text-align:left}
+#vsubs .st{float:right;border:0;background:none;color:var(--mut);padding:2px 0 6px 12px;margin:0;opacity:.7}#vsubs .st svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+#vsubs .tr{display:block;clear:both;font:15px/1.4 var(--sans);color:var(--ink);margin:6px 0 2px;padding:6px 10px;border-left:3px solid var(--coral);border-radius:4px;background:color-mix(in srgb,var(--coral) 11%,transparent)}#vsubs .tr.err{color:var(--mut)}
 #vsubs .cue.on{color:var(--ink);background:var(--card)}
 .vnosub{padding:24px 0;color:var(--mut);font:15px/1.5 var(--sans)}
 .vtools{display:flex;gap:8px;align-items:center;padding:8px max(16px,var(--sr)) 4px max(16px,var(--sl));font-size:13px;color:var(--mut)}
@@ -1410,18 +1413,19 @@ function finish(){
  $('#lbody').innerHTML=`<div class="lstage"><p style="font:700 30px/1.15 var(--serif);text-align:center;margin:0 0 8px">${L.mode==='rev'?'Review finished':'Well done!'}</p><p class="lnote">${L.mode==='rev'?`You reviewed ${L.total} ${L.total===1?'word':'words'}.`:`${L.done} ${L.done===1?'word':'words'} moved to repetition. You’ll see ${L.done===1?'it':'them'} again in 30 minutes.`}</p><div style="height:24px"></div><button class="lbtn" data-act="lhome">Continue</button>${c.due?`<button class="lbtn sec" data-act="lrev">Review ${c.due} more</button>`:''}</div>`;
 }
 /* card drawing + swipe */
-function exHtml(v,d){
+function exHtml(v,d,noTr){
  if(!v)return'';const words=new Set([norm(d.form||''),norm(d.w)]);
  const html=esc(v.s).replace(/[\p{L}\p{M}'’-]+/gu,m=>words.has(norm(m))||keysOf(d).includes(wkeyL(m,langOf(d)))?`<b>${m}</b>`:m);
- return`<div class="lex">${html}</div><div class="lext" data-ext>${exOk(v)?esc(v.tr):''}</div>`;
+ return`<div class="lex">${html}</div>${noTr?'':`<div class="lext" data-ext>${exOk(v)?esc(v.tr):''}</div>`}`;
 }
 function wkeyL(w,lang){const old=R.lang;try{R.lang=lang==='es'?'es':lang==='en'?'en':old;return wkey(w)}finally{R.lang=old}}
 const SPK='<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4zM15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>';
 function drawCard(d,o){
  const v=exOf(d)[0];const lang=langOf(d);
  const front=o.dir==='bw'?`<div class="lw" style="font-family:var(--sans);font-size:clamp(24px,7vw,34px)">${esc(d.tr)}</div>`:`<div class="lw">${esc(d.w)}</div>`;
- const ans=`<div class="lans">${o.dir==='bw'?`<div class="lw" style="font-size:clamp(26px,8vw,38px)">${esc(d.w)}</div>`:`<div class="ltr">${esc(d.tr||'—')}</div>`}${exHtml(v,d)}</div>`;
- $('#lbody').innerHTML=`<div class="ltop">${o.top||''}</div><div class="lstage"><div class="lcard" id="lcard"><span class="lstamp l">${o.decide?'KNOW IT':'FORGOT'}</span><span class="lstamp r">${o.decide?'LEARN':'REMEMBER'}</span>${front}${d.pos?`<span class="lp">${esc(d.pos)}</span>`:''}<div id="lback" ${o.flipped?'':'hidden'}>${ans}</div><div class="lhint" ${o.flipped?'hidden':''}>Tap the card to check yourself</div></div></div>
+ const fex=o.dir==='bw'&&v?`<div class="lexf" data-ext>${exOk(v)?esc(v.tr):''}</div>`:'';
+ const ans=`<div class="lans">${o.dir==='bw'?`<div class="lw" style="font-size:clamp(26px,8vw,38px)">${esc(d.w)}</div>`:`<div class="ltr">${esc(d.tr||'—')}</div>`}${exHtml(v,d,o.dir==='bw')}</div>`;
+ $('#lbody').innerHTML=`<div class="ltop">${o.top||''}</div><div class="lstage"><div class="lcard" id="lcard"><span class="lstamp l">${o.decide?'KNOW IT':'FORGOT'}</span><span class="lstamp r">${o.decide?'LEARN':'REMEMBER'}</span>${front}${d.pos?`<span class="lp">${esc(d.pos)}</span>`:''}${fex}<div id="lback" ${o.flipped?'':'hidden'}>${ans}</div><div class="lhint" ${o.flipped?'hidden':''}>Tap the card to check yourself</div></div></div>
  <div class="lacts">${o.decide?'<button class="no" data-act="lknow">I know it</button><button class="yes" data-act="llearn">Learn it</button>':'<button class="no" data-act="lno">Don’t remember</button><button class="yes" data-act="lyes">Remember</button>'}</div>`;
  L.say=[d.w,lang];
  if(o.dir!=='bw'&&!o.decide)say(d.w,lang);
@@ -1698,7 +1702,7 @@ async function openVideo(id){
  R.lang=R.book?R.lang:(detectLang(v.subs.slice(0,200).map(c=>c[2]).join(' '))||'es');if(R.lang==='es')getEs();else getNlp();
  $('#vtitle').textContent=v.title;$('#vaddb').hidden=true;
  $('#vbody').innerHTML='';const body=$('#vbody');body.style.padding='0';body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
- body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · tap the time to jump there</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
+ body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · 文A translates the whole line</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="st" data-act="vstr" data-i="${i}" aria-label="Translate this line"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 3-2.5 6-6 8M6 8c1 2 3 4 5 5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></button><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
  const wp=$('#wpanel');if(wp.parentElement!==$('#videov'))$('#videov').appendChild(wp);
  paintDict();
  const vs=$('#vsubs');v.last=Date.now();saveVids();
@@ -1723,8 +1727,21 @@ function syncSubs(){
  if(Math.floor(t)%5===0&&VCUR.pos!==Math.floor(t)){VCUR.pos=Math.floor(t);saveVids()}
 }
 function onSubTap(e){
+ if(e.target.closest('button'))return;
+ const tr=e.target.closest('#vsubs .tr');if(tr){tr.remove();return}
  const hit=wordAt(e.clientX,e.clientY,$('#vsubs'));
- if(hit){try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();translateWord(hit);return}
+ if(hit){try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();translateWord(hit)}
+}
+const CUETR=new Map();
+async function transCue(i){
+ const p=$(`#vsubs .cue[data-i="${i}"]`);if(!p||!VCUR)return;
+ const old=p.querySelector('.tr');if(old){old.remove();return}
+ closeWord();try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();
+ const text=VCUR.subs[i][2];const span=h('span','tr');span.textContent='Translating…';p.appendChild(span);
+ const key=S.tl+'|'+text;
+ try{let t=CUETR.get(key);if(!t){const r=await translate(text);if(r.src&&r.src.slice(0,2)===S.tl){span.remove();toast(`This line is already in ${LANG[S.tl]}`);return}t=r.text;CUETR.set(key,t)}span.textContent=t}
+ catch{span.textContent=tErr();span.classList.add('err')}
+ const vs=$('#vsubs'),b=span.getBoundingClientRect().bottom-vs.getBoundingClientRect().bottom;if(b>0)vs.scrollBy({top:b+8,behavior:'smooth'});
 }
 $('#sfile').addEventListener('change',async e=>{
  const f=e.target.files[0];e.target.value='';const v=VIDS.find(x=>x.id===VSUBID);if(!f||!v)return;
@@ -1923,6 +1940,7 @@ document.addEventListener('click',e=>{
  else if(a==='vadd')addVideoSheet();
  else if(a==='vaddgo')addVideos();
  else if(a==='vopen')openVideo(t.dataset.id);
+ else if(a==='vstr'){transCue(+t.dataset.i)}
  else if(a==='vseek'){if(YTP?.seekTo&&VCUR){closeWord();YTP.seekTo(VCUR.subs[+t.dataset.i][0],true);try{YTP.playVideo()}catch{}VUSERSCROLL=0}}
  else if(a==='vsubs'){VSUBID=t.dataset.id;$('#sfile').click()}
  else if(a==='vdel'){const v=VIDS.find(x=>x.id===t.dataset.id);if(v){VIDS=VIDS.filter(x=>x!==v);saveVids();openVideos();toast('Video removed')}}
