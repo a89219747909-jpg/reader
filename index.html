@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v33 · 21 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v34 · 21 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -1711,9 +1711,10 @@ async function openVideo(id){
  if(!v.subs?.length){VSUBID=id;$('#sfile').click();return}
  stopPlayer();VCUR=v;VLAST=-1;
  R.lang=R.book?R.lang:(detectLang(v.subs.slice(0,200).map(c=>c[2]).join(' '))||'es');if(R.lang==='es')subRoots(v);else getNlp();
+ GS=sentGroups(v.subs);
  $('#vtitle').textContent=v.title;$('#vaddb').hidden=true;
  $('#vbody').innerHTML='';const body=$('#vbody');body.style.padding='0';body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
- body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · 文A translates the whole line</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="st" data-act="vstr" data-i="${i}" aria-label="Translate this line"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 3-2.5 6-6 8M6 8c1 2 3 4 5 5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></button><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
+ body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · 文A translates the whole sentence</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}">${GS.has(i)?'':'<!--'}<button class="st" data-act="vstr" data-i="${i}" aria-label="Translate this sentence"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 3-2.5 6-6 8M6 8c1 2 3 4 5 5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></button>${GS.has(i)?'':'-->'}<button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
  const wp=$('#wpanel');if(wp.parentElement!==$('#videov'))$('#videov').appendChild(wp);
  paintDict();
  const vs=$('#vsubs');v.last=Date.now();saveVids();
@@ -1743,12 +1744,20 @@ function onSubTap(e){
  const hit=wordAt(e.clientX,e.clientY,$('#vsubs'));
  if(hit){try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();translateWord(hit)}
 }
-const CUETR=new Map();
+const CUETR=new Map();let GS=new Map();
+/* subtitle lines grouped into sentences: the last line of each sentence → its first line */
+function sentGroups(subs){
+ const end=t=>/[.!?…][»”"’)\]]*\s*$/.test(t);const g=new Map();
+ const withEnd=subs.filter(c=>end(c[2])).length;
+ if(withEnd<subs.length*.15){subs.forEach((c,i)=>g.set(i,i));return g}
+ let st=0;for(let i=0;i<subs.length;i++){if(end(subs[i][2])||i===subs.length-1||i-st>=5){g.set(i,st);st=i+1}}
+ return g;
+}
 async function transCue(i){
  const p=$(`#vsubs .cue[data-i="${i}"]`);if(!p||!VCUR)return;
  const old=p.querySelector('.tr');if(old){old.remove();return}
  closeWord();try{YTP?.pauseVideo()}catch{}VUSERSCROLL=Date.now();
- const text=VCUR.subs[i][2];const span=h('span','tr');span.textContent='Translating…';p.appendChild(span);
+ const st=GS.get(i)??i;const text=VCUR.subs.slice(st,i+1).map(c=>c[2]).join(' ').replace(/\s+/g,' ').trim();const span=h('span','tr');span.textContent='Translating…';p.appendChild(span);
  const key=S.tl+'|'+text;
  try{let t=CUETR.get(key);if(!t){const r=await translate(text);if(r.src&&r.src.slice(0,2)===S.tl){span.remove();toast(`This line is already in ${LANG[S.tl]}`);return}t=r.text;CUETR.set(key,t)}span.textContent=t}
  catch{span.textContent=tErr();span.classList.add('err')}
