@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v32 · 21 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v33 · 21 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -1029,7 +1029,7 @@ function paintDict(){
   const vroot=!$('#videov').hidden?$('#vsubs'):null;const root=vroot||cols;
   if(!DICT.length||(!R.book&&!vroot))return;const keys=new Set(DICT.flatMap(d=>d.ks||[d.k])),ranges=[];
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('.tr')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
-  for(let n;(n=tw.nextNode());)for(const m of n.data.matchAll(WRE))if(keys.has(wkey(m[0]))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);ranges.push(r)}
+  for(let n;(n=tw.nextNode());)for(const m of n.data.matchAll(WRE))if(keys.has(wkey(m[0]))||(R.lang==='es'&&keys.has('es:'+norm(m[0])))){const r=document.createRange();r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);ranges.push(r)}
   if(ranges.length)CSS.highlights.set('dw',new Highlight(...ranges));
  }catch{}
 }
@@ -1695,11 +1695,22 @@ function closeVideos(){stopPlayer();closeWord();const wp=$('#wpanel');if(wp.pare
 function stopPlayer(){clearInterval(VTIMER);VTIMER=null;if(YTP&&VCUR){try{VCUR.pos=YTP.getCurrentTime();saveVids()}catch{}}try{YTP?.destroy()}catch{}YTP=null}
 let ytP=null;
 function ytApi(){if(!ytP)ytP=new Promise(res=>{if(window.YT&&YT.Player)return res(window.YT);const prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{prev?.();res(window.YT)};const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';sc.onerror=()=>{ytP=null;res(null)};document.head.appendChild(sc)});return ytP}
+/* base forms for subtitle words, so every form of a dictionary word is highlighted */
+async function subRoots(v){
+ const es=await getEs();if(!es||VCUR!==v)return;
+ const fr=new Map();const text=v.subs.map(c=>c[2]).join('\n');
+ for(const part of chunks(text,15000)){
+  try{const d=es(part);d.compute('root');for(const x of d.json())for(const term of x.terms||[]){const f=norm(term.text||''),r=String(term.root||term.normal||'').toLowerCase();if(!f||!r)continue;let mm=fr.get(f);if(!mm)fr.set(f,mm=new Map());mm.set(r,(mm.get(r)||0)+1)}}catch{}
+  await new Promise(r=>setTimeout(r,0));if(VCUR!==v)return;
+ }
+ const m=new Map(R.formRoot||[]);for(const [f,mm] of fr)if(!m.has(f)){let b='',n=-1;for(const [r,c] of mm)if(c>n){b=r;n=c}m.set(f,b)}
+ R.formRoot=m;kc.clear();paintDict();
+}
 async function openVideo(id){
  const v=VIDS.find(x=>x.id===id);if(!v)return;
  if(!v.subs?.length){VSUBID=id;$('#sfile').click();return}
  stopPlayer();VCUR=v;VLAST=-1;
- R.lang=R.book?R.lang:(detectLang(v.subs.slice(0,200).map(c=>c[2]).join(' '))||'es');if(R.lang==='es')getEs();else getNlp();
+ R.lang=R.book?R.lang:(detectLang(v.subs.slice(0,200).map(c=>c[2]).join(' '))||'es');if(R.lang==='es')subRoots(v);else getNlp();
  $('#vtitle').textContent=v.title;$('#vaddb').hidden=true;
  $('#vbody').innerHTML='';const body=$('#vbody');body.style.padding='0';body.style.display='flex';body.style.flexDirection='column';body.style.overflow='hidden';
  body.innerHTML=`<div class="vplay"><div id="ytp"></div></div><div class="vtools"><span>Tap a word to translate · 文A translates the whole line</span><button data-act="vsubs" data-id="${esc(v.id)}">Replace subtitles</button></div><div id="vsubs">${v.subs.map((c,i)=>`<p class="cue" data-i="${i}"><button class="st" data-act="vstr" data-i="${i}" aria-label="Translate this line"><svg viewBox="0 0 24 24"><path d="M4 5h8M8 3v2M10 5c-.5 3-2.5 6-6 8M6 8c1 2 3 4 5 5"/><path d="M13 21l4-9 4 9M14.5 18h5"/></svg></button><button class="ts" data-act="vseek" data-i="${i}">${Math.floor(c[0]/60)}:${String(Math.floor(c[0]%60)).padStart(2,'0')}</button>${esc(c[2])}</p>`).join('')}</div>`;
