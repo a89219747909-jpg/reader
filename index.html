@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v36 · 23 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v37 · 23 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -377,7 +377,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .popts button,.pm button{min-height:54px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;font:600 16px/1.2 var(--sans);padding:8px 10px;overflow-wrap:anywhere}
 .popts button.ok,.pm button.ok{background:#d9f2e3;border-color:#6cc489;color:#16613a}.popts button.bad,.pm button.bad{background:#fde3df;border-color:#f0a294;color:#9c2414}
 @media(prefers-color-scheme:dark){.popts button.ok,.pm button.ok{background:#163d28;color:#9fe2b8}.popts button.bad,.pm button.bad{background:#4a1d17;color:#ffb4a8}}
-.pm{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pm>div{display:flex;flex-direction:column;gap:10px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pm>div{display:flex;flex-direction:column;gap:8px}.pm button{flex:1 1 0;min-height:46px;padding:6px 8px;font-size:15px}.pm .es{font-size:17px}
 .pm button.sel{border-color:var(--coral);box-shadow:0 0 0 2px var(--coral) inset}.pm button.done{opacity:.35;pointer-events:none}.pm .es{font-family:var(--serif);font-size:18px}
 .pcard .pq{font:600 clamp(24px,7vw,32px)/1.2 var(--sans)}.pcard .pqx{font:15px/1.45 var(--sans);color:var(--mut);margin-top:12px}
 .pin{width:100%;margin-top:20px;font:600 20px/1.2 var(--serif);padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);text-align:center}
@@ -1465,7 +1465,7 @@ function pracHtml(){
 }
 function startPrac(kind){
  const pool=pracPools()[kind];if(!pool.length)return;
- L={mode:'prac',kind,queue:shuf(pool).slice(0,kind==='match'?15:10),miss:new Set(),again:new Set(),n:0};L.total=L.queue.length;
+ L={mode:'prac',kind,queue:shuf(pool).slice(0,kind==='match'?24:10),miss:new Set(),again:new Set(),n:0};L.total=L.queue.length;
  $('#ltitle').textContent={fill:'Fill the gap',match:'Match pairs',type:'Type the word'}[kind];
  pracNext();
 }
@@ -1506,10 +1506,12 @@ function pracPick(i){
 /* match pairs */
 function pracMatch(){
  const grp=[];const trs=new Set();
- while(L.queue.length&&grp.length<5){const d=L.queue.shift();const k=d.tr.trim().toLowerCase();if(trs.has(k)||grp.some(x=>norm(x.w)===norm(d.w)))continue;trs.add(k);grp.push(d)}
+ const top=$('#lbody').getBoundingClientRect().top;const avail=innerHeight-top-44-34-20;
+ const per=Math.max(4,Math.min(12,Math.floor((avail+8)/56)));L.per=per;
+ while(L.queue.length&&grp.length<per){const d=L.queue.shift();const k=d.tr.trim().toLowerCase();if(trs.has(k)||grp.some(x=>norm(x.w)===norm(d.w)))continue;trs.add(k);grp.push(d)}
  for(const x of shuf(DICT)){if(grp.length>=4)break;const k=(x.tr||'').trim().toLowerCase();if(!k||trs.has(k)||grp.includes(x)||grp.some(y=>norm(y.w)===norm(x.w)))continue;trs.add(k);grp.push(x);x._pad=1}
  L.grp=grp;L.left=shuf(grp);L.right=shuf(grp);L.sel=null;L.left_n=grp.length;
- $('#lbody').innerHTML=`<div class="ltop"><span>${Math.min(L.n+grp.filter(x=>!x._pad).length,L.total+L.again.size)} of ${L.total+L.again.size}</span><span>Tap a word, then its meaning</span></div><div class="lstage"><div class="pm"><div>${L.left.map((d,i)=>`<button class="es" data-act="lpm" data-s="l" data-i="${i}">${esc(d.w)}</button>`).join('')}</div><div>${L.right.map((d,i)=>`<button data-act="lpm" data-s="r" data-i="${i}">${esc(d.tr)}</button>`).join('')}</div></div></div>`;
+ $('#lbody').innerHTML=`<div class="ltop"><span>${Math.min(L.n+grp.filter(x=>!x._pad).length,L.total+L.again.size)} of ${L.total+L.again.size}</span><span>Tap a word, then its meaning</span></div><div class="lstage"><div class="pm" style="height:${Math.max(grp.length*54,Math.min(avail,grp.length*76))}px"><div>${L.left.map((d,i)=>`<button class="es" data-act="lpm" data-s="l" data-i="${i}">${esc(d.w)}</button>`).join('')}</div><div>${L.right.map((d,i)=>`<button data-act="lpm" data-s="r" data-i="${i}">${esc(d.tr)}</button>`).join('')}</div></div></div>`;
 }
 function pracTile(side,i,btn){
  if(btn.classList.contains('done'))return;
