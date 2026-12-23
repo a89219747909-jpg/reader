@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v37 · 23 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v38 · 23 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -384,6 +384,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .pin.ok{border-color:#6cc489;background:rgba(108,196,137,.15)}.pin.bad{border-color:#f0a294;background:rgba(255,106,77,.1)}
 .pres{margin-top:14px;font-size:15px;line-height:1.45}.pres b{font:700 22px/1.2 var(--serif);display:block;margin:4px 0}.pres s{color:var(--mut)}.pres .lex{font:italic 16px/1.45 var(--serif);margin-top:8px}.pres .lex b{display:inline;font:inherit;font-style:normal;background:rgba(255,196,0,.38);border-radius:3px;padding:0 2px}
 .pnext{margin-top:14px}
+.pbar{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:-4px 0 12px}.pbar i{display:block;height:100%;background:var(--coral);border-radius:3px;transition:width .35s}
+.phint{color:var(--mut);font-size:13px;margin:-2px 0 10px;text-align:center}
 .lacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .lacts button{min-height:56px;border:0;border-radius:14px;font-weight:700;font-size:16px}
 .lacts .no{background:#fde3df;color:#9c2414}.lacts .yes{background:#d9f2e3;color:#16613a}
@@ -1465,11 +1467,13 @@ function pracHtml(){
 }
 function startPrac(kind){
  const pool=pracPools()[kind];if(!pool.length)return;
- L={mode:'prac',kind,queue:shuf(pool).slice(0,kind==='match'?24:10),miss:new Set(),again:new Set(),n:0};L.total=L.queue.length;
+ L={mode:'prac',kind,queue:shuf(pool).slice(0,kind==='match'?24:10),miss:new Set(),again:new Set(),got:new Set(),n:0};L.total=L.queue.length;
  $('#ltitle').textContent={fill:'Fill the gap',match:'Match pairs',type:'Type the word'}[kind];
  pracNext();
 }
-function pracTop(){return`<div class="ltop"><span>${Math.min(L.n+1,L.total+L.again.size)} of ${L.total+L.again.size}</span><span></span></div>`}
+function pracTop(){const g=L.got.size,t=L.total,w=L.kind==='match'?'matched':'done';
+ return`<div class="ltop" id="ptop"><span>${g} of ${t} ${w}</span><span>${t-g?`${t-g} left`:'all done'}</span></div><div class="pbar"><i style="width:${t?g/t*100:0}%"></i></div>`}
+function pracGot(d){if(d._pad)return;L.got.add(d);const e=$('#ptop');if(e){const w=document.createElement('div');w.innerHTML=pracTop();e.nextElementSibling.replaceWith(w.children[1]);e.replaceWith(w.children[0])}}
 function pracMiss(d){L.miss.add(d);if(!L.again.has(d)){L.again.add(d);L.queue.push(d)}}
 function pracNext(){
  if(!L.queue.length)return pracDone();
@@ -1498,7 +1502,7 @@ function pracFill(d){
 function pracPick(i){
  if(L.answered)return;L.answered=true;const d=L.cur,g=L.gap,o=L.opts[i],ok=norm(o)===norm(g.form);
  const bs=$$('#lbody .popts button');bs.forEach((b,j)=>{if(norm(L.opts[j])===norm(g.form))b.classList.add('ok');else if(j===i)b.classList.add('bad')});
- const gp=$('#pgap');gp.textContent=g.form;gp.classList.add(ok?'ok':'bad');
+ const gp=$('#pgap');gp.textContent=g.form;gp.classList.add(ok?'ok':'bad');if(ok)pracGot(d);
  say(g.v.s,langOf(d));L.n++;
  if(ok){setTimeout(()=>{if(L?.cur===d&&L.mode==='prac')pracNext()},1300)}
  else{if(!ok)pracMiss(d);$('#pnx').innerHTML=`<button class="lbtn pnext" data-act="lpnext">Next</button>`}
@@ -1506,12 +1510,12 @@ function pracPick(i){
 /* match pairs */
 function pracMatch(){
  const grp=[];const trs=new Set();
- const top=$('#lbody').getBoundingClientRect().top;const avail=innerHeight-top-44-34-20;
+ const top=$('#lbody').getBoundingClientRect().top;const avail=innerHeight-top-44-18-(L.n?0:26)-34-20;
  const per=Math.max(4,Math.min(12,Math.floor((avail+8)/56)));L.per=per;
  while(L.queue.length&&grp.length<per){const d=L.queue.shift();const k=d.tr.trim().toLowerCase();if(trs.has(k)||grp.some(x=>norm(x.w)===norm(d.w)))continue;trs.add(k);grp.push(d)}
  for(const x of shuf(DICT)){if(grp.length>=4)break;const k=(x.tr||'').trim().toLowerCase();if(!k||trs.has(k)||grp.includes(x)||grp.some(y=>norm(y.w)===norm(x.w)))continue;trs.add(k);grp.push(x);x._pad=1}
  L.grp=grp;L.left=shuf(grp);L.right=shuf(grp);L.sel=null;L.left_n=grp.length;
- $('#lbody').innerHTML=`<div class="ltop"><span>${Math.min(L.n+grp.filter(x=>!x._pad).length,L.total+L.again.size)} of ${L.total+L.again.size}</span><span>Tap a word, then its meaning</span></div><div class="lstage"><div class="pm" style="height:${Math.max(grp.length*54,Math.min(avail,grp.length*76))}px"><div>${L.left.map((d,i)=>`<button class="es" data-act="lpm" data-s="l" data-i="${i}">${esc(d.w)}</button>`).join('')}</div><div>${L.right.map((d,i)=>`<button data-act="lpm" data-s="r" data-i="${i}">${esc(d.tr)}</button>`).join('')}</div></div></div>`;
+ $('#lbody').innerHTML=pracTop()+`<div class="lstage">${L.n?'':'<p class="phint">Tap a word, then its meaning</p>'}<div class="pm" style="height:${Math.max(grp.length*54,Math.min(avail,grp.length*76))}px"><div>${L.left.map((d,i)=>`<button class="es" data-act="lpm" data-s="l" data-i="${i}">${esc(d.w)}</button>`).join('')}</div><div>${L.right.map((d,i)=>`<button data-act="lpm" data-s="r" data-i="${i}">${esc(d.tr)}</button>`).join('')}</div></div></div>`;
 }
 function pracTile(side,i,btn){
  if(btn.classList.contains('done'))return;
@@ -1519,7 +1523,7 @@ function pracTile(side,i,btn){
  if(!L.sel||L.sel.side===side){$$('#lbody .pm button.sel').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');L.sel={side,i,btn};if(side==='l')say(L.left[i].w,langOf(L.left[i]));return}
  const a=L.sel,ld=side==='l'?L.left[i]:L.left[a.i],rd=side==='r'?L.right[i]:L.right[a.i];const lb=side==='l'?btn:a.btn,rb=side==='r'?btn:a.btn;
  L.sel=null;lb.classList.remove('sel');rb.classList.remove('sel');
- if(ld===rd){for(const b of [lb,rb]){b.classList.add('ok');setTimeout(()=>{b.classList.remove('ok');b.classList.add('done')},450)}
+ if(ld===rd){pracGot(ld);for(const b of [lb,rb]){b.classList.add('ok');setTimeout(()=>{b.classList.remove('ok');b.classList.add('done')},450)}
   if(--L.left_n===0){const real=L.grp.filter(x=>!x._pad);L.n+=real.length;for(const x of L.grp)delete x._pad;setTimeout(()=>{if(L?.mode==='prac')pracNext()},700)}}
  else{if(!ld._pad)pracMiss(ld);for(const b of [lb,rb]){b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),500)}}
 }
@@ -1544,7 +1548,7 @@ function pracCheck(skip){
  const v=exOf(d)[0];
  $('#pres').innerHTML=`<div class="pres">${ok?'Correct!':near?'Almost — watch the accents:':skip?'The answer:':`Not quite. You typed <s>${esc(inp.value.trim())}</s>`}<b>${esc(d.w)}</b>${v?exHtml(v,d,true):''}</div>`;
  say(d.w,langOf(d));L.n++;
- if(!ok&&!near)pracMiss(d);
+ if(!ok&&!near)pracMiss(d);else pracGot(d);
  $('#pacts').hidden=true;$('#pnx').innerHTML=`<button class="lbtn pnext" data-act="lpnext">Next</button>`;
  $('#pnx button').focus({preventScroll:true});
 }
