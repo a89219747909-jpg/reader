@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v40 · 24 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v41 · 24 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -247,7 +247,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .apo{display:flex;flex-wrap:wrap;gap:8px}.apo button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;font:600 17px/1.2 var(--serif);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.apo button small{font:400 11.5px/1.2 var(--sans);color:var(--mut)}.apo button.on{border-color:var(--coral);box-shadow:0 0 0 1.5px var(--coral) inset}
 .apn{font-size:13px;color:var(--mut);margin:8px 0 0}#adup{color:var(--coral)}.aet{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}.aet:empty{display:none}
 .fl input,.fl textarea{display:block;width:100%;margin-top:6px;font:16px/1.4 var(--sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.dht .addb{width:46px;height:46px;min-width:46px;border-radius:50%;background:var(--coral);color:#fff;display:grid;place-items:center;margin-left:4px;box-shadow:0 3px 10px rgba(255,106,77,.35)}.dht .addb svg{width:26px;height:26px;stroke-width:2.6}
+.dht .addb{width:44px;height:44px;min-width:44px;border-radius:50%;background:var(--card);color:var(--ink);display:grid;place-items:center;margin-left:2px}.dht .addb svg{width:26px;height:26px;stroke-width:2.6}
 .dht b{flex:1;font:700 24px/1.1 var(--serif)}
 .dht .x{border:0;background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600}
 .dht .ib svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -395,6 +395,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .lacts button{min-height:56px;border:0;border-radius:14px;font-weight:700;font-size:16px}
 .lacts .no{background:#fde3df;color:#9c2414}.lacts .yes{background:#d9f2e3;color:#16613a}
 @media(prefers-color-scheme:dark){.lacts .no{background:#4a1d17;color:#ffb4a8}.lacts .yes{background:#163d28;color:#9fe2b8}}
+.haddw{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--card);color:var(--ink);font:700 17px/1 var(--sans);margin-bottom:12px}.haddw svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
 .lstrip{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:14px 16px;margin-bottom:22px}
 .lstrip div{flex:1}.lstrip b{display:block;font:700 18px/1.2 var(--serif)}.lstrip span{font-size:14px;color:var(--mut)}
 .lstrip button{border:0;border-radius:999px;min-height:44px;padding:0 20px;background:var(--plum);color:#fff;font-weight:700}
@@ -1300,9 +1301,11 @@ function say(text,lang){try{speechSynthesis.cancel();const u=new SpeechSynthesis
 function untilText(t){const m=Math.max(1,Math.round((t-Date.now())/6e4));return m<60?m+' min':m<1440?Math.round(m/60)+' h':Math.round(m/1440)+' d'}
 function stLabel(d){const s=d.srs;if(!s||s.st==='new')return'';return{known:'Known',lrn:'Learning',rev:'Reviewing',done:'Learned'}[s.st]||''}
 function renderStrip(){
- const el=$('#lstrip');if(!el)return;if(!DICT.length){el.innerHTML='';return}
+ const el=$('#lstrip');if(!el)return;
+ const addb=`<button class="haddw" data-act="addw"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add a word</button>`;
+ if(!DICT.length){el.innerHTML=addb;return}
  const c=lcount();
- el.innerHTML=`<div class="lstrip"><div><b>Learn words</b><span>${c.due} to review · ${c.new+c.lrn} new · ${c.done} learned</span></div><button data-act="learn">${c.due?'Review':'Start'}</button></div>`;
+ el.innerHTML=addb+`<div class="lstrip"><div><b>Learn words</b><span>${c.due} to review · ${c.new+c.lrn} new · ${c.done} learned</span></div><button data-act="learn">${c.due?'Review':'Start'}</button></div>`;
 }
 let L=null;
 function openLearn(){$('#learnv').hidden=false;L=null;learnHome();prefetchEx();if(!window.esCompromise&&DICT.some(d=>langOf(d)==='es'))getEs().then(()=>{EXR.clear();if(!L&&!$('#learnv').hidden)learnHome()})}
