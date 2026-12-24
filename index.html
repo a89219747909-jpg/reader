@@ -60,7 +60,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 </style>
 <div id="lib">
 <header class="band"><div class="wrap">
-<div class="top"><span class="logo">Reader<small class="ver">v38 · 23 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
+<div class="top"><span class="logo">Reader<small class="ver">v39 · 24 Dec</small></span><span class="tb"><button class="lnk gear" data-act="appset" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button><button class="lnk" data-act="dict">Dictionary</button><button class="add" data-act="add">+ Add</button></span></div>
 <div id="hero"></div>
 </div></header>
 
@@ -242,6 +242,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--coral);outline-
 .dh{position:sticky;top:0;z-index:2;background:var(--bg);padding:calc(var(--st) + 30px) max(14px,var(--sr)) 10px max(6px,var(--sl));border-bottom:1px solid var(--line)}
 .dht{display:flex;align-items:center;gap:6px}
 .dht{gap:4px!important}.fl{display:block;font-size:15px;font-weight:600;margin:0 0 14px}.fl small{font-weight:400;color:var(--mut)}
+.apv{background:var(--card);border-radius:14px;padding:12px 12px 10px;margin:-4px 0 16px}.apl{color:var(--mut);font-size:14px}
+.apr{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);margin-bottom:8px}.apr .lp{font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--bg);color:var(--mut)}
+.apo{display:flex;flex-wrap:wrap;gap:8px}.apo button{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:7px 12px;font:600 17px/1.2 var(--serif);display:flex;flex-direction:column;align-items:flex-start;gap:2px}.apo button small{font:400 11.5px/1.2 var(--sans);color:var(--mut)}.apo button.on{border-color:var(--coral);box-shadow:0 0 0 1.5px var(--coral) inset}
+.apn{font-size:13px;color:var(--mut);margin:8px 0 0}#adup{color:var(--coral)}.aet{display:block;font-weight:400;font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}.aet:empty{display:none}
 .fl input,.fl textarea{display:block;width:100%;margin-top:6px;font:16px/1.4 var(--sans);padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
 .dht b{flex:1;font:700 24px/1.1 var(--serif)}
 .dht .x{border:0;background:var(--card);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:600}
@@ -1936,32 +1940,90 @@ async function addVideos(){
  st.textContent='Adding…';const title=await vtitleOf(id)||'YouTube video';
  VIDS.push({id,title,series:'',subs:[],pos:0,added:Date.now()});saveVids();closeSheet();openVideos();toast('Video added. Now add its Spanish subtitles.');
 }
-/* manual word adding */
-let ADDL=ls.get('addlang','');
+/* manual word adding: Gemini suggests the base form, part of speech, translation and an example */
+let ADDL=ls.get('addlang',''),AW=null;
 function addWordSheet(){
  if(!ADDL)ADDL=R.lang==='en'?'en':'es';
+ AW={seq:0,res:null,pick:'',dirty:{t:false,e:false},timer:null};
  openSheet(`<h3>Add a word <button class="x" data-act="close">Cancel</button></h3>
- <label class="fl">Word<input id="aw" autocomplete="off" autocapitalize="none" spellcheck="false"></label>
- <label class="fl">Translation <small>· leave empty to translate automatically</small><input id="at" autocomplete="off"></label>
- <label class="fl">Example sentence <small>· optional</small><textarea id="ae" rows="2"></textarea></label>
+ <label class="fl">Word<input id="aw" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+ <div id="apv" class="apv" hidden></div>
+ <label class="fl">Translation<input id="at" autocomplete="off"></label>
+ <label class="fl">Example sentence<textarea id="ae" rows="2"></textarea><span id="aet" class="aet"></span></label>
  <div class="row" style="border:0;padding-top:0"><span>Language of the word</span><div class="seg">${[['es','Spanish'],['en','English']].map(([v,l])=>`<button data-al="${v}" class="${ADDL===v?'on':''}">${l}</button>`).join('')}</div></div>
  <button class="lbtn" data-act="addsave" style="margin-top:6px">Add to dictionary</button>`);
- panel.onclick=e=>{const b=e.target.closest('[data-al]');if(!b)return;ADDL=b.dataset.al;ls.set('addlang',ADDL);for(const x of panel.querySelectorAll('[data-al]'))x.classList.toggle('on',x===b)};
- setTimeout(()=>$('#aw')?.focus(),60);
+ panel.onclick=e=>{
+  const b=e.target.closest('[data-al]');if(b){ADDL=b.dataset.al;ls.set('addlang',ADDL);for(const x of panel.querySelectorAll('[data-al]'))x.classList.toggle('on',x===b);addLookup(true);return}
+  const c=e.target.closest('[data-apick]');if(c){AW.pick=c.dataset.apick;for(const x of panel.querySelectorAll('[data-apick]'))x.classList.toggle('on',x===c);addDup()}
+ };
+ const aw=$('#aw');
+ aw.addEventListener('input',()=>{clearTimeout(AW.timer);AW.timer=setTimeout(()=>addLookup(false),750)});
+ aw.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();clearTimeout(AW.timer);addLookup(false);aw.blur()}});
+ aw.addEventListener('blur',()=>{clearTimeout(AW.timer);addLookup(false)});
+ $('#at').addEventListener('input',()=>AW.dirty.t=true);
+ $('#ae').addEventListener('input',()=>{AW.dirty.e=true;$('#aet').textContent=''});
+ setTimeout(()=>aw.focus(),60);
 }
+async function gemAdd(word,lang){
+ const key=gemkey();if(!key)return null;
+ const tl=LANG[S.tl],src={es:'Spanish',en:'English'}[lang]||'Spanish';
+ const prompt=`A ${tl}-speaking learner wants to add a ${src} word or phrase to their vocabulary list.
+Input: «${word}»
+Return only JSON with these keys:
+"spelling": the input written correctly (fix typos and missing accents; same form as typed);
+"lemma": the dictionary base form (infinitive for verbs, singular for nouns, masculine singular for adjectives; for a phrase, the phrase with its verb in the infinitive; no article);
+"pos": one of "verb","noun","adjective","adverb","pronoun","preposition","conjunction","phrase","other";
+"form": if the input is not the base form, a short English description of its form (for example "Preterite · 1st person plural"), otherwise "";
+"translation": the most common ${tl} translation of the base form, 1-4 words (an infinitive for verbs; if ${tl} needs a preposition, put it in parentheses, for example "быть осторожным (с)");
+"example": one short natural ${src} sentence (6-12 words, everyday language) that uses the word;
+"example_translation": the ${tl} translation of that sentence.`;
+ const t=await gemCall(key,prompt);
+ let j=null;try{j=JSON.parse(t.replace(/^```(json)?|```$/g,'').trim())}catch{}
+ if(!j||!j.lemma)throw new Error('bad answer');
+ const g=k=>String(j[k]||'').trim();
+ return{spelling:g('spelling'),lemma:g('lemma').toLowerCase(),pos:g('pos').toLowerCase(),form:g('form'),tr:g('translation'),ex:g('example'),ext:g('example_translation')};
+}
+async function addLookup(force){
+ if(!AW)return;const word=($('#aw')?.value||'').trim().replace(/\s+/g,' ');const pv=$('#apv');if(!pv)return;
+ const key=ADDL+'|'+word;if(!force&&AW.key===key)return;AW.key=key;
+ if(!word){pv.hidden=true;AW.res=null;return}
+ const seq=++AW.seq;pv.hidden=false;pv.innerHTML='<span class="apl">Looking up…</span>';
+ let r=null,err='';
+ try{r=await gemAdd(word,ADDL)}catch(e){err=e.message||'error'}
+ if(!r){ // no Gemini key or it failed: local analysis + translation
+  let a=null;try{a=ADDL==='es'?await analyzeEs(word,word,0):await analyzeEn(word,word,0)}catch{}
+  r={spelling:word,lemma:(a?.lemma||norm(word)).toLowerCase(),pos:a?.pos||'',form:'',tr:'',ex:'',ext:''};
+  try{const t=await translate(r.lemma,ADDL);if(!(t.src&&t.src.slice(0,2)===S.tl))r.tr=t.text}catch{}
+ }
+ if(seq!==AW.seq||!$('#apv'))return;
+ AW.res=r;const typed=(r.spelling||word).toLowerCase();
+ const opts=[...new Set([r.lemma,typed].filter(Boolean))];AW.pick=opts[0];
+ pv.innerHTML=`<div class="apr"><span>Will be saved as</span>${r.pos?`<span class="lp">${esc(r.pos)}</span>`:''}</div>
+ <div class="apo">${opts.map((o,i)=>`<button data-apick="${esc(o)}" class="${i?'':'on'}">${esc(o)}<small>${i?(r.form?esc(r.form):'as typed'):(opts.length>1?(r.pos==='verb'?'infinitive':'base form'):(r.form?'':'base form'))}</small></button>`).join('')}</div>
+ ${r.spelling&&norm(r.spelling)!==norm(word)?`<p class="apn">Spelling fixed: ${esc(word)} → ${esc(r.spelling)}</p>`:''}
+ ${!gemkey()?`<p class="apn">Add a Gemini key in Settings to get an example and a better translation here.</p>`:err?`<p class="apn">Gemini didn’t answer (${esc(err)}), using a simple translation.</p>`:''}<p class="apn" id="adup" hidden></p>`;
+ if(!AW.dirty.t||!$('#at').value.trim()){$('#at').value=r.tr;AW.dirty.t=false}
+ if(r.ex&&(!AW.dirty.e||!$('#ae').value.trim())){$('#ae').value=r.ex;$('#aet').textContent=r.ext;AW.dirty.e=false}
+ addDup();
+}
+function addKeys(){const word=($('#aw')?.value||'').trim(),lang=ADDL,w=AW?.pick||norm(word);
+ return[...new Set([wkeyL(word,lang),wkeyL(w,lang)].concat(lang==='es'?['es:'+w]:[]))]}
+function addDup(){const e=$('#adup');if(!e)return;const d=findEntry(addKeys());e.hidden=!d;if(d)e.textContent=`“${d.w}” is already in your dictionary.`}
 async function addSave(){
- const word=($('#aw')?.value||'').trim(),trIn=($('#at')?.value||'').trim(),ex=($('#ae')?.value||'').trim().replace(/\s+/g,' ');
+ const word=($('#aw')?.value||'').trim().replace(/\s+/g,' ');
  if(!word){toast('Type a word first');return}
  const btn=panel.querySelector('[data-act=addsave]');btn.disabled=true;btn.textContent='Adding…';
- const lang=ADDL;const ctx=ex&&ex.toLowerCase().includes(word.toLowerCase())?ex:word;
- let a=null;try{a=lang==='es'?await analyzeEs(ctx,word,0):await analyzeEn(ctx,word,0)}catch{}
- const lemma=(a?.lemma||norm(word)).toLowerCase();
- const ks=[...new Set([wkeyL(word,lang),wkeyL(lemma,lang)].concat(lang==='es'?['es:'+lemma]:[]))];
+ if(!AW.res||AW.key!==ADDL+'|'+word){clearTimeout(AW.timer);AW.key='';await addLookup(true)}
+ if(!$('#aw'))return;
+ const r=AW.res||{},lang=ADDL,lemma=(AW.pick||r.lemma||norm(word)).toLowerCase();
+ const trIn=($('#at')?.value||'').trim(),ex=($('#ae')?.value||'').trim().replace(/\s+/g,' ');
+ const ks=addKeys();
  const ex0=findEntry(ks);
  if(ex0){btn.disabled=false;btn.textContent='Add to dictionary';toast(`“${ex0.w}” is already in your dictionary`);return}
  let tr=trIn;if(!tr){try{const t=await translate(lemma,lang);if(!(t.src&&t.src.slice(0,2)===S.tl))tr=t.text}catch{}}
- DICT.unshift({k:ks[ks.length-1],ks,w:lemma,form:word,pos:a?.pos||'',tr,ex:ex?[{s:ex,book:''}]:[],tl:S.tl,at:Date.now(),freq:null,manual:true});
- saveDict();closeSheet();if(!$('#dictv').hidden)renderDict();renderStrip();setTimeout(prefetchEx,300);
+ const exo=ex?{s:ex,book:''}:null;if(exo&&!AW.dirty.e&&ex===r.ex&&r.ext){exo.tr=r.ext;exo.trl=S.tl}
+ DICT.unshift({k:ks[ks.length-1],ks,w:lemma,form:r.spelling||word,pos:r.pos||'',tr,ex:exo?[exo]:[],tl:S.tl,at:Date.now(),freq:null,manual:true});
+ saveDict();closeSheet();AW=null;if(!$('#dictv').hidden)renderDict();renderStrip();setTimeout(prefetchEx,300);
  toast(tr?`“${lemma}” added`:`“${lemma}” added without a translation (no internet?)`);
 }
 /* export for ReWord: "word";"translation";"example";"example translation" */
